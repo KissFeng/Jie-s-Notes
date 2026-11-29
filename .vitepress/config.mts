@@ -88,6 +88,7 @@ export default withMermaid(
               text: '软件体系结构与架构设计',
               collapsed: true,
               items: [
+                { text: '高频考点', link: '/docs/期末复习/软件体系结构与架构设计高频考点' },
                 { text: '习题库', link: '/docs/期末复习/软件体系结构与架构设计习题库' }
               ]
             },
@@ -95,6 +96,7 @@ export default withMermaid(
               text: '移动应用开发',
               collapsed: true,
               items: [
+                { text: '高频考点', link: '/docs/期末复习/移动应用开发高频考点' },
                 { text: '习题库', link: '/docs/期末复习/移动应用开发习题库' }
               ]
             }
