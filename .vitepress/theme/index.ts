@@ -5,6 +5,7 @@ import TechNews from './components/TechNews.vue'
 import BackToTop from './components/BackToTop.vue'
 import ParticlesHero from './components/ParticlesHero.vue'
 import DocFooter from './components/DocFooter.vue'
+import Kp from './components/Kp.vue'
 
 import Particles from '@tsparticles/vue3'
 import { loadSlim } from '@tsparticles/slim'
@@ -24,6 +25,7 @@ export default {
   },
   enhanceApp(ctx) {
     ctx.app.component('TechNews', TechNews)
+    ctx.app.component('Kp', Kp)
     ctx.app.use(Particles, { init: loadSlim })
     vitepressNprogress(ctx)
   }

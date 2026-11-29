@@ -194,6 +194,23 @@ body.immersive-mode .immersive-container {
 .markdown-body pre { background: #f3f4f6; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 14px; }
 .markdown-body pre code { background: transparent; padding: 0; font-size: 13.5px; line-height: 1.6; }
 [data-theme="dark"] .markdown-body pre { background: #18181b; border-color: var(--line); }
+
+.kp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kp-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; font-size: 12px; border-radius: 6px; border: 1px dashed #6366f1; background: rgba(99, 102, 241, 0.08); color: #4f46e5; cursor: pointer; transition: all 0.15s ease; }
+.kp-chip:hover { background: rgba(99, 102, 241, 0.16); transform: translateY(-1px); }
+[data-theme="dark"] .kp-chip { color: #a5b4fc; border-color: #818cf8; background: rgba(129, 140, 248, 0.12); }
+.kp-modal-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.kp-modal-backdrop.open { display: flex; }
+.kp-modal-card { width: 100%; max-width: 560px; background: var(--panel, #ffffff); color: var(--text, #111827); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); overflow: hidden; }
+[data-theme="dark"] .kp-modal-card { background: var(--panel, #1e293b); }
+.kp-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line, #e5e7eb); font-weight: 600; font-size: 15px; }
+.kp-modal-close { border: none; background: transparent; color: var(--muted, #6b7280); font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.kp-modal-close:hover { background: rgba(127, 127, 127, 0.12); color: var(--text, #111827); }
+.kp-modal-body { padding: 16px 18px; font-size: 14px; line-height: 1.75; }
+.kp-modal-foot { padding: 12px 18px; border-top: 1px solid var(--line, #e5e7eb); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.kp-modal-link { color: #4f46e5; text-decoration: none; font-weight: 500; }
+[data-theme="dark"] .kp-modal-link { color: #a5b4fc; }
+.kp-modal-link:hover { text-decoration: underline; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
@@ -3577,7 +3594,9 @@ function renderQuestion(q) {
   const typeBadge = q.type === 'text' ? '主观题' : isMulti(q) ? '多选题' : isJudge(q) ? '判断题' : '单选题';
   const qTitleContent = (q.type === 'text' && typeof marked !== 'undefined') ? marked.parse(q.question) : escapeHtml(q.question);
   const titleClass = q.type === 'text' ? 'q-title markdown-body' : 'q-title';
-  return '<article class="question-card ' + statusClass + '" data-id="' + q.id + '"><div class="q-head"><div class="badge">' + escapeHtml(q.section) + ' · 第 ' + q.number + ' 题</div><div class="badge">' + typeBadge + '</div></div><div class="' + titleClass + '">' + qTitleContent + '</div>' + body + objectiveResult + textResult + '</article>';
+  const kpList = (window.QUESTION_KP_MAP && window.QUESTION_KP_MAP[q.id]) || [];
+  const kpHtml = kpList.length ? '<div class="kp-chips">' + kpList.map(k => '<button type="button" class="kp-chip" data-kp="' + escapeHtml(k.key) + '">📌 关联考点：' + escapeHtml(k.title) + '</button>').join('') + '</div>' : '';
+  return '<article class="question-card ' + statusClass + '" data-id="' + q.id + '"><div class="q-head"><div class="badge">' + escapeHtml(q.section) + ' · 第 ' + q.number + ' 题</div><div class="badge">' + typeBadge + '</div></div><div class="' + titleClass + '">' + qTitleContent + '</div>' + body + kpHtml + objectiveResult + textResult + '</article>';
 }
 
 function filteredQuestions() {
@@ -3834,6 +3853,50 @@ if (bgmToggleBtn && bgmAudio) {
     }
   });
 }
+
+(function initKpModal() {
+  const modal = document.createElement('div');
+  modal.id = 'kpModalBackdrop';
+  modal.className = 'kp-modal-backdrop';
+  modal.innerHTML = '<div class="kp-modal-card" role="dialog" aria-modal="true"><div class="kp-modal-head"><span id="kpModalTitle"></span><button type="button" class="kp-modal-close" id="kpModalClose">✕</button></div><div class="kp-modal-body" id="kpModalBody"></div><div class="kp-modal-foot"><span style="color:var(--muted,#6b7280)" id="kpModalCount"></span><a id="kpModalLink" class="kp-modal-link" target="_blank">查看完整高频考点笔记 →</a></div></div>';
+  document.body.appendChild(modal);
+
+  let kpData = {};
+  window.QUESTION_KP_MAP = {};
+
+  function closeKp() { modal.classList.remove('open'); }
+  document.getElementById('kpModalClose').onclick = closeKp;
+  modal.addEventListener('click', e => { if (e.target === modal) closeKp(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKp(); });
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.kp-chip[data-kp]');
+    if (!btn) return;
+    const info = kpData[btn.dataset.kp];
+    if (!info) return;
+    document.getElementById('kpModalTitle').textContent = '📌 ' + info.title;
+    document.getElementById('kpModalBody').textContent = info.summary;
+    document.getElementById('kpModalCount').textContent = '该考点共关联 ' + (info.questionIds ? info.questionIds.length : 0) + ' 道题';
+    document.getElementById('kpModalLink').href = info.docUrl || '/docs/期末复习/软件体系结构与架构设计高频考点.html';
+    modal.classList.add('open');
+  });
+
+  fetch('/data/architecture-kp.json')
+    .then(r => r.ok ? r.json() : {})
+    .then(data => {
+      kpData = data || {};
+      const map = {};
+      Object.values(kpData).forEach(entry => {
+        (entry.questionIds || []).forEach(qid => {
+          if (!map[qid]) map[qid] = [];
+          map[qid].push(entry);
+        });
+      });
+      window.QUESTION_KP_MAP = map;
+      render();
+    })
+    .catch(() => {});
+})();
 </script>
 </body>
 </html>
