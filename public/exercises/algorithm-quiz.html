@@ -1,0 +1,1975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算法设计与分析做题版</title>
+<style>
+:root { --bg:#f5f7fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --primary:#2563eb; --ok:#16a34a; --bad:#dc2626; --line:#e5e7eb; --warn:#d97706; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--text); background:linear-gradient(180deg,#eef4ff 0,var(--bg) 260px); }
+header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom:1px solid var(--line); }
+.header-inner { max-width:1180px; margin:auto; padding:16px 20px; display:flex; gap:16px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+h1 { font-size:22px; margin:0 0 6px; }
+.subtitle { color:var(--muted); font-size:13px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+button, select { border:1px solid var(--line); background:#fff; color:var(--text); padding:9px 12px; border-radius:10px; cursor:pointer; font-size:14px; }
+button.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+button.danger { color:var(--bad); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+main { max-width:1180px; margin:22px auto 80px; padding:0 20px; display:grid; grid-template-columns: 250px 1fr; gap:20px; }
+aside { position:sticky; top:92px; align-self:start; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 10px 28px rgba(15,23,42,.06); }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.stat { background:#f8fafc; border-radius:12px; padding:12px; }
+.stat b { display:block; font-size:22px; }
+.nav-title { margin:18px 0 10px; font-weight:700; }
+.section-tabs { display:grid; gap:8px; }
+.section-tabs button { text-align:left; }
+.section-tabs button.active { background:#dbeafe; border-color:#93c5fd; color:#1d4ed8; font-weight:700; }
+.content { display:grid; gap:16px; }
+.question-card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 10px 28px rgba(15,23,42,.06); }
+.question-card.correct { border-color:#86efac; }
+.question-card.wrong { border-color:#fca5a5; }
+.q-head { display:flex; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:4px 9px; border-radius:999px; background:#eef2ff; color:#3730a3; white-space:nowrap; }
+.q-title { font-weight:700; line-height:1.7; white-space:pre-wrap; }
+.options { display:grid; gap:9px; margin-top:12px; }
+.option { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:11px 12px; cursor:pointer; }
+.option:hover { border-color:#93c5fd; background:#f8fbff; }
+.option input { margin-top:3px; }
+textarea { width:100%; min-height:120px; resize:vertical; border:1px solid var(--line); border-radius:12px; padding:12px; font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace; }
+.result { display:none; margin-top:14px; padding:14px; border-radius:12px; background:#f8fafc; border:1px solid var(--line); line-height:1.7; }
+.result.show { display:block; }
+.result .ok { color:var(--ok); font-weight:700; }
+.result .bad { color:var(--bad); font-weight:700; }
+.analysis { margin-top:8px; white-space:pre-wrap; }
+.self-check { display:flex; gap:8px; margin-top:10px; }
+.hidden { display:none !important; }
+.empty { text-align:center; color:var(--muted); padding:44px; background:#fff; border:1px dashed var(--line); border-radius:18px; }
+@media (max-width: 860px) { main { grid-template-columns:1fr; } aside { position:static; } }
+[data-theme="dark"] { --bg:#1e1e20; --card:#252529; --text:rgba(255, 255, 255, 0.87); --muted:rgba(235, 235, 245, 0.6); --line:#32363f; }
+[data-theme="dark"] body { background: linear-gradient(180deg, #1b1b1f 0, var(--bg) 260px); }
+[data-theme="dark"] header { background: rgba(30, 30, 32, 0.92); }
+[data-theme="dark"] button, [data-theme="dark"] select { background: #313136; color: var(--text); border-color: var(--line); }
+[data-theme="dark"] .stat { background: #313136; }
+[data-theme="dark"] .section-tabs button.active { background: #1a2a4b; border-color: #3451b2; color: #a8b1ff; }
+[data-theme="dark"] .badge { background: #262c45; color: #a8b1ff; }
+[data-theme="dark"] .option:hover { background: #313136; border-color: #3451b2; }
+[data-theme="dark"] .result { background: #313136; border-color: var(--line); }
+[data-theme="dark"] .empty { background: var(--card); }
+[data-theme="dark"] textarea { background: #1e1e20; color: var(--text); border-color: var(--line); }
+[data-theme="dark"] .question-card.correct { border-color: #1a4f32; }
+[data-theme="dark"] .question-card.wrong { border-color: #7f1d1d; }
+.theme-toggle { padding: 8px 10px; display: inline-flex; align-items: center; justify-content: center; }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: none; }
+[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+/* 沉浸式刷题模式样式 */
+body.immersive-mode main { display: none !important; }
+body.immersive-mode header { display: none !important; }
+.immersive-container { display: none; }
+body.immersive-mode .immersive-container {
+  display: flex;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+  height: 100vh;
+  gap: 20px;
+  background: var(--bg);
+}
+.immersive-sidebar {
+  width: 280px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 28px rgba(15,23,42,.06);
+  transition: width 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+}
+.immersive-sidebar.collapsed {
+  width: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+}
+.immersive-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.immersive-sidebar-header h3 { margin: 0; font-size: 16px; }
+.immersive-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+.immersive-grid button {
+  padding: 8px 0;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: bold;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+}
+.immersive-grid button.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+.immersive-grid button.correct { background: #dcfce7; border-color: #86efac; color: #166534; }
+.immersive-grid button.wrong { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+.immersive-grid button.answered { background: #e0e7ff; border-color: #a5b4fc; color: #3730a3; }
+[data-theme="dark"] .immersive-grid button.correct { background: #052e16; border-color: #14532d; color: #4ade80; }
+[data-theme="dark"] .immersive-grid button.wrong { background: #450a0a; border-color: #7f1d1d; color: #f87171; }
+[data-theme="dark"] .immersive-grid button.answered { background: #1e1b4b; border-color: #312e81; color: #818cf8; }
+
+.immersive-content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.immersive-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.immersive-topbar button {
+  padding: 6px 12px;
+}
+.immersive-main {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(15,23,42,.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.immersive-question-area {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  font-size: 16px;
+}
+.immersive-question-area .question-card {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.immersive-question-area .q-title {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+.immersive-question-area .option {
+  padding: 16px;
+  font-size: 16px;
+}
+.immersive-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+.immersive-footer .hints {
+  color: var(--muted);
+  font-size: 13px;
+}
+.bgm-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 999px; cursor: pointer; transition: all 0.3s; font-weight: bold; margin-right: 8px; }
+.bgm-btn:hover { background: #e0e7ff; transform: scale(1.02); }
+[data-theme="dark"] .bgm-btn { background: #3730a3; color: #e0e7ff; border-color: #4338ca; }
+[data-theme="dark"] .bgm-btn:hover { background: #4338ca; }
+.bgm-btn.playing .icon-play { display: none; }
+.bgm-btn.playing .icon-pause { display: block !important; }
+
+.kp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.kp-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; font-size: 12px; border-radius: 6px; border: 1px dashed #6366f1; background: rgba(99, 102, 241, 0.08); color: #4f46e5; cursor: pointer; transition: all 0.15s ease; }
+.kp-chip:hover { background: rgba(99, 102, 241, 0.16); transform: translateY(-1px); }
+[data-theme="dark"] .kp-chip { color: #a5b4fc; border-color: #818cf8; background: rgba(129, 140, 248, 0.12); }
+.kp-modal-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 16px; }
+.kp-modal-backdrop.open { display: flex; }
+.kp-modal-card { width: 100%; max-width: 560px; background: var(--card, #ffffff); color: var(--text, #1f2937); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); overflow: hidden; }
+[data-theme="dark"] .kp-modal-card { background: var(--card, #252529); }
+.kp-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line, #e5e7eb); font-weight: 600; font-size: 15px; }
+.kp-modal-close { border: none; background: transparent; color: var(--muted, #6b7280); font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.kp-modal-close:hover { background: rgba(127, 127, 127, 0.12); color: var(--text, #1f2937); }
+.kp-modal-body { padding: 16px 18px; font-size: 14px; line-height: 1.75; }
+.kp-modal-foot { padding: 12px 18px; border-top: 1px solid var(--line, #e5e7eb); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.kp-modal-link { color: #4f46e5; text-decoration: none; font-weight: 500; }
+[data-theme="dark"] .kp-modal-link { color: #a5b4fc; }
+.kp-modal-link:hover { text-decoration: underline; }
+
+</style>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    .markdown-body { white-space: normal; line-height: 1.6; }
+    .markdown-body p { margin-bottom: 1em; }
+    .markdown-body table { border-collapse: collapse; width: 100%; margin-bottom: 1em; }
+    .markdown-body th, .markdown-body td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    .markdown-body th { color: var(--text); }
+    .markdown-body img { max-width: 100%; height: auto; }
+    .markdown-body code { background-color: rgba(175, 184, 193, 0.2); padding: 0.2em 0.4em; border-radius: 6px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>算法设计与分析做题版</h1>
+      <div class="subtitle">2026-2027-1 模拟试卷（B）全套 63 题：是非判断、单选自动判分，简答/计算/设计支持自评与解析对照。</div>
+    </div>
+    <div class="toolbar">
+      <audio id="bgmAudio" src="/audio/study-music.mp3" loop></audio>
+      <button id="bgmToggleBtn" title="播放/暂停轻音乐" class="bgm-btn">
+        <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" style="display:none;"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <span>轻音乐</span>
+      </button>
+      <button id="themeToggleBtn" title="切换亮/暗模式" class="theme-toggle">
+        <svg class="sun" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M512 256a256 256 0 1 1 0 512 256 256 0 0 1 0-512m0 76.8a179.2 179.2 0 1 0 0 358.4 179.2 179.2 0 0 0 0-358.4M512 76.8a38.4 38.4 0 0 1 38.4 38.4v76.8a38.4 38.4 0 1 1-76.8 0v-76.8A38.4 38.4 0 0 1 512 76.8m0 716.8a38.4 38.4 0 0 1 38.4 38.4v76.8a38.4 38.4 0 1 1-76.8 0v-76.8a38.4 38.4 0 0 1 38.4-38.4M125.658 200.704a38.4 38.4 0 0 1 54.336-54.336l54.336 54.336a38.4 38.4 0 1 1-54.336 54.336zm565.44 565.44a38.4 38.4 0 0 1 54.336-54.336l54.336 54.336a38.4 38.4 0 1 1-54.336 54.336zM76.8 512a38.4 38.4 0 0 1 38.4-38.4h76.8a38.4 38.4 0 1 1 0 76.8h-76.8A38.4 38.4 0 0 1 76.8 512m716.8 0a38.4 38.4 0 0 1 38.4-38.4h76.8a38.4 38.4 0 1 1 0 76.8h-76.8a38.4 38.4 0 0 1-38.4-38.4M200.704 898.342a38.4 38.4 0 0 1-54.336-54.336l54.336-54.336a38.4 38.4 0 1 1 54.336 54.336zm565.44-565.44a38.4 38.4 0 0 1-54.336-54.336l54.336-54.336a38.4 38.4 0 1 1 54.336 54.336z"></path></svg>
+        <svg class="moon" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M240.448 240.448a384 384 0 1 0 559.424 542.4 384 384 0 0 1-542.4-559.424m-12.8-59.52A460.8 460.8 0 1 1 843.072 843.072 460.8 460.8 0 0 0 227.648 180.928"></path></svg>
+      </button>
+      <select id="sectionFilter"><option value="全部">全部章节</option></select>
+      <button class="primary" id="submitBtn">提交判分</button>
+      <button id="wrongOnlyBtn">只看错题</button>
+      <button id="exportBtn">导出错题</button>
+      <button class="danger" id="resetBtn">重新做题</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="stats">
+      <div class="stat"><span>总题数</span><b id="totalCount">0</b></div>
+      <div class="stat"><span>已答</span><b id="answeredCount">0</b></div>
+      <div class="stat"><span>正确</span><b id="correctCount">0</b></div>
+      <div class="stat"><span>错题</span><b id="wrongCount">0</b></div>
+    </div>
+    <div class="nav-title">章节导航</div>
+    <div class="section-tabs" id="sectionTabs"></div>
+  </aside>
+  <section class="content" id="questionList"></section>
+</main>
+
+<div class="immersive-container" id="immersiveContainer">
+  <div class="immersive-sidebar" id="immersiveSidebar">
+    <div class="immersive-sidebar-header">
+      <h3>题号导航</h3>
+      <button id="immCloseSidebarBtn" title="收起" style="padding:4px 8px;">◀</button>
+    </div>
+    <div class="immersive-grid" id="immersiveGrid"></div>
+  </div>
+  <div class="immersive-content-wrapper">
+    <div class="immersive-topbar">
+      <div>
+        <button id="immOpenSidebarBtn" class="hidden" title="展开题号">▶ 题号</button>
+      </div>
+      <div>
+        <button id="immSubmitAllBtn" class="primary" style="margin-right:8px;">交卷 (全部提交)</button>
+        <button id="immExitBtn" class="danger">退出沉浸模式</button>
+      </div>
+    </div>
+    <div class="immersive-main">
+      <div class="immersive-question-area" id="immersiveQuestionArea"></div>
+      <div class="immersive-footer">
+        <button id="immPrevBtn">上一题 (←)</button>
+        <div class="hints">快捷键: 1-4/T-F 选选项，Enter 确认当前，←/→ 切题</div>
+        <button id="immNextBtn">下一题 (→)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+[
+  {
+    "id": "判断题-1",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 1,
+    "question": "一个方法只要能在计算机上运行，就可以称为算法。",
+    "answer": "×",
+    "analysis": "算法必须满足有穷性、确定性、可行性、输入、输出五大特性；能在计算机上运行的程序不一定满足有穷性。"
+  },
+  {
+    "id": "判断题-2",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 2,
+    "question": "算法必须满足有穷性，而程序（如操作系统）可以一直运行不终止。",
+    "answer": "√",
+    "analysis": "有穷性是算法的必要特性，程序可以不满足有穷性。"
+  },
+  {
+    "id": "判断题-3",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 3,
+    "question": "描述算法的方式只有自然语言和程序设计语言两种。",
+    "answer": "×",
+    "analysis": "描述算法的方式主要有自然语言、流程图、伪代码、程序设计语言四种。"
+  },
+  {
+    "id": "判断题-4",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 4,
+    "question": "语句的频度是指该语句在算法执行过程中被重复执行的次数。",
+    "answer": "√",
+    "analysis": "语句频度即语句在算法中重复执行的次数。"
+  },
+  {
+    "id": "判断题-5",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 5,
+    "question": "若 T(n)=O(f(n))，则 f(n) 是 T(n) 增长速度的渐近上界。",
+    "answer": "√",
+    "analysis": "大 O 记号表示算法时间复杂度的渐近上界。"
+  },
+  {
+    "id": "判断题-6",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 6,
+    "question": "评价算法优劣时，应在时间复杂度与空间复杂度之间进行权衡，不能只看时间。",
+    "answer": "√",
+    "analysis": "时间与空间复杂度常常相互制约，需综合权衡。"
+  },
+  {
+    "id": "判断题-7",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 7,
+    "question": "算法原地工作是指该算法所需的辅助空间为 O(n)。",
+    "answer": "×",
+    "analysis": "原地工作是指算法所需的辅助空间为常数阶 O(1)。"
+  },
+  {
+    "id": "判断题-8",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 8,
+    "question": "NP 完全问题是 NP 类中公认最难的一类问题，目前尚未找到多项式时间的求解算法。",
+    "answer": "√",
+    "analysis": "NP 完全问题目前尚未发现多项式时间求解算法。"
+  },
+  {
+    "id": "判断题-9",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 9,
+    "question": "递归算法只需给出递归调用形式，递归出口可有可无。",
+    "answer": "×",
+    "analysis": "缺少递归出口会导致无限递归，最终引发调用栈溢出。"
+  },
+  {
+    "id": "判断题-10",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 10,
+    "question": "Hanoi 塔问题中，盘子数每增加 1 个，最少移动次数约变为原来的 2 倍。",
+    "answer": "√",
+    "analysis": "Hanoi 塔最少移动次数为 2^n - 1，n 每增加 1，次数约翻倍。"
+  },
+  {
+    "id": "判断题-11",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 11,
+    "question": "对同一个问题，选择合适的数据结构往往能提高算法的执行效率。",
+    "answer": "√",
+    "analysis": "合适的数据结构（如堆、哈希表、邻接表等）能显著降低时间复杂度。"
+  },
+  {
+    "id": "判断题-12",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 12,
+    "question": "备忘录法在减少重复计算的同时，不会增加任何空间开销。",
+    "answer": "×",
+    "analysis": "备忘录法本质是空间换时间，需要额外存储已计算子问题的解，会增加空间开销。"
+  },
+  {
+    "id": "判断题-13",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 13,
+    "question": "将长度为 n 的数组循环右移 k 位，元素 a[i] 移动后的新下标为 (i+k) mod n。",
+    "answer": "√",
+    "analysis": "下标从 0 开始时，循环右移 k 位的下标映射即为 (i+k) mod n。"
+  },
+  {
+    "id": "判断题-14",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 14,
+    "question": "对最大子段和问题，蛮力枚举法的时间复杂度低于分治算法。",
+    "answer": "×",
+    "analysis": "最大子段和蛮力法为 O(n^2)，分治法为 O(n log n)，动态规划为 O(n)。"
+  },
+  {
+    "id": "判断题-15",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 15,
+    "question": "若一个问题分解出的子问题相互独立且解可以合并，该问题就可能适合用分治法求解。",
+    "answer": "√",
+    "analysis": "子问题相互独立且解可合并是分治法的典型适用条件。"
+  },
+  {
+    "id": "判断题-16",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 16,
+    "question": "分数背包问题可以用贪心法求得最优解。",
+    "answer": "√",
+    "analysis": "分数背包允许装入部分物品，按单位重量价值降序贪心即可求得最优解；0-1 背包则不能用贪心。"
+  },
+  {
+    "id": "判断题-17",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 17,
+    "question": "即使图中存在负权边，Dijkstra 算法依然可以保证结果正确。",
+    "answer": "×",
+    "analysis": "Dijkstra 算法要求所有边权非负，不能处理带负权边的图。"
+  },
+  {
+    "id": "判断题-18",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 18,
+    "question": "动态规划所处理的子问题通常是相互重叠的。",
+    "answer": "√",
+    "analysis": "重叠子问题与最优子结构是动态规划的两个核心要素。"
+  },
+  {
+    "id": "判断题-19",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 19,
+    "question": "在带权图中，广度优先搜索仍能直接求得单源最短路径。",
+    "answer": "×",
+    "analysis": "BFS 只能求无权图（或边权相等图）的单源最短路径，带权图需用 Dijkstra 等算法。"
+  },
+  {
+    "id": "判断题-20",
+    "section": "是非判断题",
+    "type": "judge",
+    "number": 20,
+    "question": "回溯法在搜索解空间树时采用的是广度优先的方式。",
+    "answer": "×",
+    "analysis": "回溯法 = 深度优先搜索（DFS） + 剪枝。"
+  },
+  {
+    "id": "单选题-1",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 21,
+    "question": "下列选项中，不属于算法基本特性的是（ ）",
+    "answer": "C",
+    "analysis": "算法五大基本特性为：有穷性、确定性、可行性、输入、输出；高效性属于算法评价指标。",
+    "options": [
+      {
+        "key": "A",
+        "text": "确定性"
+      },
+      {
+        "key": "B",
+        "text": "有穷性"
+      },
+      {
+        "key": "C",
+        "text": "高效性"
+      },
+      {
+        "key": "D",
+        "text": "可行性"
+      }
+    ]
+  },
+  {
+    "id": "单选题-2",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 22,
+    "question": "关于算法与程序，下列说法错误的是（ ）",
+    "answer": "C",
+    "analysis": "算法必须满足有穷性且与具体语言无关，程序可以一直运行且是用具体语言实现的，二者概念不同。",
+    "options": [
+      {
+        "key": "A",
+        "text": "算法必须满足有穷性"
+      },
+      {
+        "key": "B",
+        "text": "程序可以设计为一直运行"
+      },
+      {
+        "key": "C",
+        "text": "算法与程序是完全相同的概念"
+      },
+      {
+        "key": "D",
+        "text": "程序是算法用某种语言的具体实现"
+      }
+    ]
+  },
+  {
+    "id": "单选题-3",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 23,
+    "question": "伪代码在算法描述中的定位是（ ）",
+    "answer": "B",
+    "analysis": "伪代码介于自然语言与程序语言之间，不依赖于具体程序设计语言。",
+    "options": [
+      {
+        "key": "A",
+        "text": "等同于可运行的程序代码"
+      },
+      {
+        "key": "B",
+        "text": "介于自然语言与程序语言之间，且与具体语言无关"
+      },
+      {
+        "key": "C",
+        "text": "就是流程图的另一种画法"
+      },
+      {
+        "key": "D",
+        "text": "只能用来描述顺序结构"
+      }
+    ]
+  },
+  {
+    "id": "单选题-4",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 24,
+    "question": "语句“for(k=1;k<=n;k++) y=y*2;”中，语句 y=y*2 的频度是（ ）",
+    "answer": "C",
+    "analysis": "循环体共执行 n 次，因此语句 y=y*2 的频度为 n。",
+    "options": [
+      {
+        "key": "A",
+        "text": "n+1"
+      },
+      {
+        "key": "B",
+        "text": "n-1"
+      },
+      {
+        "key": "C",
+        "text": "n"
+      },
+      {
+        "key": "D",
+        "text": "2n"
+      }
+    ]
+  },
+  {
+    "id": "单选题-5",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 25,
+    "question": "语句“for(i=1;i<=n;i++) for(j=1;j<=i;j++) s++;”中，语句 s++ 的频度是（ ）（提示：1+2+...+n=n(n+1)/2）",
+    "answer": "C",
+    "analysis": "内层循环执行次数随 i 从 1 到 n 累加，总次数为 1+2+...+n = n(n+1)/2。",
+    "options": [
+      {
+        "key": "A",
+        "text": "n²"
+      },
+      {
+        "key": "B",
+        "text": "n(n-1)/2"
+      },
+      {
+        "key": "C",
+        "text": "n(n+1)/2"
+      },
+      {
+        "key": "D",
+        "text": "2n"
+      }
+    ]
+  },
+  {
+    "id": "单选题-6",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 26,
+    "question": "用主定理求解递归式 T(n)=4T(n/2)+n，可得 T(n)=（ ）",
+    "answer": "C",
+    "analysis": "a=4, b=2, n^(log_2 4) = n^2 > n，由主定理第一种情况得 T(n)=O(n²)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(n log n)"
+      },
+      {
+        "key": "B",
+        "text": "O(n)"
+      },
+      {
+        "key": "C",
+        "text": "O(n²)"
+      },
+      {
+        "key": "D",
+        "text": "O(log n)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-7",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 27,
+    "question": "下列时间复杂度中，增长速度最快的是（ ）",
+    "answer": "C",
+    "analysis": "复杂度增长排序：O(n) < O(n log n) < O(n²) < O(2ⁿ)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(n log n)"
+      },
+      {
+        "key": "B",
+        "text": "O(n²)"
+      },
+      {
+        "key": "C",
+        "text": "O(2ⁿ)"
+      },
+      {
+        "key": "D",
+        "text": "O(n)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-8",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 28,
+    "question": "计算算法的空间复杂度时，通常不计入的是（ ）",
+    "answer": "C",
+    "analysis": "空间复杂度只衡量算法所需的辅助空间，不计入输入数据本身占用的空间。",
+    "options": [
+      {
+        "key": "A",
+        "text": "辅助变量占用的空间"
+      },
+      {
+        "key": "B",
+        "text": "递归调用栈占用的空间"
+      },
+      {
+        "key": "C",
+        "text": "输入数据本身占用的空间"
+      },
+      {
+        "key": "D",
+        "text": "临时数组占用的空间"
+      }
+    ]
+  },
+  {
+    "id": "单选题-9",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 29,
+    "question": "关于 NP 类问题，下列说法正确的是（ ）",
+    "answer": "B",
+    "analysis": "NP 类问题是指可以在多项式时间内验证其候选解正确性的判定问题。",
+    "options": [
+      {
+        "key": "A",
+        "text": "都能在多项式时间内求解"
+      },
+      {
+        "key": "B",
+        "text": "其候选解可以在多项式时间内被验证"
+      },
+      {
+        "key": "C",
+        "text": "都不存在求解算法"
+      },
+      {
+        "key": "D",
+        "text": "NP 类与 P 类完全相同"
+      }
+    ]
+  },
+  {
+    "id": "单选题-10",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 30,
+    "question": "递归算法中如果缺少递归出口，程序运行时将（ ）",
+    "answer": "B",
+    "analysis": "没有递归出口会不断压栈进行无限递归，最终导致调用栈溢出。",
+    "options": [
+      {
+        "key": "A",
+        "text": "自动补全出口后正常结束"
+      },
+      {
+        "key": "B",
+        "text": "无限递归，最终导致调用栈溢出"
+      },
+      {
+        "key": "C",
+        "text": "只执行一次递归调用"
+      },
+      {
+        "key": "D",
+        "text": "结果不受影响"
+      }
+    ]
+  },
+  {
+    "id": "单选题-11",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 31,
+    "question": "Hanoi 塔问题中，当盘子数 n=5 时，最少需要移动的次数是（ ）",
+    "answer": "C",
+    "analysis": "2^5 - 1 = 31。",
+    "options": [
+      {
+        "key": "A",
+        "text": "15"
+      },
+      {
+        "key": "B",
+        "text": "25"
+      },
+      {
+        "key": "C",
+        "text": "31"
+      },
+      {
+        "key": "D",
+        "text": "32"
+      }
+    ]
+  },
+  {
+    "id": "单选题-12",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 32,
+    "question": "关于把递归改写为循环，下列说法正确的是（ ）",
+    "answer": "B",
+    "analysis": "一般递归可以借助显式栈模拟调用过程从而改写为循环。",
+    "options": [
+      {
+        "key": "A",
+        "text": "只有尾递归才能改写为循环"
+      },
+      {
+        "key": "B",
+        "text": "借助栈可以把一般的递归改写为循环"
+      },
+      {
+        "key": "C",
+        "text": "递归无法改写为循环"
+      },
+      {
+        "key": "D",
+        "text": "改写为循环后程序一定更慢"
+      }
+    ]
+  },
+  {
+    "id": "单选题-13",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 33,
+    "question": "递归调用过程中，各次调用的返回顺序依赖于（ ）",
+    "answer": "B",
+    "analysis": "函数调用遵循后进先出（LIFO），由调用栈管理。",
+    "options": [
+      {
+        "key": "A",
+        "text": "队列"
+      },
+      {
+        "key": "B",
+        "text": "栈"
+      },
+      {
+        "key": "C",
+        "text": "堆"
+      },
+      {
+        "key": "D",
+        "text": "数组"
+      }
+    ]
+  },
+  {
+    "id": "单选题-14",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 34,
+    "question": "实现广度优先搜索时，用来保存待访问顶点的数据结构是（ ）",
+    "answer": "B",
+    "analysis": "BFS 按层遍历，使用队列（先进先出）保存待访问顶点。",
+    "options": [
+      {
+        "key": "A",
+        "text": "栈"
+      },
+      {
+        "key": "B",
+        "text": "队列"
+      },
+      {
+        "key": "C",
+        "text": "二叉树"
+      },
+      {
+        "key": "D",
+        "text": "散列表"
+      }
+    ]
+  },
+  {
+    "id": "单选题-15",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 35,
+    "question": "用备忘录法计算斐波那契数列，与直接递归相比，其时间复杂度降为（ ）",
+    "answer": "B",
+    "analysis": "每个子问题仅计算一次，共 n 个状态，时间复杂度降为 O(n)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(log n)"
+      },
+      {
+        "key": "B",
+        "text": "O(n)"
+      },
+      {
+        "key": "C",
+        "text": "O(n log n)"
+      },
+      {
+        "key": "D",
+        "text": "O(n²)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-16",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 36,
+    "question": "已知递推式 f(1)=2，f(n)=f(n-1)+3（n≥2），则 f(4) 的值为（ ）",
+    "answer": "B",
+    "analysis": "f(1)=2, f(2)=5, f(3)=8, f(4)=11。",
+    "options": [
+      {
+        "key": "A",
+        "text": "9"
+      },
+      {
+        "key": "B",
+        "text": "11"
+      },
+      {
+        "key": "C",
+        "text": "12"
+      },
+      {
+        "key": "D",
+        "text": "14"
+      }
+    ]
+  },
+  {
+    "id": "单选题-17",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 37,
+    "question": "下列算法中，采用蛮力策略的是（ ）",
+    "answer": "A",
+    "analysis": "选择排序和冒泡排序属于蛮力策略；快排、二分查找属于分治；哈夫曼属于贪心。",
+    "options": [
+      {
+        "key": "A",
+        "text": "选择排序"
+      },
+      {
+        "key": "B",
+        "text": "快速排序"
+      },
+      {
+        "key": "C",
+        "text": "二分查找"
+      },
+      {
+        "key": "D",
+        "text": "哈夫曼算法"
+      }
+    ]
+  },
+  {
+    "id": "单选题-18",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 38,
+    "question": "对序列 (6,3,8,2,5) 进行冒泡排序（从小到大），第一趟排序结束后的序列是（ ）",
+    "answer": "A",
+    "analysis": "第一趟相邻比较交换后，最大元素 8 沉到最后，序列变为 (3,6,2,5,8)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "(3,6,2,5,8)"
+      },
+      {
+        "key": "B",
+        "text": "(3,6,8,2,5)"
+      },
+      {
+        "key": "C",
+        "text": "(2,3,5,6,8)"
+      },
+      {
+        "key": "D",
+        "text": "(6,3,8,2,5)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-19",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 39,
+    "question": "在有序表 (2,4,6,8,10,12,14,16) 上用二分查找法查找 2，所需的比较次数是（ ）",
+    "answer": "C",
+    "analysis": "第 1 次比第 4 个元素 8；第 2 次比第 2 个元素 4；第 3 次比第 1 个元素 2，共 3 次。",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "3"
+      },
+      {
+        "key": "D",
+        "text": "4"
+      }
+    ]
+  },
+  {
+    "id": "单选题-20",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 40,
+    "question": "分治法的“合并”步骤是指（ ）",
+    "answer": "A",
+    "analysis": "分治三步为：划分、求解子问题、合并（将子问题的解组合成原问题的解）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "把各个子问题的解组合成原问题的解"
+      },
+      {
+        "key": "B",
+        "text": "把原问题分解成若干子问题"
+      },
+      {
+        "key": "C",
+        "text": "递归求解每个子问题"
+      },
+      {
+        "key": "D",
+        "text": "对子问题进行排序"
+      }
+    ]
+  },
+  {
+    "id": "单选题-21",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 41,
+    "question": "对序列 (9,2,6,4,7,1,8,3) 进行归并排序，完成第一趟归并（将相邻的长度为 1 的有序段两两归并）后的序列是（ ）",
+    "answer": "A",
+    "analysis": "(9,2)->(2,9), (6,4)->(4,6), (7,1)->(1,7), (8,3)->(3,8)，结果为 (2,9,4,6,1,7,3,8)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "(2,9,4,6,1,7,3,8)"
+      },
+      {
+        "key": "B",
+        "text": "(2,4,6,9,1,3,7,8)"
+      },
+      {
+        "key": "C",
+        "text": "(1,2,3,4,6,7,8,9)"
+      },
+      {
+        "key": "D",
+        "text": "(2,9,6,4,7,1,8,3)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-22",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 42,
+    "question": "若待排序序列已经基本有序，且每次划分总选第一个元素作基准，则快速排序会退化为（ ）",
+    "answer": "D",
+    "analysis": "每次划分都极度不平衡，递归深度为 n，时间复杂度退化为 O(n²)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(log n)"
+      },
+      {
+        "key": "B",
+        "text": "O(n)"
+      },
+      {
+        "key": "C",
+        "text": "O(n log n)"
+      },
+      {
+        "key": "D",
+        "text": "O(n²)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-23",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 43,
+    "question": "最优子结构性质的含义是（ ）",
+    "answer": "A",
+    "analysis": "最优子结构是指原问题的最优解包含了其子问题的最优解。",
+    "options": [
+      {
+        "key": "A",
+        "text": "问题的最优解中包含了其子问题的最优解"
+      },
+      {
+        "key": "B",
+        "text": "每一步的局部最优选择就是全局最优"
+      },
+      {
+        "key": "C",
+        "text": "各子问题之间互不重叠"
+      },
+      {
+        "key": "D",
+        "text": "必须枚举所有可能的解"
+      }
+    ]
+  },
+  {
+    "id": "单选题-24",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 44,
+    "question": "对权值集合 {1,2,4,6} 构造哈夫曼树，其带权路径长度 WPL 为（ ）",
+    "answer": "A",
+    "analysis": "合并过程：1+2=3，3+4=7，7+6=13；WPL = 3 + 7 + 13 = 23。",
+    "options": [
+      {
+        "key": "A",
+        "text": "23"
+      },
+      {
+        "key": "B",
+        "text": "25"
+      },
+      {
+        "key": "C",
+        "text": "24"
+      },
+      {
+        "key": "D",
+        "text": "26"
+      }
+    ]
+  },
+  {
+    "id": "单选题-25",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 45,
+    "question": "关于 Prim 算法与 Kruskal 算法，下列说法正确的是（ ）",
+    "answer": "B",
+    "analysis": "Prim 从起点扩展顶点，Kruskal 按权值从小到大选不构成回路的边；两者都用于无向连通网。",
+    "options": [
+      {
+        "key": "A",
+        "text": "Prim 算法从边出发选边，Kruskal 算法从顶点出发扩展连通块"
+      },
+      {
+        "key": "B",
+        "text": "Prim 算法每次选取与当前连通块相连的最短边来扩展顶点，Kruskal 算法每次选取权值最小且不构成回路的边"
+      },
+      {
+        "key": "C",
+        "text": "两种算法都只适用于有向图"
+      },
+      {
+        "key": "D",
+        "text": "Kruskal 算法必须先指定一个起点"
+      }
+    ]
+  },
+  {
+    "id": "单选题-26",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 46,
+    "question": "动态规划的基本要素包括（ ）",
+    "answer": "A",
+    "analysis": "动态规划的核心要素为最优子结构、重叠子问题（以及状态转移方程）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "最优子结构和重叠子问题"
+      },
+      {
+        "key": "B",
+        "text": "贪心选择和随机化策略"
+      },
+      {
+        "key": "C",
+        "text": "递归出口和调用栈"
+      },
+      {
+        "key": "D",
+        "text": "剪枝函数和回溯"
+      }
+    ]
+  },
+  {
+    "id": "单选题-27",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 47,
+    "question": "0-1 背包问题中，设 f(i,j) 表示从前 i 件物品中选择装入容量为 j 的背包所能获得的最大价值，则“装入第 i 件物品”这一选择对应的价值表达式是（ ）",
+    "answer": "A",
+    "analysis": "装入第 i 件物品需腾出 w_i 容量并获得 v_i 价值，对应 f(i-1, j-w_i) + v_i。",
+    "options": [
+      {
+        "key": "A",
+        "text": "f(i-1,j-w_i)+v_i"
+      },
+      {
+        "key": "B",
+        "text": "f(i-1,j)+v_i"
+      },
+      {
+        "key": "C",
+        "text": "f(i,j-w_i)"
+      },
+      {
+        "key": "D",
+        "text": "f(i-1,j-v_i)+w_i"
+      }
+    ]
+  },
+  {
+    "id": "单选题-28",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 48,
+    "question": "最大子段和问题中，设 b(j) 表示以 a_j 结尾的最大子段和，当 b(j-1)<0 时，b(j) 应取（ ）",
+    "answer": "B",
+    "analysis": "当 b(j-1)<0 时，前面的子段只会拖累总和，应舍弃并从 a_j 重新开始，即 b(j)=a_j。",
+    "options": [
+      {
+        "key": "A",
+        "text": "b(j-1)+a_j"
+      },
+      {
+        "key": "B",
+        "text": "a_j"
+      },
+      {
+        "key": "C",
+        "text": "b(j-1)"
+      },
+      {
+        "key": "D",
+        "text": "0"
+      }
+    ]
+  },
+  {
+    "id": "单选题-29",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 49,
+    "question": "用邻接矩阵存储 n 个顶点的图，所需存储空间的量级为（ ）",
+    "answer": "A",
+    "analysis": "邻接矩阵是一个 n×n 的二维数组，空间复杂度为 O(n²)。",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(n²)"
+      },
+      {
+        "key": "B",
+        "text": "O(n)"
+      },
+      {
+        "key": "C",
+        "text": "O(e)"
+      },
+      {
+        "key": "D",
+        "text": "O(n+e)"
+      }
+    ]
+  },
+  {
+    "id": "单选题-30",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 50,
+    "question": "邻接表特别适用于存储（ ）",
+    "answer": "A",
+    "analysis": "邻接表仅存储实际存在的边，空间开销 O(n+e)，适合稀疏图。",
+    "options": [
+      {
+        "key": "A",
+        "text": "稀疏图，空间开销为 O(n+e)"
+      },
+      {
+        "key": "B",
+        "text": "稠密图"
+      },
+      {
+        "key": "C",
+        "text": "完全图"
+      },
+      {
+        "key": "D",
+        "text": "只能存储无向图"
+      }
+    ]
+  },
+  {
+    "id": "单选题-31",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 51,
+    "question": "某无向图有顶点 v1~v4，邻接关系为：v1 与 v2、v4 相邻；v2 与 v1、v3 相邻；v3 与 v2、v4 相邻；v4 与 v1、v3 相邻。从 v1 出发、按顶点编号从小到大访问邻接点，其广度优先搜索遍历序列为（ ）",
+    "answer": "B",
+    "analysis": "第 1 层 v1；第 2 层按编号顺序访问 v2、v4；第 3 层由 v2 访问未访问的 v3，序列为 v1 v2 v4 v3。",
+    "options": [
+      {
+        "key": "A",
+        "text": "v1 v2 v3 v4"
+      },
+      {
+        "key": "B",
+        "text": "v1 v2 v4 v3"
+      },
+      {
+        "key": "C",
+        "text": "v1 v4 v2 v3"
+      },
+      {
+        "key": "D",
+        "text": "v1 v4 v3 v2"
+      }
+    ]
+  },
+  {
+    "id": "单选题-32",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 52,
+    "question": "关于广度优先搜索的访问顺序，下列说法正确的是（ ）",
+    "answer": "B",
+    "analysis": "BFS 借助队列，按距离起点的层数由近及远依次访问。",
+    "options": [
+      {
+        "key": "A",
+        "text": "沿一条路径一直深入到底，再回头访问其他分支"
+      },
+      {
+        "key": "B",
+        "text": "顶点按距离起点的层数由近及远被依次访问"
+      },
+      {
+        "key": "C",
+        "text": "必须使用栈来保存待访问的顶点"
+      },
+      {
+        "key": "D",
+        "text": "访问顺序与顶点的编号完全无关"
+      }
+    ]
+  },
+  {
+    "id": "单选题-33",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 53,
+    "question": "在第 51 题所述的无向图中，从 v1 出发、按顶点编号从小到大访问邻接点，其深度优先搜索遍历序列为（ ）",
+    "answer": "A",
+    "analysis": "v1 -> v2 -> v3 -> v4，一路深入到底。",
+    "options": [
+      {
+        "key": "A",
+        "text": "v1 v2 v3 v4"
+      },
+      {
+        "key": "B",
+        "text": "v1 v2 v4 v3"
+      },
+      {
+        "key": "C",
+        "text": "v1 v4 v3 v2"
+      },
+      {
+        "key": "D",
+        "text": "v1 v4 v2 v3"
+      }
+    ]
+  },
+  {
+    "id": "单选题-34",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 54,
+    "question": "求解“从 n 个元素的集合中选出满足条件的子集”这类问题时，其解空间通常组织为（ ）",
+    "answer": "A",
+    "analysis": "子集选择问题对应子集树；排列问题对应排列树。",
+    "options": [
+      {
+        "key": "A",
+        "text": "子集树"
+      },
+      {
+        "key": "B",
+        "text": "排列树"
+      },
+      {
+        "key": "C",
+        "text": "二叉排序树"
+      },
+      {
+        "key": "D",
+        "text": "B 树"
+      }
+    ]
+  },
+  {
+    "id": "单选题-35",
+    "section": "单项选择题",
+    "type": "single",
+    "number": 55,
+    "question": "n 皇后问题中，判断位于 (i,j) 与 (k,l) 的两个皇后是否处于同一条对角线的条件是（ ）",
+    "answer": "A",
+    "analysis": "处于同一条主/副对角线等价于行差绝对值等于列差绝对值，即 |i-k|=|j-l|。",
+    "options": [
+      {
+        "key": "A",
+        "text": "|i-k|=|j-l|"
+      },
+      {
+        "key": "B",
+        "text": "i=k"
+      },
+      {
+        "key": "C",
+        "text": "j=l"
+      },
+      {
+        "key": "D",
+        "text": "|i-k|>|j-l|"
+      }
+    ]
+  },
+  {
+    "id": "简答题-1",
+    "section": "简答题",
+    "type": "text",
+    "number": 56,
+    "question": "什么是算法？算法应具备哪些基本特性？请说明算法与程序之间的区别。（提示：区别可从有穷性、与程序设计语言的关系两方面说明）（4 分）",
+    "answer": "- **算法定义**：算法是对特定问题求解步骤的一种描述，是指令的有限序列。（1 分）\n- **基本特性**：有穷性、确定性、可行性、输入、输出。（答出 4 个及以上得 1 分）\n- **算法与程序的区别**：\n  1. 算法必须满足有穷性，程序可以不满足有穷性（如操作系统）；（1 分）\n  2. 算法与具体语言无关，程序是算法用某种程序设计语言的具体实现。（1 分）"
+  },
+  {
+    "id": "简答题-2",
+    "section": "简答题",
+    "type": "text",
+    "number": 57,
+    "question": "试从程序结构、执行效率和存储开销三个方面，比较递归与循环各自的优缺点（各答出 2 点）。（4 分）",
+    "answer": "- **程序结构**：递归程序简洁清晰、贴合问题的递归定义；循环程序对递归结构明显的问题较复杂、可读性差。（1 分）\n- **执行效率**：递归因函数调用与可能的重复计算，时间效率较低；循环效率高。（1 分）\n- **存储开销**：递归占用调用栈，空间开销大；循环一般只需少量辅助变量，空间开销小。（1 分）\n- **综上**：两者可相互转换，应根据问题特点选择。（1 分）"
+  },
+  {
+    "id": "简答题-3",
+    "section": "简答题",
+    "type": "text",
+    "number": 58,
+    "question": "以归并排序为例，说明分治法的三个基本步骤，并归纳分治法的适用条件。（4 分）",
+    "answer": "- **三个基本步骤（以归并排序为例，1.5 分）**：\n  1. **分解**：将待排序序列从中点划分为两个长度大致相等的子序列；\n  2. **求解子问题**：递归地对两个子序列排序，子序列长度为 1 时自然有序；\n  3. **合并**：将两个有序子序列归并为一个有序序列。\n- **适用条件（2.5 分）**：\n  1. 问题规模缩小到一定程度后容易解决；\n  2. 问题可分解为若干个相同模式的子问题；\n  3. 各子问题相互独立；\n  4. 子问题的解可以合并为原问题的解。"
+  },
+  {
+    "id": "简答题-4",
+    "section": "简答题",
+    "type": "text",
+    "number": 59,
+    "question": "简述用动态规划法求解问题的基本步骤，并说明它与分治法、贪心法的主要区别。（4 分）",
+    "answer": "- **基本步骤（2 分）**：① 分析问题是否具有最优子结构；② 定义状态并写出状态转移方程；③ 确定边界条件；④ 按自底向上（或带备忘录）的方式计算；⑤ 根据计算结果构造最优解。\n- **主要区别**：\n  1. **与分治法**：分治法要求子问题相互独立，动态规划处理的子问题相互重叠，动态规划通过保存子问题的解避免重复计算；（1 分）\n  2. **与贪心法**：贪心法每步只作当前看来最优的选择，动态规划每步考察所有可能的选择，因而能保证全局最优。（1 分）"
+  },
+  {
+    "id": "简答题-5",
+    "section": "简答题",
+    "type": "text",
+    "number": 60,
+    "question": "简述回溯法的基本思想，说明它与深度优先搜索的联系，并解释剪枝的意义。（4 分）",
+    "answer": "- **基本思想与联系（2 分）**：回溯法按深度优先的方式系统地搜索问题的解空间树，从根出发逐层扩展，是深度优先搜索加上剪枝策略的搜索方法。\n- **剪枝的意义（2 分）**：当判断当前分支不可能包含可行解或最优解时（不满足约束条件或限界条件），提前放弃该分支、不再深入，从而大幅减少搜索的结点数量，提高求解效率。"
+  },
+  {
+    "id": "计算题-1",
+    "section": "计算题",
+    "type": "text",
+    "number": 61,
+    "question": "某文件由字符 A、B、C、D、E、F 组成，各字符的出现频度分别为 3、5、8、13、21、28。\n(1) 以频度为权值构造哈夫曼树（要求画出树的结构）；（5 分）\n(2) 计算该哈夫曼树的带权路径长度 WPL；（2 分）\n(3) 写出各字符的哈夫曼编码。（3 分）",
+    "answer": "1. **合并过程（5 分）**：3+5=8；8+8=16；13+16=29；21+28=49；29+49=78。\n   - 树结构：根 78，左子树 29、右子树 49；29 的左子树 13、右子树 16；49 的左子树 21、右子树 28；16 的左子树 8（由 3、5 合并）、右子树 8（原权值）；8 的左子树 3、右子树 5。\n2. **WPL（2 分）**：`WPL = 8 + 16 + 29 + 49 + 78 = 180`（或 $13\\times 2 + 21\\times 2 + 28\\times 2 + 8\\times 3 + 3\\times 4 + 5\\times 4 = 180$）。\n3. **各字符编码（3 分，左 0 右 1）**：`D(13): 00`，`E(21): 10`，`F(28): 11`，`C(8): 011`，`A(3): 0100`，`B(5): 0101`（左右 0/1 可互换，前后一致即给分）。"
+  },
+  {
+    "id": "计算题-2",
+    "section": "计算题",
+    "type": "text",
+    "number": 62,
+    "question": "0-1 背包问题：背包容量 C=8，共有 4 件物品：w=[2,3,4,5]，v=[3,4,6,7]。状态转移方程为 f(i,j)=max{f(i-1,j), f(i-1,j-w_i)+v_i}（j>=w_i），当 j<w_i 时 f(i,j)=f(i-1,j)。\n(1) 填写完整的二维 DP 表（f(0,j)=0, f(i,0)=0）；（5 分）\n(2) 从 f(4,8) 开始逐行比较回溯，求出装入背包的物品组合及最大价值；（4 分）\n(3) 说明“装入第 i 件物品”与“不装入第 i 件物品”分别对应哪一项。（1 分）",
+    "answer": "1. **DP 表（5 分）**：\n\n| f(i,j) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| i=1 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |\n| i=2 | 0 | 0 | 3 | 4 | 4 | 7 | 7 | 7 | 7 |\n| i=3 | 0 | 0 | 3 | 4 | 6 | 7 | 9 | 10 | 10 |\n| i=4 | 0 | 0 | 3 | 4 | 6 | 7 | 9 | 10 | 11 |\n\n2. **回溯过程（4 分）**：\n   - f(4,8)=11 ≠ f(3,8)=10 → 物品 4 装入，剩余容量 8-5=3；\n   - f(3,3)=4 = f(2,3)=4 → 物品 3 未装入；\n   - f(2,3)=4 ≠ f(1,3)=3 → 物品 2 装入，剩余容量 3-3=0。\n   - 结论：装入物品 **2、4**，总重量 3+5=8，最大价值 **11**。\n3. **含义说明（1 分）**：“不装入第 i 件”对应 `f(i-1,j)`；“装入第 i 件”对应 `f(i-1,j-w_i)+v_i`。"
+  },
+  {
+    "id": "设计题-1",
+    "section": "设计题",
+    "type": "text",
+    "number": 63,
+    "question": "【校园图书配送路线规划】某高校图书馆总馆每天需要向分布在校园各处的多个图书分馆配送图书。总馆与各分馆之间、各分馆之间由若干条道路相连，每条道路的里程已知，道路均可双向通行。现要求为送书车规划从总馆出发到每一个分馆的最短行车路线。（15 分）\n(1) 问题建模：给出变量、输入、输出及约束条件；（4 分）\n(2) 算法选择：说明所选算法，并给出选择理由；（4 分）\n(3) 用伪代码描述算法的主要步骤；（5 分）\n(4) 分析算法的时间复杂度和空间复杂度。（2 分）",
+    "answer": "1. **问题建模（4 分）**：\n   - 变量：带权无向图 G=(V,E)，顶点集 V 表示总馆及各分馆（n 个顶点），边集 E 表示道路，边权 w(u,v) 表示道路里程。\n   - 输入：图的邻接矩阵（或邻接表）及起点 s（总馆）。\n   - 输出：s 到其余每个顶点的最短路径长度 `dist[]` 及行驶路线（前驱数组 `pre[]`）。\n   - 约束条件：边权非负（里程非负）；道路双向通行（无向图）。\n2. **算法选择及理由（4 分）**：\n   - 选择 **Dijkstra 算法**。\n   - 理由：① 本问题属于带非负权图的单源最短路径问题，前提条件满足；② 时间复杂度 O(n²)（堆优化 O((n+e)log n)），在校园道路网规模下高效可行，且保证求得最优解。\n3. **伪代码（5 分）**：\n```text\n算法 ShortestRoute(G, s)\n输入：道路网 G 的邻接矩阵 w[1..n][1..n]，总馆 s\n输出：最短里程数组 dist[]，前驱数组 pre[]\n1. 初始化：对每个顶点 v，dist[v] ← ∞，pre[v] ← -1；dist[s] ← 0；S ← 空集\n2. while S ≠ V do\n3.     在 V-S 中选取 dist 值最小的顶点 u，将 u 加入 S\n4.     for u 的每个邻接点 v do\n5.         if dist[u] + w(u,v) < dist[v] then\n6.             dist[v] ← dist[u] + w(u,v); pre[v] ← u\n7. 输出 dist[]；由 pre[] 自终点向回追溯即得各最短行车路线\n```\n4. **复杂度分析（2 分）**：时间复杂度 O(n²)（邻接表+堆为 O((n+e)log n)）；空间复杂度 O(n²)（邻接表为 O(n+e)）。"
+  }
+]
+];
+const state = { answers: {}, submitted: false, wrongOnly: false, selfMarks: {} };
+const sections = ['全部', ...Array.from(new Set(QUESTIONS.map(q => q.section)))];
+const $ = id => document.getElementById(id);
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+function isMulti(q) { return q.type === 'multi'; }
+function isJudge(q) { return q.type === 'judge'; }
+
+function isAnswered(q) {
+  if (isMulti(q)) {
+    const sel = state.answers[q.id];
+    return Array.isArray(sel) && sel.length > 0;
+  }
+  return Boolean(state.answers[q.id]);
+}
+
+function isCorrect(q) {
+  if (q.type === 'text') return state.selfMarks && state.selfMarks[q.id] === 'correct';
+  if (isMulti(q)) {
+    const sel = state.answers[q.id];
+    if (!Array.isArray(sel) || sel.length === 0) return false;
+    const correct = q.answer.split('').sort().join('');
+    const selected = [...sel].sort().join('');
+    return correct === selected;
+  }
+  if (isJudge(q)) {
+    return state.answers[q.id] === q.answer;
+  }
+  return state.answers[q.id] === q.answer;
+}
+
+function isWrong(q) {
+  if (q.type === 'text') return state.selfMarks && state.selfMarks[q.id] === 'wrong';
+  if (!state.submitted) return false;
+  if (!isAnswered(q)) return false;
+  return !isCorrect(q);
+}
+
+function getMultiDisplay(q) {
+  const sel = state.answers[q.id] || [];
+  return Array.isArray(sel) ? sel.sort().join('') : '';
+}
+
+function renderFilters() {
+  const currentSection = $('sectionFilter').value || '全部';
+  $('sectionFilter').innerHTML = sections.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
+  $('sectionFilter').value = sections.includes(currentSection) ? currentSection : '全部';
+  $('sectionTabs').innerHTML = sections.map(s => '<button data-section="' + escapeHtml(s) + '" class="' + (s === $('sectionFilter').value ? 'active' : '') + '">' + escapeHtml(s) + '（' + (s==='全部'?QUESTIONS.length:QUESTIONS.filter(q=>q.section===s).length) + '）</button>').join('');
+  document.querySelectorAll('#sectionTabs button').forEach(btn => btn.onclick = () => {
+    $('sectionFilter').value = btn.dataset.section;
+    render();
+    $('questionList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function renderQuestion(q) {
+  const statusClass = state.submitted || q.type === 'text' ? (isCorrect(q) ? 'correct' : isWrong(q) ? 'wrong' : '') : '';
+  const answer = isMulti(q) ? getMultiDisplay(q) : (state.answers[q.id] || '');
+  const resultVisible = state.submitted ? 'show' : '';
+  const multiHint = isMulti(q) ? '<div style="margin-top:6px;font-size:12px;color:var(--warn);">多选题：需选中全部正确选项才能得分</div>' : '';
+  let objectiveResult = '';
+  if (state.submitted && q.type !== 'text') {
+    objectiveResult = '<div class="result ' + resultVisible + '"><div class="' + (isCorrect(q) ? 'ok' : 'bad') + '">' + (isCorrect(q) ? '回答正确' : answer ? '回答错误' : '未作答') + '</div><div>你的答案：' + escapeHtml(answer || '未作答') + '；正确答案：' + escapeHtml(q.answer) + '</div><div class="analysis">解析：' + escapeHtml(q.analysis) + '</div></div>';
+  }
+  const textResult = q.type === 'text' && state.submitted ? '<div class="result show"><div><b>参考答案/解析：</b></div><div class="analysis markdown-body">' + (typeof marked !== 'undefined' ? marked.parse(q.answer.replace(/\\/g, '\\\\')) : escapeHtml(q.answer).replace(/\n/g, '<br>')) + '</div><div class="self-check"><button data-self="correct" data-id="' + q.id + '">我答对了</button><button data-self="wrong" data-id="' + q.id + '">我答错了</button><span class="badge">' + (state.selfMarks && state.selfMarks[q.id] === 'correct' ? '已标记正确' : state.selfMarks && state.selfMarks[q.id] === 'wrong' ? '已加入错题' : '待自评') + '</span></div></div>' : '';
+  let body = '';
+  if (q.type === 'text') {
+    body = '<textarea data-text="' + q.id + '" placeholder="在这里输入你的答案，提交后对照参考答案自评。">' + escapeHtml(answer) + '</textarea>';
+  } else if (isJudge(q)) {
+    body = '<div class="options"><label class="option"><input type="radio" name="' + q.id + '" value="√" ' + (answer==='√'?'checked':'') + '> <b>√</b> <span>正确</span></label><label class="option"><input type="radio" name="' + q.id + '" value="×" ' + (answer==='×'?'checked':'') + '> <b>×</b> <span>错误</span></label></div>';
+  } else if (isMulti(q)) {
+    const sel = state.answers[q.id] || [];
+    body = '<div class="options">' + q.options.map(opt => '<label class="option"><input type="checkbox" data-multi="' + q.id + '" value="' + escapeHtml(opt.key) + '" ' + (Array.isArray(sel) && sel.includes(opt.key) ? 'checked' : '') + '> <b>' + escapeHtml(opt.key) + '.</b> <span>' + escapeHtml(opt.text) + '</span></label>').join('') + '</div>' + multiHint;
+  } else {
+    body = '<div class="options">' + q.options.map(opt => '<label class="option"><input type="radio" name="' + q.id + '" value="' + escapeHtml(opt.key) + '" ' + (answer===opt.key?'checked':'') + '> <b>' + escapeHtml(opt.key) + '.</b> <span>' + escapeHtml(opt.text) + '</span></label>').join('') + '</div>';
+  }
+  const typeBadge = q.type === 'text' ? '主观题' : isMulti(q) ? '多选题' : isJudge(q) ? '判断题' : '单选题';
+  const qTitleContent = (q.type === 'text' && typeof marked !== 'undefined') ? marked.parse(q.question.replace(/\\/g, '\\\\')) : escapeHtml(q.question);
+  const titleClass = q.type === 'text' ? 'q-title markdown-body' : 'q-title';
+  const kpList = (window.QUESTION_KP_MAP && window.QUESTION_KP_MAP[q.id]) || [];
+  const kpHtml = kpList.length ? '<div class="kp-chips">' + kpList.map(k => '<button type="button" class="kp-chip" data-kp="' + escapeHtml(k.key) + '">📌 关联考点：' + escapeHtml(k.title) + '</button>').join('') + '</div>' : '';
+  return '<article class="question-card ' + statusClass + '" data-id="' + q.id + '"><div class="q-head"><div class="badge">' + escapeHtml(q.section) + ' · 第 ' + q.number + ' 题</div><div class="badge">' + typeBadge + '</div></div><div class="' + titleClass + '">' + qTitleContent + '</div>' + body + kpHtml + objectiveResult + textResult + '</article>';
+}
+
+function filteredQuestions() {
+  const section = $('sectionFilter').value || '全部';
+  return QUESTIONS.filter(q => {
+    if (section !== '全部' && q.section !== section) return false;
+    if (state.wrongOnly && !isWrong(q)) return false;
+    return true;
+  });
+}
+
+function render() {
+  renderFilters();
+  const list = filteredQuestions();
+  $('questionList').innerHTML = list.length ? list.map(renderQuestion).join('') : '<div class="empty">当前筛选条件下没有题目。</div>';
+  bindInputs();
+  updateStats();
+} 
+  if (typeof typesetMath === 'function') typesetMath();
+
+function bindInputs() {
+  document.querySelectorAll('textarea[data-text]').forEach(input => input.oninput = e => { state.answers[e.target.dataset.text] = e.target.value; updateStats(); });
+  document.querySelectorAll('button[data-self]').forEach(btn => btn.onclick = () => { if (!state.selfMarks) state.selfMarks = {}; state.selfMarks[btn.dataset.id] = btn.dataset.self; render(); });
+  document.querySelectorAll('input[type="radio"]').forEach(input => input.onchange = e => {
+    state.answers[e.target.name] = e.target.value;
+    updateStats();
+  });
+  document.querySelectorAll('input[type="checkbox"][data-multi]').forEach(input => input.onchange = e => {
+    const qid = e.target.dataset.multi;
+    if (!state.answers[qid]) state.answers[qid] = [];
+    if (!Array.isArray(state.answers[qid])) state.answers[qid] = [];
+    const val = e.target.value;
+    if (e.target.checked) {
+      if (!state.answers[qid].includes(val)) state.answers[qid].push(val);
+    } else {
+      state.answers[qid] = state.answers[qid].filter(v => v !== val);
+    }
+    updateStats();
+  });
+}
+
+function updateStats() {
+  $('totalCount').textContent = QUESTIONS.length;
+  $('answeredCount').textContent = QUESTIONS.filter(isAnswered).length;
+  $('correctCount').textContent = QUESTIONS.filter(q => state.submitted && isCorrect(q)).length;
+  $('wrongCount').textContent = QUESTIONS.filter(isWrong).length;
+}
+
+function exportWrong() {
+  const wrong = QUESTIONS.filter(isWrong);
+  if (!wrong.length) { alert('当前没有错题可导出。'); return; }
+  const nl = String.fromCharCode(10);
+  const br = '<br>';
+  const rows = wrong.map(q => {
+    const yourAnswer = isMulti(q) ? getMultiDisplay(q) : (state.answers[q.id] || '未作答');
+    const typeStr = q.type === 'text' ? '主观题' : isMulti(q) ? '多选' : isJudge(q) ? '判断' : '单选';
+    return '<section><h2>' + escapeHtml(q.section) + ' 第 ' + q.number + ' 题（' + typeStr + '）</h2><p>' + escapeHtml(q.question).split(nl).join(br) + '</p><p><b>你的答案：</b>' + escapeHtml(yourAnswer || '未作答').split(nl).join(br) + '</p><p><b>正确答案：</b>' + escapeHtml(q.answer).split(nl).join(br) + '</p>' + (q.type !== 'text' ? '<p><b>解析：</b>' + escapeHtml(q.analysis).split(nl).join(br) : '') + '</p></section>';
+  }).join(nl);
+  const doc = '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>软项目管错题导出</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;max-width:920px;margin:30px auto;padding:0 18px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}h1{color:#1d4ed8}</style></head><body><h1>软项目管错题导出</h1><p>共 ' + wrong.length + ' 道错题，导出时间：' + new Date().toLocaleString() + '</p>' + rows + '</body></html>';
+  const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '软项目管错题导出.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$('submitBtn').onclick = () => { state.submitted = true; state.wrongOnly = false; $('wrongOnlyBtn').textContent = '只看错题'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+$('wrongOnlyBtn').onclick = () => { state.wrongOnly = !state.wrongOnly; $('wrongOnlyBtn').textContent = state.wrongOnly ? '查看全部' : '只看错题'; render(); };
+$('exportBtn').onclick = exportWrong;
+$('resetBtn').onclick = () => { if (!confirm('确定要清空所有作答记录吗？')) return; state.answers = {}; state.submitted = false; state.wrongOnly = false; state.selfMarks = {}; $('wrongOnlyBtn').textContent = '只看错题'; render(); };
+$('sectionFilter').onchange = render;
+render();
+
+const themeToggleBtn = $('themeToggleBtn');
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('quiz-theme', theme);
+}
+const savedTheme = localStorage.getItem('quiz-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+setTheme(savedTheme);
+themeToggleBtn.onclick = () => {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+};
+
+// ================= 沉浸式刷题逻辑 =================
+let isImmersive = false;
+let immIndex = 0;
+let immQuestions = [];
+let immSubmittedIds = new Set(); 
+
+// Check if multi type
+function _isMType(q) {
+  return q.type === 'multiple' || q.type === 'multi';
+}
+
+const enterBtn = document.createElement('button');
+enterBtn.textContent = '沉浸模式';
+enterBtn.style.fontWeight = 'bold';
+enterBtn.style.color = 'var(--primary)';
+enterBtn.style.borderColor = 'var(--primary)';
+enterBtn.onclick = () => {
+  isImmersive = true;
+  document.body.classList.add('immersive-mode');
+  immQuestions = filteredQuestions();
+  immIndex = 0;
+  renderImmersive();
+};
+document.querySelector('.toolbar').insertBefore(enterBtn, document.querySelector('.toolbar').firstChild);
+
+$('immExitBtn').onclick = () => {
+  isImmersive = false;
+  document.body.classList.remove('immersive-mode');
+  render();
+};
+
+$('immSubmitAllBtn').onclick = () => {
+  if(confirm('确认全部提交（交卷）吗？')) {
+    state.submitted = true;
+    renderImmersive();
+    updateStats();
+  }
+};
+
+$('immCloseSidebarBtn').onclick = () => {
+  $('immersiveSidebar').classList.add('collapsed');
+  $('immOpenSidebarBtn').classList.remove('hidden');
+};
+$('immOpenSidebarBtn').onclick = () => {
+  $('immersiveSidebar').classList.remove('collapsed');
+  $('immOpenSidebarBtn').classList.add('hidden');
+};
+
+function renderImmersiveGrid() {
+  const originalSub = state.submitted;
+  $('immersiveGrid').innerHTML = immQuestions.map((q, i) => {
+    state.submitted = originalSub || immSubmittedIds.has(q.id);
+    let cls = '';
+    if (state.submitted || q.type === 'text') {
+      if (isCorrect(q)) cls = 'correct';
+      else if (isWrong(q)) cls = 'wrong';
+      else if (isAnswered(q)) cls = 'answered';
+    } else {
+      if (isAnswered(q)) cls = 'answered';
+    }
+    if (i === immIndex) cls += ' active';
+    return `<button class="${cls}" data-imm-idx="${i}">${i + 1}</button>`;
+  }).join('');
+  state.submitted = originalSub;
+
+  document.querySelectorAll('#immersiveGrid button').forEach(btn => {
+    btn.onclick = () => { immIndex = parseInt(btn.dataset.immIdx); renderImmersive(); };
+  });
+  
+  const activeBtn = document.querySelector('#immersiveGrid button.active');
+  if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+}
+
+function renderImmersive() {
+  if (!immQuestions.length) {
+    $('immersiveQuestionArea').innerHTML = '<div class="empty">当前没有题目可刷</div>';
+    return;
+  }
+  if (immIndex >= immQuestions.length) immIndex = immQuestions.length - 1;
+  if (immIndex < 0) immIndex = 0;
+  
+  const q = immQuestions[immIndex];
+  
+  const originalSub = state.submitted;
+  state.submitted = originalSub || immSubmittedIds.has(q.id);
+  
+  let qHtml = '';
+  if (_isMType(q)) {
+    const statusClass = state.submitted ? (isCorrect(q) ? 'correct' : isWrong(q) ? 'wrong' : '') : '';
+    const answer = state.answers[q.id] || [];
+    const ansArray = Array.isArray(answer) ? answer : [answer].filter(Boolean);
+    const resultVisible = state.submitted ? 'show' : '';
+    const objectiveResult = state.submitted ? `<div class="result ${resultVisible}"><div class="${isCorrect(q) ? 'ok' : 'bad'}">${isCorrect(q) ? '回答正确' : ansArray.length ? '回答错误' : '未作答'}</div><div>你的答案：${escapeHtml(ansArray.join(',') || '未作答')}；正确答案：${escapeHtml(q.answer)}</div><div class="analysis">解析：${escapeHtml(q.analysis)}</div></div>` : '';
+    
+    const body = `<div class="options">${q.options.map(opt => `<label class="option"><input type="checkbox" name="${q.id}" value="${escapeHtml(opt.key)}" ${ansArray.includes(opt.key)?'checked':''}> <b>${escapeHtml(opt.key)}.</b> <span>${escapeHtml(opt.text)}</span></label>`).join('')}</div>`;
+    
+    qHtml = `<article class="question-card ${statusClass}" data-id="${q.id}"><div class="q-head"><div class="badge">${escapeHtml(q.section)} · 第 ${q.number} 题</div><div class="badge">多选题</div></div><div class="q-title">${escapeHtml(q.question)}</div>${body}${objectiveResult}</article>`;
+  } else {
+    qHtml = renderQuestion(q);
+  }
+  
+  state.submitted = originalSub;
+  
+  $('immersiveQuestionArea').innerHTML = qHtml;
+  
+  document.querySelectorAll('#immersiveQuestionArea input[type="radio"]').forEach(input => input.onchange = e => { state.answers[e.target.name] = e.target.value; renderImmersiveGrid(); updateStats(); });
+  document.querySelectorAll('#immersiveQuestionArea input[type="checkbox"]').forEach(input => input.onchange = e => { 
+    const qid = e.target.name;
+    let arr = state.answers[qid] || [];
+    if (!Array.isArray(arr)) arr = [arr].filter(Boolean);
+    if (e.target.checked) { if (!arr.includes(e.target.value)) arr.push(e.target.value); }
+    else { arr = arr.filter(v => v !== e.target.value); }
+    arr.sort();
+    state.answers[qid] = arr;
+    renderImmersiveGrid(); updateStats();
+  });
+  document.querySelectorAll('#immersiveQuestionArea textarea[data-text]').forEach(input => input.oninput = e => { state.answers[e.target.dataset.text] = e.target.value; renderImmersiveGrid(); updateStats(); });
+  document.querySelectorAll('#immersiveQuestionArea button[data-self]').forEach(btn => btn.onclick = () => { state.selfMarks[btn.dataset.id] = btn.dataset.self; renderImmersive(); updateStats(); });
+  
+  $('immPrevBtn').disabled = immIndex === 0;
+  $('immNextBtn').disabled = immIndex === immQuestions.length - 1;
+  renderImmersiveGrid();
+} 
+  if (typeof typesetMath === 'function') typesetMath();
+
+$('immPrevBtn').onclick = () => { if(immIndex > 0) { immIndex--; renderImmersive(); } };
+$('immNextBtn').onclick = () => { if(immIndex < immQuestions.length - 1) { immIndex++; renderImmersive(); } };
+
+const originalRenderQuestion = renderQuestion;
+renderQuestion = (q) => {
+  if (_isMType(q)) {
+    const statusClass = state.submitted ? (isCorrect(q) ? 'correct' : isWrong(q) ? 'wrong' : '') : '';
+    const answer = state.answers[q.id] || [];
+    const ansArray = Array.isArray(answer) ? answer : [answer].filter(Boolean);
+    const resultVisible = state.submitted ? 'show' : '';
+    const objectiveResult = state.submitted ? `<div class="result ${resultVisible}"><div class="${isCorrect(q) ? 'ok' : 'bad'}">${isCorrect(q) ? '回答正确' : ansArray.length ? '回答错误' : '未作答'}</div><div>你的答案：${escapeHtml(ansArray.join(',') || '未作答')}；正确答案：${escapeHtml(q.answer)}</div><div class="analysis">解析：${escapeHtml(q.analysis)}</div></div>` : '';
+    
+    const body = `<div class="options">${q.options.map(opt => `<label class="option"><input type="checkbox" name="${q.id}" value="${escapeHtml(opt.key)}" ${ansArray.includes(opt.key)?'checked':''}> <b>${escapeHtml(opt.key)}.</b> <span>${escapeHtml(opt.text)}</span></label>`).join('')}</div>`;
+    return `<article class="question-card ${statusClass}" data-id="${q.id}"><div class="q-head"><div class="badge">${escapeHtml(q.section)} · 第 ${q.number} 题</div><div class="badge">多选题</div></div><div class="q-title">${escapeHtml(q.question)}</div>${body}${objectiveResult}</article>`;
+  }
+  return originalRenderQuestion(q);
+};
+
+const originalBindInputs = bindInputs;
+bindInputs = () => {
+  originalBindInputs();
+  document.querySelectorAll('input[type="checkbox"]').forEach(input => input.onchange = e => { 
+    const qid = e.target.name;
+    let arr = state.answers[qid] || [];
+    if (!Array.isArray(arr)) arr = [arr].filter(Boolean);
+    if (e.target.checked) { if (!arr.includes(e.target.value)) arr.push(e.target.value); }
+    else { arr = arr.filter(v => v !== e.target.value); }
+    arr.sort();
+    state.answers[qid] = arr;
+    updateStats(); 
+  });
+};
+
+const originalIsCorrect = isCorrect;
+isCorrect = (q) => {
+  if (_isMType(q)) {
+    const ansArray = state.answers[q.id] || [];
+    const ansStr = Array.isArray(ansArray) ? ansArray.sort().join('') : (ansArray || '');
+    return ansStr === q.answer;
+  }
+  return originalIsCorrect(q);
+};
+
+const originalIsWrong = isWrong;
+isWrong = (q) => {
+  if (_isMType(q)) {
+    const ansArray = state.answers[q.id] || [];
+    return state.submitted && ansArray.length > 0 && !isCorrect(q);
+  }
+  return originalIsWrong(q);
+};
+
+// Keyboard bindings
+window.addEventListener('keydown', e => {
+  if (!isImmersive) return;
+  const tagName = e.target.tagName.toLowerCase();
+  if (tagName === 'input' || tagName === 'textarea') return;
+  
+  if (!immQuestions.length) return;
+  const q = immQuestions[immIndex];
+  
+  if (e.key === 'ArrowLeft') {
+    if (immIndex > 0) { immIndex--; renderImmersive(); }
+    e.preventDefault();
+  } else if (e.key === 'ArrowRight') {
+    if (immIndex < immQuestions.length - 1) { immIndex++; renderImmersive(); }
+    e.preventDefault();
+  } else if (e.key === 'Enter') {
+    immSubmittedIds.add(q.id);
+    renderImmersive();
+    updateStats();
+    e.preventDefault();
+  } else {
+    // Check index via keys: 1,2,3,4, a,b,c,d, t,f
+    const keyMap = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3, 't': 0, 'f': 1 };
+    const k = e.key.toLowerCase();
+    
+    if (keyMap[k] !== undefined && q.type !== 'text') {
+      const idx = keyMap[k];
+      let mappedKey = null;
+      
+      if (q.type === 'judge') {
+        if (q.options && q.options.length > idx) {
+           mappedKey = q.options[idx].key;
+        } else if (idx === 0) {
+           mappedKey = (q.answer === '√' || q.answer === '×') ? '√' : '正确';
+        } else if (idx === 1) {
+           mappedKey = (q.answer === '√' || q.answer === '×') ? '×' : '错误';
+        }
+      } else if (q.options && q.options.length > idx) {
+        mappedKey = q.options[idx].key;
+      }
+      
+      if (mappedKey !== null) {
+        if (_isMType(q)) {
+          let arr = state.answers[q.id] || [];
+          if (!Array.isArray(arr)) arr = [arr].filter(Boolean);
+          if (arr.includes(mappedKey)) {
+            arr = arr.filter(v => v !== mappedKey);
+          } else {
+            arr.push(mappedKey);
+          }
+          arr.sort();
+          state.answers[q.id] = arr;
+        } else {
+          state.answers[q.id] = mappedKey;
+        }
+        renderImmersive();
+        updateStats();
+        e.preventDefault();
+      }
+    }
+  }
+});
+
+const bgmAudio = document.getElementById('bgmAudio');
+const bgmToggleBtn = document.getElementById('bgmToggleBtn');
+if (bgmToggleBtn && bgmAudio) {
+  bgmToggleBtn.addEventListener('click', () => {
+    if (bgmAudio.paused) {
+      bgmAudio.play();
+      bgmToggleBtn.classList.add('playing');
+    } else {
+      bgmAudio.pause();
+      bgmToggleBtn.classList.remove('playing');
+    }
+  });
+}
+
+function typesetMath() {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(function(err) { console.log(err.message); });
+  } else {
+    setTimeout(typesetMath, 500);
+  }
+}
+
+(function initKpModal() {
+  const modal = document.createElement('div');
+  modal.id = 'kpModalBackdrop';
+  modal.className = 'kp-modal-backdrop';
+  modal.innerHTML = '<div class="kp-modal-card" role="dialog" aria-modal="true"><div class="kp-modal-head"><span id="kpModalTitle"></span><button type="button" class="kp-modal-close" id="kpModalClose">✕</button></div><div class="kp-modal-body" id="kpModalBody"></div><div class="kp-modal-foot"><span style="color:var(--muted,#6b7280)" id="kpModalCount"></span><a id="kpModalLink" class="kp-modal-link" target="_blank">查看完整高频考点笔记 →</a></div></div>';
+  document.body.appendChild(modal);
+
+  let kpData = {};
+  window.QUESTION_KP_MAP = {};
+
+  function closeKp() { modal.classList.remove('open'); }
+  document.getElementById('kpModalClose').onclick = closeKp;
+  modal.addEventListener('click', e => { if (e.target === modal) closeKp(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKp(); });
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.kp-chip[data-kp]');
+    if (!btn) return;
+    const info = kpData[btn.dataset.kp];
+    if (!info) return;
+    document.getElementById('kpModalTitle').textContent = '📌 ' + info.title;
+    document.getElementById('kpModalBody').textContent = info.summary;
+    document.getElementById('kpModalCount').textContent = '该考点共关联 ' + (info.questionIds ? info.questionIds.length : 0) + ' 道题';
+    document.getElementById('kpModalLink').href = info.docUrl || '/docs/期末复习/算法设计与分析高频考点.html';
+    modal.classList.add('open');
+  });
+
+  fetch('/data/algorithm-kp.json')
+    .then(r => r.ok ? r.json() : {})
+    .then(data => {
+      kpData = data || {};
+      const map = {};
+      Object.values(kpData).forEach(entry => {
+        (entry.questionIds || []).forEach(qid => {
+          if (!map[qid]) map[qid] = [];
+          map[qid].push(entry);
+        });
+      });
+      window.QUESTION_KP_MAP = map;
+      render();
+      if (document.body.classList.contains('immersive-mode')) renderImmersive();
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>

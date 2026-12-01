@@ -99,6 +99,15 @@ export default withMermaid(
                 { text: '高频考点', link: '/docs/期末复习/移动应用开发高频考点' },
                 { text: '习题库', link: '/docs/期末复习/移动应用开发习题库' }
               ]
+            },
+            {
+              text: '算法设计与分析',
+              collapsed: true,
+              items: [
+                { text: '期末复习重点', link: '/docs/期末复习/算法设计与分析复习重点' },
+                { text: '高频考点', link: '/docs/期末复习/算法设计与分析高频考点' },
+                { text: '习题库', link: '/docs/期末复习/算法设计与分析习题库' }
+              ]
             }
           ]
         },
