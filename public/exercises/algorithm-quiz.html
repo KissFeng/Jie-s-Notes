@@ -304,7 +304,6 @@ body.immersive-mode .immersive-container {
 
 <script>
 const QUESTIONS = [
-[
   {
     "id": "判断题-1",
     "section": "是非判断题",
@@ -1494,7 +1493,6 @@ const QUESTIONS = [
     "question": "【校园图书配送路线规划】某高校图书馆总馆每天需要向分布在校园各处的多个图书分馆配送图书。总馆与各分馆之间、各分馆之间由若干条道路相连，每条道路的里程已知，道路均可双向通行。现要求为送书车规划从总馆出发到每一个分馆的最短行车路线。（15 分）\n(1) 问题建模：给出变量、输入、输出及约束条件；（4 分）\n(2) 算法选择：说明所选算法，并给出选择理由；（4 分）\n(3) 用伪代码描述算法的主要步骤；（5 分）\n(4) 分析算法的时间复杂度和空间复杂度。（2 分）",
     "answer": "1. **问题建模（4 分）**：\n   - 变量：带权无向图 G=(V,E)，顶点集 V 表示总馆及各分馆（n 个顶点），边集 E 表示道路，边权 w(u,v) 表示道路里程。\n   - 输入：图的邻接矩阵（或邻接表）及起点 s（总馆）。\n   - 输出：s 到其余每个顶点的最短路径长度 `dist[]` 及行驶路线（前驱数组 `pre[]`）。\n   - 约束条件：边权非负（里程非负）；道路双向通行（无向图）。\n2. **算法选择及理由（4 分）**：\n   - 选择 **Dijkstra 算法**。\n   - 理由：① 本问题属于带非负权图的单源最短路径问题，前提条件满足；② 时间复杂度 O(n²)（堆优化 O((n+e)log n)），在校园道路网规模下高效可行，且保证求得最优解。\n3. **伪代码（5 分）**：\n```text\n算法 ShortestRoute(G, s)\n输入：道路网 G 的邻接矩阵 w[1..n][1..n]，总馆 s\n输出：最短里程数组 dist[]，前驱数组 pre[]\n1. 初始化：对每个顶点 v，dist[v] ← ∞，pre[v] ← -1；dist[s] ← 0；S ← 空集\n2. while S ≠ V do\n3.     在 V-S 中选取 dist 值最小的顶点 u，将 u 加入 S\n4.     for u 的每个邻接点 v do\n5.         if dist[u] + w(u,v) < dist[v] then\n6.             dist[v] ← dist[u] + w(u,v); pre[v] ← u\n7. 输出 dist[]；由 pre[] 自终点向回追溯即得各最短行车路线\n```\n4. **复杂度分析（2 分）**：时间复杂度 O(n²)（邻接表+堆为 O((n+e)log n)）；空间复杂度 O(n²)（邻接表为 O(n+e)）。"
   }
-]
 ];
 const state = { answers: {}, submitted: false, wrongOnly: false, selfMarks: {} };
 const sections = ['全部', ...Array.from(new Set(QUESTIONS.map(q => q.section)))];
@@ -1595,8 +1593,8 @@ function render() {
   $('questionList').innerHTML = list.length ? list.map(renderQuestion).join('') : '<div class="empty">当前筛选条件下没有题目。</div>';
   bindInputs();
   updateStats();
-} 
   if (typeof typesetMath === 'function') typesetMath();
+}
 
 function bindInputs() {
   document.querySelectorAll('textarea[data-text]').forEach(input => input.oninput = e => { state.answers[e.target.dataset.text] = e.target.value; updateStats(); });
@@ -1636,11 +1634,11 @@ function exportWrong() {
     const typeStr = q.type === 'text' ? '主观题' : isMulti(q) ? '多选' : isJudge(q) ? '判断' : '单选';
     return '<section><h2>' + escapeHtml(q.section) + ' 第 ' + q.number + ' 题（' + typeStr + '）</h2><p>' + escapeHtml(q.question).split(nl).join(br) + '</p><p><b>你的答案：</b>' + escapeHtml(yourAnswer || '未作答').split(nl).join(br) + '</p><p><b>正确答案：</b>' + escapeHtml(q.answer).split(nl).join(br) + '</p>' + (q.type !== 'text' ? '<p><b>解析：</b>' + escapeHtml(q.analysis).split(nl).join(br) : '') + '</p></section>';
   }).join(nl);
-  const doc = '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>软项目管错题导出</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;max-width:920px;margin:30px auto;padding:0 18px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}h1{color:#1d4ed8}</style></head><body><h1>软项目管错题导出</h1><p>共 ' + wrong.length + ' 道错题，导出时间：' + new Date().toLocaleString() + '</p>' + rows + '</body></html>';
+  const doc = '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>算法设计与分析错题导出</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;max-width:920px;margin:30px auto;padding:0 18px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}h1{color:#1d4ed8}</style></head><body><h1>算法设计与分析错题导出</h1><p>共 ' + wrong.length + ' 道错题，导出时间：' + new Date().toLocaleString() + '</p>' + rows + '</body></html>';
   const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = '软项目管错题导出.html';
+  a.download = '算法设计与分析错题导出.html';
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -1786,8 +1784,8 @@ function renderImmersive() {
   $('immPrevBtn').disabled = immIndex === 0;
   $('immNextBtn').disabled = immIndex === immQuestions.length - 1;
   renderImmersiveGrid();
-} 
   if (typeof typesetMath === 'function') typesetMath();
+}
 
 $('immPrevBtn').onclick = () => { if(immIndex > 0) { immIndex--; renderImmersive(); } };
 $('immNextBtn').onclick = () => { if(immIndex < immQuestions.length - 1) { immIndex++; renderImmersive(); } };
