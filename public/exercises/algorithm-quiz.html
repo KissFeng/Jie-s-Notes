@@ -43,6 +43,7 @@ textarea { width:100%; min-height:120px; resize:vertical; border:1px solid var(-
 .result .ok { color:var(--ok); font-weight:700; }
 .result .bad { color:var(--bad); font-weight:700; }
 .analysis { margin-top:8px; white-space:pre-wrap; }
+.analysis code { background:rgba(127,127,127,.18); padding:1px 5px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; }
 .self-check { display:flex; gap:8px; margin-top:10px; }
 .hidden { display:none !important; }
 .empty { text-align:center; color:var(--muted); padding:44px; background:#fff; border:1px dashed var(--line); border-radius:18px; }
@@ -238,7 +239,7 @@ body.immersive-mode .immersive-container {
   <div class="header-inner">
     <div>
       <h1>算法设计与分析做题版</h1>
-      <div class="subtitle">2026-2027-1 模拟试卷（B）全套 63 题：是非判断、单选自动判分，简答/计算/设计支持自评与解析对照。</div>
+      <div class="subtitle">模拟试卷（B）全套 63 题：是非判断、单选自动判分，简答/计算/设计支持自评与解析对照。</div>
     </div>
     <div class="toolbar">
       <audio id="bgmAudio" src="/audio/study-music.mp3" loop></audio>
@@ -311,7 +312,7 @@ const QUESTIONS = [
     "number": 1,
     "question": "一个方法只要能在计算机上运行，就可以称为算法。",
     "answer": "×",
-    "analysis": "算法必须满足有穷性、确定性、可行性、输入、输出五大特性；能在计算机上运行的程序不一定满足有穷性。"
+    "analysis": "错误。算法除了能运行，还必须满足有穷性、确定性、可行性，并有输入和输出；能运行的程序不一定会在有限步内结束。"
   },
   {
     "id": "判断题-2",
@@ -320,7 +321,7 @@ const QUESTIONS = [
     "number": 2,
     "question": "算法必须满足有穷性，而程序（如操作系统）可以一直运行不终止。",
     "answer": "√",
-    "analysis": "有穷性是算法的必要特性，程序可以不满足有穷性。"
+    "analysis": "正确。有穷性是算法的必要特性；程序（如操作系统）可以一直运行不终止，所以程序不一定是算法。"
   },
   {
     "id": "判断题-3",
@@ -329,7 +330,7 @@ const QUESTIONS = [
     "number": 3,
     "question": "描述算法的方式只有自然语言和程序设计语言两种。",
     "answer": "×",
-    "analysis": "描述算法的方式主要有自然语言、流程图、伪代码、程序设计语言四种。"
+    "analysis": "错误。算法的描述方式有自然语言、流程图、伪代码和程序设计语言四种，不止两种。"
   },
   {
     "id": "判断题-4",
@@ -338,7 +339,7 @@ const QUESTIONS = [
     "number": 4,
     "question": "语句的频度是指该语句在算法执行过程中被重复执行的次数。",
     "answer": "√",
-    "analysis": "语句频度即语句在算法中重复执行的次数。"
+    "analysis": "正确。语句频度就是该语句在算法执行过程中重复执行的次数，用来估算时间复杂度。"
   },
   {
     "id": "判断题-5",
@@ -347,7 +348,7 @@ const QUESTIONS = [
     "number": 5,
     "question": "若 T(n)=O(f(n))，则 f(n) 是 T(n) 增长速度的渐近上界。",
     "answer": "√",
-    "analysis": "大 O 记号表示算法时间复杂度的渐近上界。"
+    "analysis": "正确。T(n)=O(f(n)) 表示 f(n) 是 T(n) 增长速度的渐近上界。"
   },
   {
     "id": "判断题-6",
@@ -356,7 +357,7 @@ const QUESTIONS = [
     "number": 6,
     "question": "评价算法优劣时，应在时间复杂度与空间复杂度之间进行权衡，不能只看时间。",
     "answer": "√",
-    "analysis": "时间与空间复杂度常常相互制约，需综合权衡。"
+    "analysis": "正确。时间与空间往往互相制约（如备忘录法以空间换时间），评价时需要综合权衡。"
   },
   {
     "id": "判断题-7",
@@ -365,7 +366,7 @@ const QUESTIONS = [
     "number": 7,
     "question": "算法原地工作是指该算法所需的辅助空间为 O(n)。",
     "answer": "×",
-    "analysis": "原地工作是指算法所需的辅助空间为常数阶 O(1)。"
+    "analysis": "错误。原地工作指辅助空间为常数阶 O(1)，不是 O(n)。"
   },
   {
     "id": "判断题-8",
@@ -374,7 +375,7 @@ const QUESTIONS = [
     "number": 8,
     "question": "NP 完全问题是 NP 类中公认最难的一类问题，目前尚未找到多项式时间的求解算法。",
     "answer": "√",
-    "analysis": "NP 完全问题目前尚未发现多项式时间求解算法。"
+    "analysis": "正确。NP 完全问题是 NP 中最难的一类，目前没有找到多项式时间算法。"
   },
   {
     "id": "判断题-9",
@@ -383,7 +384,7 @@ const QUESTIONS = [
     "number": 9,
     "question": "递归算法只需给出递归调用形式，递归出口可有可无。",
     "answer": "×",
-    "analysis": "缺少递归出口会导致无限递归，最终引发调用栈溢出。"
+    "analysis": "错误。递归出口是递归终止的条件，缺少出口会无限递归，最终栈溢出。"
   },
   {
     "id": "判断题-10",
@@ -392,7 +393,7 @@ const QUESTIONS = [
     "number": 10,
     "question": "Hanoi 塔问题中，盘子数每增加 1 个，最少移动次数约变为原来的 2 倍。",
     "answer": "√",
-    "analysis": "Hanoi 塔最少移动次数为 2^n - 1，n 每增加 1，次数约翻倍。"
+    "analysis": "正确。Hanoi 塔最少移动 2^n-1 次，n 加 1 后约变为原来的 2 倍。"
   },
   {
     "id": "判断题-11",
@@ -401,7 +402,7 @@ const QUESTIONS = [
     "number": 11,
     "question": "对同一个问题，选择合适的数据结构往往能提高算法的执行效率。",
     "answer": "√",
-    "analysis": "合适的数据结构（如堆、哈希表、邻接表等）能显著降低时间复杂度。"
+    "analysis": "正确。合适的数据结构（堆、哈希表、邻接表等）能显著降低时间复杂度。"
   },
   {
     "id": "判断题-12",
@@ -410,7 +411,7 @@ const QUESTIONS = [
     "number": 12,
     "question": "备忘录法在减少重复计算的同时，不会增加任何空间开销。",
     "answer": "×",
-    "analysis": "备忘录法本质是空间换时间，需要额外存储已计算子问题的解，会增加空间开销。"
+    "analysis": "错误。备忘录法是用空间换时间，需要额外存储已算过的子问题的解。"
   },
   {
     "id": "判断题-13",
@@ -419,7 +420,7 @@ const QUESTIONS = [
     "number": 13,
     "question": "将长度为 n 的数组循环右移 k 位，元素 a[i] 移动后的新下标为 (i+k) mod n。",
     "answer": "√",
-    "analysis": "下标从 0 开始时，循环右移 k 位的下标映射即为 (i+k) mod n。"
+    "analysis": "正确。下标从 0 开始，循环右移 k 位后 a[i] 的新下标为 (i+k) mod n。"
   },
   {
     "id": "判断题-14",
@@ -428,7 +429,7 @@ const QUESTIONS = [
     "number": 14,
     "question": "对最大子段和问题，蛮力枚举法的时间复杂度低于分治算法。",
     "answer": "×",
-    "analysis": "最大子段和蛮力法为 O(n^2)，分治法为 O(n log n)，动态规划为 O(n)。"
+    "analysis": "错误。蛮力法为 O(n²)，分治法为 O(n log n)，动态规划为 O(n)，蛮力法反而更高。"
   },
   {
     "id": "判断题-15",
@@ -437,7 +438,7 @@ const QUESTIONS = [
     "number": 15,
     "question": "若一个问题分解出的子问题相互独立且解可以合并，该问题就可能适合用分治法求解。",
     "answer": "√",
-    "analysis": "子问题相互独立且解可合并是分治法的典型适用条件。"
+    "analysis": "正确。子问题相互独立且解可合并，是分治法的典型适用条件。"
   },
   {
     "id": "判断题-16",
@@ -446,7 +447,7 @@ const QUESTIONS = [
     "number": 16,
     "question": "分数背包问题可以用贪心法求得最优解。",
     "answer": "√",
-    "analysis": "分数背包允许装入部分物品，按单位重量价值降序贪心即可求得最优解；0-1 背包则不能用贪心。"
+    "analysis": "正确。分数背包可以拿一部分物品，按单位重量价值从大到小贪心即为最优；0-1 背包不行。"
   },
   {
     "id": "判断题-17",
@@ -455,7 +456,7 @@ const QUESTIONS = [
     "number": 17,
     "question": "即使图中存在负权边，Dijkstra 算法依然可以保证结果正确。",
     "answer": "×",
-    "analysis": "Dijkstra 算法要求所有边权非负，不能处理带负权边的图。"
+    "analysis": "错误。Dijkstra 要求所有边权非负，有负权边时已确定的最短路径可能被后面更短的路径推翻。"
   },
   {
     "id": "判断题-18",
@@ -464,7 +465,7 @@ const QUESTIONS = [
     "number": 18,
     "question": "动态规划所处理的子问题通常是相互重叠的。",
     "answer": "√",
-    "analysis": "重叠子问题与最优子结构是动态规划的两个核心要素。"
+    "analysis": "正确。重叠子问题和最优子结构是动态规划的两个核心要素。"
   },
   {
     "id": "判断题-19",
@@ -473,7 +474,7 @@ const QUESTIONS = [
     "number": 19,
     "question": "在带权图中，广度优先搜索仍能直接求得单源最短路径。",
     "answer": "×",
-    "analysis": "BFS 只能求无权图（或边权相等图）的单源最短路径，带权图需用 Dijkstra 等算法。"
+    "analysis": "错误。BFS 只适用于无权图（或边权相同的图），带权图要用 Dijkstra 等算法。"
   },
   {
     "id": "判断题-20",
@@ -482,7 +483,7 @@ const QUESTIONS = [
     "number": 20,
     "question": "回溯法在搜索解空间树时采用的是广度优先的方式。",
     "answer": "×",
-    "analysis": "回溯法 = 深度优先搜索（DFS） + 剪枝。"
+    "analysis": "错误。回溯法采用深度优先搜索并加剪枝，不是广度优先。"
   },
   {
     "id": "单选题-1",
@@ -491,7 +492,7 @@ const QUESTIONS = [
     "number": 21,
     "question": "下列选项中，不属于算法基本特性的是（ ）",
     "answer": "C",
-    "analysis": "算法五大基本特性为：有穷性、确定性、可行性、输入、输出；高效性属于算法评价指标。",
+    "analysis": "C。算法的五个基本特性是有穷性、确定性、可行性、输入、输出；高效性是评价算法的指标，不是基本特性。",
     "options": [
       {
         "key": "A",
@@ -518,7 +519,7 @@ const QUESTIONS = [
     "number": 22,
     "question": "关于算法与程序，下列说法错误的是（ ）",
     "answer": "C",
-    "analysis": "算法必须满足有穷性且与具体语言无关，程序可以一直运行且是用具体语言实现的，二者概念不同。",
+    "analysis": "C。算法与程序不同：算法必须有穷、与语言无关；程序可以一直运行，是算法的具体实现。C 说“完全相同”所以错误。",
     "options": [
       {
         "key": "A",
@@ -545,7 +546,7 @@ const QUESTIONS = [
     "number": 23,
     "question": "伪代码在算法描述中的定位是（ ）",
     "answer": "B",
-    "analysis": "伪代码介于自然语言与程序语言之间，不依赖于具体程序设计语言。",
+    "analysis": "B。伪代码介于自然语言和程序语言之间，不依赖具体语言，也不能直接运行（A 错）；它不是流程图（C 错），可描述各种结构（D 错）。",
     "options": [
       {
         "key": "A",
@@ -572,7 +573,7 @@ const QUESTIONS = [
     "number": 24,
     "question": "语句“for(k=1;k<=n;k++) y=y*2;”中，语句 y=y*2 的频度是（ ）",
     "answer": "C",
-    "analysis": "循环体共执行 n 次，因此语句 y=y*2 的频度为 n。",
+    "analysis": "C。循环变量 k 从 1 到 n，循环体 `y=y*2` 执行 n 次。注意循环条件判断次数才是 n+1。",
     "options": [
       {
         "key": "A",
@@ -599,7 +600,7 @@ const QUESTIONS = [
     "number": 25,
     "question": "语句“for(i=1;i<=n;i++) for(j=1;j<=i;j++) s++;”中，语句 s++ 的频度是（ ）（提示：1+2+...+n=n(n+1)/2）",
     "answer": "C",
-    "analysis": "内层循环执行次数随 i 从 1 到 n 累加，总次数为 1+2+...+n = n(n+1)/2。",
+    "analysis": "C。i 取 1 到 n 时内层各执行 i 次，总次数 1+2+...+n = n(n+1)/2。",
     "options": [
       {
         "key": "A",
@@ -626,7 +627,7 @@ const QUESTIONS = [
     "number": 26,
     "question": "用主定理求解递归式 T(n)=4T(n/2)+n，可得 T(n)=（ ）",
     "answer": "C",
-    "analysis": "a=4, b=2, n^(log_2 4) = n^2 > n，由主定理第一种情况得 T(n)=O(n²)。",
+    "analysis": "C。a=4，b=2，n^(log 以 2 为底 4) = n²，大于 f(n)=n，由主定理第一种情况得 T(n)=O(n²)。",
     "options": [
       {
         "key": "A",
@@ -653,7 +654,7 @@ const QUESTIONS = [
     "number": 27,
     "question": "下列时间复杂度中，增长速度最快的是（ ）",
     "answer": "C",
-    "analysis": "复杂度增长排序：O(n) < O(n log n) < O(n²) < O(2ⁿ)。",
+    "analysis": "C。增长速度：O(n) < O(n log n) < O(n²) < O(2ⁿ)，指数阶最快。",
     "options": [
       {
         "key": "A",
@@ -680,7 +681,7 @@ const QUESTIONS = [
     "number": 28,
     "question": "计算算法的空间复杂度时，通常不计入的是（ ）",
     "answer": "C",
-    "analysis": "空间复杂度只衡量算法所需的辅助空间，不计入输入数据本身占用的空间。",
+    "analysis": "C。空间复杂度只统计算法运行所需的辅助空间（变量、临时数组、递归栈），输入数据本身不计入。",
     "options": [
       {
         "key": "A",
@@ -707,7 +708,7 @@ const QUESTIONS = [
     "number": 29,
     "question": "关于 NP 类问题，下列说法正确的是（ ）",
     "answer": "B",
-    "analysis": "NP 类问题是指可以在多项式时间内验证其候选解正确性的判定问题。",
+    "analysis": "B。NP 是“候选解能在多项式时间内验证”的问题类。NP 不都能多项式求解（A 错），也不是都无解（C 错）；P 包含于 NP，二者是否相等尚未证明（D 错）。",
     "options": [
       {
         "key": "A",
@@ -734,7 +735,7 @@ const QUESTIONS = [
     "number": 30,
     "question": "递归算法中如果缺少递归出口，程序运行时将（ ）",
     "answer": "B",
-    "analysis": "没有递归出口会不断压栈进行无限递归，最终导致调用栈溢出。",
+    "analysis": "B。没有出口会不断压栈、无限递归，最终调用栈溢出。",
     "options": [
       {
         "key": "A",
@@ -761,7 +762,7 @@ const QUESTIONS = [
     "number": 31,
     "question": "Hanoi 塔问题中，当盘子数 n=5 时，最少需要移动的次数是（ ）",
     "answer": "C",
-    "analysis": "2^5 - 1 = 31。",
+    "analysis": "C。最少移动次数 2^n-1，n=5 时为 32-1=31。D 的 32 是忘记减 1。",
     "options": [
       {
         "key": "A",
@@ -788,7 +789,7 @@ const QUESTIONS = [
     "number": 32,
     "question": "关于把递归改写为循环，下列说法正确的是（ ）",
     "answer": "B",
-    "analysis": "一般递归可以借助显式栈模拟调用过程从而改写为循环。",
+    "analysis": "B。借助显式栈可以把一般递归改写为循环；不只有尾递归可以改（A 错），也不一定变慢（D 错）。",
     "options": [
       {
         "key": "A",
@@ -815,7 +816,7 @@ const QUESTIONS = [
     "number": 33,
     "question": "递归调用过程中，各次调用的返回顺序依赖于（ ）",
     "answer": "B",
-    "analysis": "函数调用遵循后进先出（LIFO），由调用栈管理。",
+    "analysis": "B。递归调用后进先出，返回顺序由调用栈管理。",
     "options": [
       {
         "key": "A",
@@ -842,7 +843,7 @@ const QUESTIONS = [
     "number": 34,
     "question": "实现广度优先搜索时，用来保存待访问顶点的数据结构是（ ）",
     "answer": "B",
-    "analysis": "BFS 按层遍历，使用队列（先进先出）保存待访问顶点。",
+    "analysis": "B。BFS 按层访问，用队列（先进先出）保存待访问顶点；栈用于 DFS。",
     "options": [
       {
         "key": "A",
@@ -869,7 +870,7 @@ const QUESTIONS = [
     "number": 35,
     "question": "用备忘录法计算斐波那契数列，与直接递归相比，其时间复杂度降为（ ）",
     "answer": "B",
-    "analysis": "每个子问题仅计算一次，共 n 个状态，时间复杂度降为 O(n)。",
+    "analysis": "B。备忘录法使每个子问题只算一次，共 n 个状态，时间降为 O(n)；直接递归是指数级。",
     "options": [
       {
         "key": "A",
@@ -896,7 +897,7 @@ const QUESTIONS = [
     "number": 36,
     "question": "已知递推式 f(1)=2，f(n)=f(n-1)+3（n≥2），则 f(4) 的值为（ ）",
     "answer": "B",
-    "analysis": "f(1)=2, f(2)=5, f(3)=8, f(4)=11。",
+    "analysis": "B。f(2)=5，f(3)=8，f(4)=11。这是公差为 3 的等差数列。",
     "options": [
       {
         "key": "A",
@@ -923,7 +924,7 @@ const QUESTIONS = [
     "number": 37,
     "question": "下列算法中，采用蛮力策略的是（ ）",
     "answer": "A",
-    "analysis": "选择排序和冒泡排序属于蛮力策略；快排、二分查找属于分治；哈夫曼属于贪心。",
+    "analysis": "A。选择排序属蛮力法；快速排序是分治，二分查找是分治（减治），哈夫曼算法是贪心。",
     "options": [
       {
         "key": "A",
@@ -950,7 +951,7 @@ const QUESTIONS = [
     "number": 38,
     "question": "对序列 (6,3,8,2,5) 进行冒泡排序（从小到大），第一趟排序结束后的序列是（ ）",
     "answer": "A",
-    "analysis": "第一趟相邻比较交换后，最大元素 8 沉到最后，序列变为 (3,6,2,5,8)。",
+    "analysis": "A。第一趟相邻两两比较：6>3 交换，6<8 不换，8>2 交换，8>5 交换，最大值 8 沉到末尾，得 (3,6,2,5,8)。",
     "options": [
       {
         "key": "A",
@@ -977,7 +978,7 @@ const QUESTIONS = [
     "number": 39,
     "question": "在有序表 (2,4,6,8,10,12,14,16) 上用二分查找法查找 2，所需的比较次数是（ ）",
     "answer": "C",
-    "analysis": "第 1 次比第 4 个元素 8；第 2 次比第 2 个元素 4；第 3 次比第 1 个元素 2，共 3 次。",
+    "analysis": "C。二分查找 2：第 1 次比中间元素 8，第 2 次比 4，第 3 次比 2 命中，共 3 次。",
     "options": [
       {
         "key": "A",
@@ -1004,7 +1005,7 @@ const QUESTIONS = [
     "number": 40,
     "question": "分治法的“合并”步骤是指（ ）",
     "answer": "A",
-    "analysis": "分治三步为：划分、求解子问题、合并（将子问题的解组合成原问题的解）。",
+    "analysis": "A。分治三步为划分、求解子问题、合并；合并是把子问题的解组合成原问题的解。",
     "options": [
       {
         "key": "A",
@@ -1031,7 +1032,7 @@ const QUESTIONS = [
     "number": 41,
     "question": "对序列 (9,2,6,4,7,1,8,3) 进行归并排序，完成第一趟归并（将相邻的长度为 1 的有序段两两归并）后的序列是（ ）",
     "answer": "A",
-    "analysis": "(9,2)->(2,9), (6,4)->(4,6), (7,1)->(1,7), (8,3)->(3,8)，结果为 (2,9,4,6,1,7,3,8)。",
+    "analysis": "A。第一趟把相邻长度为 1 的段两两归并：(9,2)→(2,9)，(6,4)→(4,6)，(7,1)→(1,7)，(8,3)→(3,8)。B 是第二趟的结果。",
     "options": [
       {
         "key": "A",
@@ -1058,7 +1059,7 @@ const QUESTIONS = [
     "number": 42,
     "question": "若待排序序列已经基本有序，且每次划分总选第一个元素作基准，则快速排序会退化为（ ）",
     "answer": "D",
-    "analysis": "每次划分都极度不平衡，递归深度为 n，时间复杂度退化为 O(n²)。",
+    "analysis": "D。序列基本有序时选首元素作基准，每次划分都极不平衡，递归深度为 n，退化为 O(n²)。",
     "options": [
       {
         "key": "A",
@@ -1085,7 +1086,7 @@ const QUESTIONS = [
     "number": 43,
     "question": "最优子结构性质的含义是（ ）",
     "answer": "A",
-    "analysis": "最优子结构是指原问题的最优解包含了其子问题的最优解。",
+    "analysis": "A。最优子结构指原问题的最优解包含其子问题的最优解。B 是贪心选择性质，C 与重叠子问题相反。",
     "options": [
       {
         "key": "A",
@@ -1112,7 +1113,7 @@ const QUESTIONS = [
     "number": 44,
     "question": "对权值集合 {1,2,4,6} 构造哈夫曼树，其带权路径长度 WPL 为（ ）",
     "answer": "A",
-    "analysis": "合并过程：1+2=3，3+4=7，7+6=13；WPL = 3 + 7 + 13 = 23。",
+    "analysis": "A。合并：1+2=3，3+4=7，7+6=13；WPL 等于各次合并的和：3+7+13=23。",
     "options": [
       {
         "key": "A",
@@ -1139,7 +1140,7 @@ const QUESTIONS = [
     "number": 45,
     "question": "关于 Prim 算法与 Kruskal 算法，下列说法正确的是（ ）",
     "answer": "B",
-    "analysis": "Prim 从起点扩展顶点，Kruskal 按权值从小到大选不构成回路的边；两者都用于无向连通网。",
+    "analysis": "B。Prim 每次选与当前连通块相连的最短边来扩展顶点，Kruskal 每次选权值最小且不构成回路的边。A 把二者说反了，D 说反了（Prim 才需要起点），两者都用于无向连通网（C 错）。",
     "options": [
       {
         "key": "A",
@@ -1166,7 +1167,7 @@ const QUESTIONS = [
     "number": 46,
     "question": "动态规划的基本要素包括（ ）",
     "answer": "A",
-    "analysis": "动态规划的核心要素为最优子结构、重叠子问题（以及状态转移方程）。",
+    "analysis": "A。动态规划的基本要素是最优子结构和重叠子问题。B 是贪心，D 是回溯。",
     "options": [
       {
         "key": "A",
@@ -1193,7 +1194,7 @@ const QUESTIONS = [
     "number": 47,
     "question": "0-1 背包问题中，设 f(i,j) 表示从前 i 件物品中选择装入容量为 j 的背包所能获得的最大价值，则“装入第 i 件物品”这一选择对应的价值表达式是（ ）",
     "answer": "A",
-    "analysis": "装入第 i 件物品需腾出 w_i 容量并获得 v_i 价值，对应 f(i-1, j-w_i) + v_i。",
+    "analysis": "A。装入第 i 件需先为它留出 w_i 容量，所以前 i-1 件在容量 j-w_i 下的最优值再加上 v_i，即 f(i-1,j-w_i)+v_i。",
     "options": [
       {
         "key": "A",
@@ -1220,7 +1221,7 @@ const QUESTIONS = [
     "number": 48,
     "question": "最大子段和问题中，设 b(j) 表示以 a_j 结尾的最大子段和，当 b(j-1)<0 时，b(j) 应取（ ）",
     "answer": "B",
-    "analysis": "当 b(j-1)<0 时，前面的子段只会拖累总和，应舍弃并从 a_j 重新开始，即 b(j)=a_j。",
+    "analysis": "B。若 b(j-1)<0，前面的子段只会拖累总和，应舍弃，从 a_j 重新开始，b(j)=a_j。",
     "options": [
       {
         "key": "A",
@@ -1247,7 +1248,7 @@ const QUESTIONS = [
     "number": 49,
     "question": "用邻接矩阵存储 n 个顶点的图，所需存储空间的量级为（ ）",
     "answer": "A",
-    "analysis": "邻接矩阵是一个 n×n 的二维数组，空间复杂度为 O(n²)。",
+    "analysis": "A。邻接矩阵是 n×n 的二维数组，空间 O(n²)。",
     "options": [
       {
         "key": "A",
@@ -1274,7 +1275,7 @@ const QUESTIONS = [
     "number": 50,
     "question": "邻接表特别适用于存储（ ）",
     "answer": "A",
-    "analysis": "邻接表仅存储实际存在的边，空间开销 O(n+e)，适合稀疏图。",
+    "analysis": "A。邻接表只存实际存在的边，空间 O(n+e)，适合稀疏图；稠密图和完全图更适合邻接矩阵，无向图和有向图都能存。",
     "options": [
       {
         "key": "A",
@@ -1301,7 +1302,7 @@ const QUESTIONS = [
     "number": 51,
     "question": "某无向图有顶点 v1~v4，邻接关系为：v1 与 v2、v4 相邻；v2 与 v1、v3 相邻；v3 与 v2、v4 相邻；v4 与 v1、v3 相邻。从 v1 出发、按顶点编号从小到大访问邻接点，其广度优先搜索遍历序列为（ ）",
     "answer": "B",
-    "analysis": "第 1 层 v1；第 2 层按编号顺序访问 v2、v4；第 3 层由 v2 访问未访问的 v3，序列为 v1 v2 v4 v3。",
+    "analysis": "B。BFS：先 v1，再访问 v1 的邻接点 v2、v4，最后由 v2 访问未访问的 v3，得 v1 v2 v4 v3。",
     "options": [
       {
         "key": "A",
@@ -1328,7 +1329,7 @@ const QUESTIONS = [
     "number": 52,
     "question": "关于广度优先搜索的访问顺序，下列说法正确的是（ ）",
     "answer": "B",
-    "analysis": "BFS 借助队列，按距离起点的层数由近及远依次访问。",
+    "analysis": "B。BFS 按距离起点的层数由近及远访问，用队列。A 是 DFS 的特点，C 用栈的是 DFS。",
     "options": [
       {
         "key": "A",
@@ -1355,7 +1356,7 @@ const QUESTIONS = [
     "number": 53,
     "question": "在第 51 题所述的无向图中，从 v1 出发、按顶点编号从小到大访问邻接点，其深度优先搜索遍历序列为（ ）",
     "answer": "A",
-    "analysis": "v1 -> v2 -> v3 -> v4，一路深入到底。",
+    "analysis": "A。DFS 从 v1 到 v2（编号最小的邻接点），再到 v3，再到 v4，一路深入，序列 v1 v2 v3 v4。",
     "options": [
       {
         "key": "A",
@@ -1382,7 +1383,7 @@ const QUESTIONS = [
     "number": 54,
     "question": "求解“从 n 个元素的集合中选出满足条件的子集”这类问题时，其解空间通常组织为（ ）",
     "answer": "A",
-    "analysis": "子集选择问题对应子集树；排列问题对应排列树。",
+    "analysis": "A。从 n 个元素中选子集，每个元素有选或不选两种，解空间是子集树；排列问题才是排列树。",
     "options": [
       {
         "key": "A",
@@ -1409,7 +1410,7 @@ const QUESTIONS = [
     "number": 55,
     "question": "n 皇后问题中，判断位于 (i,j) 与 (k,l) 的两个皇后是否处于同一条对角线的条件是（ ）",
     "answer": "A",
-    "analysis": "处于同一条主/副对角线等价于行差绝对值等于列差绝对值，即 |i-k|=|j-l|。",
+    "analysis": "A。两个皇后在同一对角线，等价于行差的绝对值等于列差的绝对值，即 |i-k|=|j-l|。B、C 是同行、同列。",
     "options": [
       {
         "key": "A",
@@ -1498,6 +1499,7 @@ const state = { answers: {}, submitted: false, wrongOnly: false, selfMarks: {} }
 const sections = ['全部', ...Array.from(new Set(QUESTIONS.map(q => q.section)))];
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmtAnalysis = value => escapeHtml(value).replace(/`([^`\n]+)`/g, '<code>$1</code>');
 
 function isMulti(q) { return q.type === 'multi'; }
 function isJudge(q) { return q.type === 'judge'; }
@@ -1556,7 +1558,7 @@ function renderQuestion(q) {
   const multiHint = isMulti(q) ? '<div style="margin-top:6px;font-size:12px;color:var(--warn);">多选题：需选中全部正确选项才能得分</div>' : '';
   let objectiveResult = '';
   if (state.submitted && q.type !== 'text') {
-    objectiveResult = '<div class="result ' + resultVisible + '"><div class="' + (isCorrect(q) ? 'ok' : 'bad') + '">' + (isCorrect(q) ? '回答正确' : answer ? '回答错误' : '未作答') + '</div><div>你的答案：' + escapeHtml(answer || '未作答') + '；正确答案：' + escapeHtml(q.answer) + '</div><div class="analysis">解析：' + escapeHtml(q.analysis) + '</div></div>';
+    objectiveResult = '<div class="result ' + resultVisible + '"><div class="' + (isCorrect(q) ? 'ok' : 'bad') + '">' + (isCorrect(q) ? '回答正确' : answer ? '回答错误' : '未作答') + '</div><div>你的答案：' + escapeHtml(answer || '未作答') + '；正确答案：' + escapeHtml(q.answer) + '</div><div class="analysis">解析：' + fmtAnalysis(q.analysis) + '</div></div>';
   }
   const textResult = q.type === 'text' && state.submitted ? '<div class="result show"><div><b>参考答案/解析：</b></div><div class="analysis markdown-body">' + (typeof marked !== 'undefined' ? marked.parse(q.answer.replace(/\\/g, '\\\\')) : escapeHtml(q.answer).replace(/\n/g, '<br>')) + '</div><div class="self-check"><button data-self="correct" data-id="' + q.id + '">我答对了</button><button data-self="wrong" data-id="' + q.id + '">我答错了</button><span class="badge">' + (state.selfMarks && state.selfMarks[q.id] === 'correct' ? '已标记正确' : state.selfMarks && state.selfMarks[q.id] === 'wrong' ? '已加入错题' : '待自评') + '</span></div></div>' : '';
   let body = '';
@@ -1632,7 +1634,7 @@ function exportWrong() {
   const rows = wrong.map(q => {
     const yourAnswer = isMulti(q) ? getMultiDisplay(q) : (state.answers[q.id] || '未作答');
     const typeStr = q.type === 'text' ? '主观题' : isMulti(q) ? '多选' : isJudge(q) ? '判断' : '单选';
-    return '<section><h2>' + escapeHtml(q.section) + ' 第 ' + q.number + ' 题（' + typeStr + '）</h2><p>' + escapeHtml(q.question).split(nl).join(br) + '</p><p><b>你的答案：</b>' + escapeHtml(yourAnswer || '未作答').split(nl).join(br) + '</p><p><b>正确答案：</b>' + escapeHtml(q.answer).split(nl).join(br) + '</p>' + (q.type !== 'text' ? '<p><b>解析：</b>' + escapeHtml(q.analysis).split(nl).join(br) : '') + '</p></section>';
+    return '<section><h2>' + escapeHtml(q.section) + ' 第 ' + q.number + ' 题（' + typeStr + '）</h2><p>' + escapeHtml(q.question).split(nl).join(br) + '</p><p><b>你的答案：</b>' + escapeHtml(yourAnswer || '未作答').split(nl).join(br) + '</p><p><b>正确答案：</b>' + escapeHtml(q.answer).split(nl).join(br) + '</p>' + (q.type !== 'text' ? '<p><b>解析：</b>' + fmtAnalysis(q.analysis).split(nl).join(br) : '') + '</p></section>';
   }).join(nl);
   const doc = '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>算法设计与分析错题导出</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;max-width:920px;margin:30px auto;padding:0 18px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}h1{color:#1d4ed8}</style></head><body><h1>算法设计与分析错题导出</h1><p>共 ' + wrong.length + ' 道错题，导出时间：' + new Date().toLocaleString() + '</p>' + rows + '</body></html>';
   const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
@@ -1754,7 +1756,7 @@ function renderImmersive() {
     const answer = state.answers[q.id] || [];
     const ansArray = Array.isArray(answer) ? answer : [answer].filter(Boolean);
     const resultVisible = state.submitted ? 'show' : '';
-    const objectiveResult = state.submitted ? `<div class="result ${resultVisible}"><div class="${isCorrect(q) ? 'ok' : 'bad'}">${isCorrect(q) ? '回答正确' : ansArray.length ? '回答错误' : '未作答'}</div><div>你的答案：${escapeHtml(ansArray.join(',') || '未作答')}；正确答案：${escapeHtml(q.answer)}</div><div class="analysis">解析：${escapeHtml(q.analysis)}</div></div>` : '';
+    const objectiveResult = state.submitted ? `<div class="result ${resultVisible}"><div class="${isCorrect(q) ? 'ok' : 'bad'}">${isCorrect(q) ? '回答正确' : ansArray.length ? '回答错误' : '未作答'}</div><div>你的答案：${escapeHtml(ansArray.join(',') || '未作答')}；正确答案：${escapeHtml(q.answer)}</div><div class="analysis">解析：${fmtAnalysis(q.analysis)}</div></div>` : '';
     
     const body = `<div class="options">${q.options.map(opt => `<label class="option"><input type="checkbox" name="${q.id}" value="${escapeHtml(opt.key)}" ${ansArray.includes(opt.key)?'checked':''}> <b>${escapeHtml(opt.key)}.</b> <span>${escapeHtml(opt.text)}</span></label>`).join('')}</div>`;
     
@@ -1797,7 +1799,7 @@ renderQuestion = (q) => {
     const answer = state.answers[q.id] || [];
     const ansArray = Array.isArray(answer) ? answer : [answer].filter(Boolean);
     const resultVisible = state.submitted ? 'show' : '';
-    const objectiveResult = state.submitted ? `<div class="result ${resultVisible}"><div class="${isCorrect(q) ? 'ok' : 'bad'}">${isCorrect(q) ? '回答正确' : ansArray.length ? '回答错误' : '未作答'}</div><div>你的答案：${escapeHtml(ansArray.join(',') || '未作答')}；正确答案：${escapeHtml(q.answer)}</div><div class="analysis">解析：${escapeHtml(q.analysis)}</div></div>` : '';
+    const objectiveResult = state.submitted ? `<div class="result ${resultVisible}"><div class="${isCorrect(q) ? 'ok' : 'bad'}">${isCorrect(q) ? '回答正确' : ansArray.length ? '回答错误' : '未作答'}</div><div>你的答案：${escapeHtml(ansArray.join(',') || '未作答')}；正确答案：${escapeHtml(q.answer)}</div><div class="analysis">解析：${fmtAnalysis(q.analysis)}</div></div>` : '';
     
     const body = `<div class="options">${q.options.map(opt => `<label class="option"><input type="checkbox" name="${q.id}" value="${escapeHtml(opt.key)}" ${ansArray.includes(opt.key)?'checked':''}> <b>${escapeHtml(opt.key)}.</b> <span>${escapeHtml(opt.text)}</span></label>`).join('')}</div>`;
     return `<article class="question-card ${statusClass}" data-id="${q.id}"><div class="q-head"><div class="badge">${escapeHtml(q.section)} · 第 ${q.number} 题</div><div class="badge">多选题</div></div><div class="q-title">${escapeHtml(q.question)}</div>${body}${objectiveResult}</article>`;

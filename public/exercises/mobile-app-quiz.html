@@ -43,6 +43,7 @@ textarea { width:100%; min-height:120px; resize:vertical; border:1px solid var(-
 .result .ok { color:var(--ok); font-weight:700; }
 .result .bad { color:var(--bad); font-weight:700; }
 .analysis { margin-top:8px; white-space:pre-wrap; }
+.analysis code { background:rgba(127,127,127,.18); padding:1px 5px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; }
 .self-check { display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap; }
 .hidden { display:none !important; }
 .empty { text-align:center; color:var(--muted); padding:44px; background:#fff; border:1px dashed var(--line); border-radius:18px; }
@@ -292,7 +293,7 @@ const QUESTIONS = [
     "number": 1,
     "question": "下列关于void类型的说法，错误的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。void 表示函数没有有意义的返回值，调用者不应依赖返回值；void 函数仍可以 return 或 return undefined，只是不能返回其他值。所以 B 说“绝对不能返回 undefined”是错的。",
     "options": [
       {
         "key": "A",
@@ -319,7 +320,7 @@ const QUESTIONS = [
     "number": 2,
     "question": "在普通标签上使用 ref 属性时，ref 变量的正确创建方式是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。给普通标签加 ref 属性后，要在脚本里用 ref() 创建一个空的变量（不放数据），变量名必须与模板中 ref 属性的值一致，Vue 会把 DOM 元素赋给它。",
     "options": [
       {
         "key": "A",
@@ -346,7 +347,7 @@ const QUESTIONS = [
     "number": 3,
     "question": "执行代码const items = new Set([1,2,3,4,5,5,5,5])后，items.size的值是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Set 的成员唯一，重复值会被去掉，剩下 1、2、3、4、5，size 为 5。",
     "options": [
       {
         "key": "A",
@@ -373,7 +374,7 @@ const QUESTIONS = [
     "number": 4,
     "question": "在普通标签上使用 ref 属性标记元素，下列说法正确的是（ ）",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。ref 变量名要与模板中 ref 属性的值一致，并用 ref 函数创建；ref 既能标记普通标签，也能标记组件。",
     "options": [
       {
         "key": "A",
@@ -400,7 +401,7 @@ const QUESTIONS = [
     "number": 5,
     "question": "在 Vue 组件中标记元素时，建议尽量不要使用 id 属性的主要原因是（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。多个组件最终渲染到同一个 HTML 页面，不同组件里可能出现相同的 id，造成覆盖和干扰；用 ref 则只在当前组件内生效。",
     "options": [
       {
         "key": "A",
@@ -427,7 +428,7 @@ const QUESTIONS = [
     "number": 6,
     "question": "改用 <script setup> 语法糖后，可以省略的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。`<script setup>` 语法糖可省略 export default 和 return 返回对象，顶层变量和函数自动暴露给模板；ref 仍需要导入。",
     "options": [
       {
         "key": "A",
@@ -454,7 +455,7 @@ const QUESTIONS = [
     "number": 7,
     "question": "关于组件的根节点，下列说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Vue3 的组件支持多个根节点（Fragment），Vue2 只允许一个根节点。",
     "options": [
       {
         "key": "A",
@@ -481,7 +482,7 @@ const QUESTIONS = [
     "number": 8,
     "question": "已知let diceRoll:1 |2 |3 |4 |5 |6，下列赋值正确无警告的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。diceRoll 是字面量联合类型，只能取 1 到 6 的数字：0 和 7 超出范围，'3' 是字符串，只有 3 合法。",
     "options": [
       {
         "key": "A",
@@ -508,7 +509,7 @@ const QUESTIONS = [
     "number": 9,
     "question": "在 <script> 中读取 ref 定义的数据，正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ref 返回 RefImpl 对象，在脚本中读写要用 .value；模板中才会自动解包。",
     "options": [
       {
         "key": "A",
@@ -535,7 +536,7 @@ const QUESTIONS = [
     "number": 10,
     "question": "根据支付成功或失败等条件跳转到不同页面，应使用哪种路由形式( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。需要根据条件（支付成功或失败）在代码里跳转，用编程式导航 router.push()；`<router-link>` 是声明式导航，适合固定链接。",
     "options": [
       {
         "key": "A",
@@ -562,7 +563,7 @@ const QUESTIONS = [
     "number": 11,
     "question": "关于 hash 模式，说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。hash 模式 URL 带 #，对 SEO 不友好，多用于后台管理系统。A 和 C 说的是 history 模式；hash 模式也支持前进后退。",
     "options": [
       {
         "key": "A",
@@ -589,7 +590,7 @@ const QUESTIONS = [
     "number": 12,
     "question": "关于 v-model，下列说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。v-model 实现数据与视图的双向绑定，可用于 input、select 等表单元素和组件。",
     "options": [
       {
         "key": "A",
@@ -616,7 +617,7 @@ const QUESTIONS = [
     "number": 13,
     "question": "配置项 immediate:true 的作用是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。immediate: true 让 watch 在创建后立即执行一次回调；深度监听是 deep: true。",
     "options": [
       {
         "key": "A",
@@ -643,7 +644,7 @@ const QUESTIONS = [
     "number": 14,
     "question": "类实现一个接口时，以下说法错误的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。一个类可以同时实现多个接口，所以 C 错误；类必须实现接口中声明的所有属性和方法，接口也可以当作类型约束对象结构。",
     "options": [
       {
         "key": "A",
@@ -670,7 +671,7 @@ const QUESTIONS = [
     "number": 15,
     "question": "定义一个可读可写的计算属性，computed() 的参数应是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。可读可写的计算属性传入包含 get 和 set 的对象；只读计算属性传回调函数即可。",
     "options": [
       {
         "key": "A",
@@ -697,7 +698,7 @@ const QUESTIONS = [
     "number": 16,
     "question": "使用路由名称进行跳转的写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。路由名称跳转用 `:to=\"{name:'product'}\"`；A、D 是路径字符串，C 是对象形式的 path 跳转。",
     "options": [
       {
         "key": "A",
@@ -724,7 +725,7 @@ const QUESTIONS = [
     "number": 17,
     "question": "执行let d = -99后，TypeScript会自动推断d的类型为？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。let d = -99 会推断为 number。",
     "options": [
       {
         "key": "A",
@@ -751,7 +752,7 @@ const QUESTIONS = [
     "number": 18,
     "question": "定义函数function add(a: number, b: number) { return a + b }，该函数返回值的推断类型是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。两个 number 相加，返回值推断为 number。",
     "options": [
       {
         "key": "A",
@@ -778,7 +779,7 @@ const QUESTIONS = [
     "number": 19,
     "question": "MVVM 中 ViewModel（VM）的核心职责是（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ViewModel 是 View 与 Model 的桥梁：把数据暴露给视图，并接收视图的交互把变化写回数据。",
     "options": [
       {
         "key": "A",
@@ -805,7 +806,7 @@ const QUESTIONS = [
     "number": 20,
     "question": "在 <script setup> 中导入子组件后( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。`<script setup>` 中导入的子组件会自动注册，可直接在模板中使用，不需要 components 选项。",
     "options": [
       {
         "key": "A",
@@ -832,7 +833,7 @@ const QUESTIONS = [
     "number": 21,
     "question": "clientX / clientY 是相对于什么的坐标( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。clientX / clientY 是相对于浏览器视口（可视区域）左上角的坐标；相对于整个文档的是 pageX / pageY，相对于屏幕的是 screenX / screenY。",
     "options": [
       {
         "key": "A",
@@ -859,7 +860,7 @@ const QUESTIONS = [
     "number": 22,
     "question": "已知let a: string，下列赋值操作会触发TS类型警告的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。a 是 string 类型，a = 123 把数字赋给字符串会报警告；B 中的 hello 没有引号，是引用变量。",
     "options": [
       {
         "key": "A",
@@ -886,7 +887,7 @@ const QUESTIONS = [
     "number": 23,
     "question": "以下哪个场景不适合使用抽象类？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。抽象类用于共享通用代码、强制子类实现方法、禁止直接实例化；D 要创建能直接实例化的类，用普通类，与抽象类矛盾。",
     "options": [
       {
         "key": "A",
@@ -913,7 +914,7 @@ const QUESTIONS = [
     "number": 24,
     "question": "在 Vue 组件中标记元素时，建议尽量不使用 id 属性的主要原因是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。多个组件最终渲染到同一个 HTML，可能出现相同 id 造成覆盖和干扰，所以推荐用 ref 代替 id。",
     "options": [
       {
         "key": "A",
@@ -940,7 +941,7 @@ const QUESTIONS = [
     "number": 25,
     "question": "以下关于接口和抽象类的区别，说法正确的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。抽象类可以包含具体实现的方法，接口只能声明、不含实现；两者都不能直接实例化，一个类可以实现多个接口。",
     "options": [
       {
         "key": "A",
@@ -967,7 +968,7 @@ const QUESTIONS = [
     "number": 26,
     "question": "项目需要同时对接多个服务商的接口、各自配置不同时，应( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。对接多个服务商、各自配置不同，用 axios.create() 创建不同的 Axios 实例，每个实例有独立的 baseURL 等配置。",
     "options": [
       {
         "key": "A",
@@ -994,7 +995,7 @@ const QUESTIONS = [
     "number": 27,
     "question": "下列关于ECMAScript和JavaScript关系的描述，正确的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ECMAScript 是 JavaScript 的规格（标准），JavaScript 是 ECMAScript 的一种实现，A 说反了。",
     "options": [
       {
         "key": "A",
@@ -1021,7 +1022,7 @@ const QUESTIONS = [
     "number": 28,
     "question": "class=\"{ selected: isSelected }\" 表示( )",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。对象写法 `{ selected: isSelected }` 表示 isSelected 为 true 时才添加 selected 类。",
     "options": [
       {
         "key": "A",
@@ -1048,7 +1049,7 @@ const QUESTIONS = [
     "number": 29,
     "question": "已知let a: unknown = 'hello'，let x: string，下列操作不会产生警告的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。unknown 不能直接赋给 string，也不能直接调用方法，必须先用类型断言 `a as string` 或类型检查；D 中 a + '' 同样会警告。",
     "options": [
       {
         "key": "A",
@@ -1075,7 +1076,7 @@ const QUESTIONS = [
     "number": 30,
     "question": "指明路由组件渲染出口的标签是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。`<router-view>` 是路由组件的渲染出口；`<router-link>` 用于导航，`<slot>` 是插槽。",
     "options": [
       {
         "key": "A",
@@ -1102,7 +1103,7 @@ const QUESTIONS = [
     "number": 31,
     "question": "已知let c: boolean，下列赋值操作符合类型要求的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。boolean 只能赋 true 或 false，数字和字符串都不行。",
     "options": [
       {
         "key": "A",
@@ -1129,7 +1130,7 @@ const QUESTIONS = [
     "number": 32,
     "question": "为 Axios 设置默认基础地址，正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。设置默认基础地址要写在 `axios.defaults.baseURL`；axios.create 是创建实例的函数，不能这样赋值。",
     "options": [
       {
         "key": "A",
@@ -1156,7 +1157,7 @@ const QUESTIONS = [
     "number": 33,
     "question": "下列选项中，不属于TypeScript新增数据类型的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。string 是 JavaScript 原有类型；any、unknown、never 是 TypeScript 新增的类型。",
     "options": [
       {
         "key": "A",
@@ -1183,7 +1184,7 @@ const QUESTIONS = [
     "number": 34,
     "question": "通过 ref 变量获取对应 DOM 元素，应访问它的( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ref 变量是 RefImpl 对象，DOM 元素放在它的 value 属性中，要用 .value 访问。",
     "options": [
       {
         "key": "A",
@@ -1210,7 +1211,7 @@ const QUESTIONS = [
     "number": 35,
     "question": "定义动态路径参数的正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。动态路径参数用冒号加参数名，如 `product-detail/:id`，用 `{id}` 或 `*` 都是错误写法。",
     "options": [
       {
         "key": "A",
@@ -1237,7 +1238,7 @@ const QUESTIONS = [
     "number": 36,
     "question": "用 ref函数包裹基本类型数据后，返回的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ref 包裹基本类型返回 RefImpl 对象，原值放在它的 value 属性上。",
     "options": [
       {
         "key": "A",
@@ -1264,7 +1265,7 @@ const QUESTIONS = [
     "number": 37,
     "question": "执行let person = {name: 'Alice', age:30}，TypeScript自动推断person的类型是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。对象字面量会按结构推断为 `{ name: string; age: number; }`，而不是笼统的 object。",
     "options": [
       {
         "key": "A",
@@ -1291,7 +1292,7 @@ const QUESTIONS = [
     "number": 38,
     "question": "下列ES6特性中，专门用于解决异步回调地狱问题的组合是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。Promise 和 async/await 专门用于解决异步回调地狱问题。",
     "options": [
       {
         "key": "A",
@@ -1318,7 +1319,7 @@ const QUESTIONS = [
     "number": 39,
     "question": "下列关于TypeScript中any类型的说法，错误的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。any 会放弃类型检查，不应大量使用，否则丧失 TypeScript 的意义。A、B、C 都是 any 的正确描述。",
     "options": [
       {
         "key": "A",
@@ -1345,7 +1346,7 @@ const QUESTIONS = [
     "number": 40,
     "question": "ES6中用于解决var变量提升、全局污染问题的声明关键字是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。let/const 有块级作用域，没有变量提升，也不污染全局，用来解决 var 的问题。",
     "options": [
       {
         "key": "A",
@@ -1372,7 +1373,7 @@ const QUESTIONS = [
     "number": 41,
     "question": "执行let values = [0,1, null]，TypeScript推断values的类型为？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。数组里有 number 和 null，推断为联合类型 `(number | null)[]`。",
     "options": [
       {
         "key": "A",
@@ -1399,7 +1400,7 @@ const QUESTIONS = [
     "number": 42,
     "question": "关于 reactive( )，下列说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。reactive 只能用于对象等引用类型；访问不需要 .value，并且默认是深度响应式。",
     "options": [
       {
         "key": "A",
@@ -1426,7 +1427,7 @@ const QUESTIONS = [
     "number": 43,
     "question": "下列关于ES6 Set数据结构的描述，错误的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。Set 的成员值唯一，添加重复值会被忽略。",
     "options": [
       {
         "key": "A",
@@ -1453,7 +1454,7 @@ const QUESTIONS = [
     "number": 44,
     "question": "创建路由器并指定 history 模式，正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。history 模式要用 `createWebHistory()`；`createWebHashHistory()` 是 hash 模式，`new Router({mode})` 是 Vue2 写法。",
     "options": [
       {
         "key": "A",
@@ -1480,7 +1481,7 @@ const QUESTIONS = [
     "number": 45,
     "question": "在模板插值 {{ }} 中使用 ref 数据时( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。模板中的 ref 会自动解包，不需要写 .value，脚本中才需要。",
     "options": [
       {
         "key": "A",
@@ -1507,7 +1508,7 @@ const QUESTIONS = [
     "number": 46,
     "question": "根据条件跳转到不同路径（如支付成功/失败），应使用（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。根据条件跳转属于编程式导航，用 router.push()；`<router-link>` 是声明式导航。",
     "options": [
       {
         "key": "A",
@@ -1534,7 +1535,7 @@ const QUESTIONS = [
     "number": 47,
     "question": "props 的作用和数据流向是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。props 用于父组件向子组件传值，是单向数据流，子组件不应直接修改。",
     "options": [
       {
         "key": "A",
@@ -1561,7 +1562,7 @@ const QUESTIONS = [
     "number": 48,
     "question": "关于生命周期钩子的执行次数，正确的是（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。onUpdated 每次更新都会执行；onMounted 和 setup 只在初始化时执行一次，onBeforeUnmount 只在卸载前执行一次。",
     "options": [
       {
         "key": "A",
@@ -1588,7 +1589,7 @@ const QUESTIONS = [
     "number": 49,
     "question": "执行代码[...new Set('ababbc')].join('')得到的结果是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。字符串 'ababbc' 展开后去重得到 a、b、c，join 后为 'abc'。",
     "options": [
       {
         "key": "A",
@@ -1615,7 +1616,7 @@ const QUESTIONS = [
     "number": 50,
     "question": "下列Promise状态变化路径中，合法的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。Promise 状态只能从 pending 变为 fulfilled 或 rejected，一旦确定就不可逆。",
     "options": [
       {
         "key": "A",
@@ -1642,7 +1643,7 @@ const QUESTIONS = [
     "number": 51,
     "question": "关于any和unknown类型的赋值兼容性，下列说法正确的是？",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。any 可以接收任意值，也可以赋给任意类型的变量；unknown 能接收任意值，但不能直接赋给其他类型（any 和 unknown 除外）。",
     "options": [
       {
         "key": "A",
@@ -1669,7 +1670,7 @@ const QUESTIONS = [
     "number": 52,
     "question": "父组件在子组件标签上使用 ref 属性，得到的是（ ）",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。在子组件标签上使用 ref，得到的是子组件实例（代理对象 Proxy）；在普通标签上得到的才是 DOM 元素。",
     "options": [
       {
         "key": "A",
@@ -1696,7 +1697,7 @@ const QUESTIONS = [
     "number": 53,
     "question": "关于 v-bind，下列说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。v-bind 与数据是否响应式无关，普通数据也能绑定，只是不会自动更新；它不限于 class 和 style。",
     "options": [
       {
         "key": "A",
@@ -1723,7 +1724,7 @@ const QUESTIONS = [
     "number": 54,
     "question": "在 setup 顶层直接打印 ref 变量，得到 undefined，原因是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。setup 顶层执行时页面还没渲染完，ref 变量要在渲染完成后才有值，所以是 undefined。",
     "options": [
       {
         "key": "A",
@@ -1750,7 +1751,7 @@ const QUESTIONS = [
     "number": 55,
     "question": "关于自定义 Hook，说法正确的是（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。自定义 Hook 以 use 开头，且只能在 `<script setup>` 或 setup() 函数中使用。",
     "options": [
       {
         "key": "A",
@@ -1777,7 +1778,7 @@ const QUESTIONS = [
     "number": 56,
     "question": "v-bind 指令的简写形式是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。v-bind 简写为冒号，@ 是 v-on，# 是 v-slot。",
     "options": [
       {
         "key": "A",
@@ -1804,7 +1805,7 @@ const QUESTIONS = [
     "number": 57,
     "question": "下列关于TypeScript中any类型的说法，错误的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。any 类型的变量可以赋值给其他明确类型的变量，所以 C 错误。",
     "options": [
       {
         "key": "A",
@@ -1831,7 +1832,7 @@ const QUESTIONS = [
     "number": 58,
     "question": "在模板中使用只读计算属性 comArea，正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。模板中使用计算属性直接写名字，不加括号，也不写 .value。",
     "options": [
       {
         "key": "A",
@@ -1858,7 +1859,7 @@ const QUESTIONS = [
     "number": 59,
     "question": "下列哪种函数的返回值类型适合声明为never？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。never 表示永远不会正常返回，如抛出错误或死循环的函数；打印日志的函数是 void，求和返回 number。",
     "options": [
       {
         "key": "A",
@@ -1885,7 +1886,7 @@ const QUESTIONS = [
     "number": 60,
     "question": "defineProps( ) 的返回值是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。defineProps() 返回一个对象，包含父组件传过来的数据。",
     "options": [
       {
         "key": "A",
@@ -1912,7 +1913,7 @@ const QUESTIONS = [
     "number": 61,
     "question": "非抽象类继承一个包含抽象方法的抽象类时，必须做什么？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。非抽象类继承抽象类，必须实现其中所有的抽象方法，否则编译报错。",
     "options": [
       {
         "key": "A",
@@ -1939,7 +1940,7 @@ const QUESTIONS = [
     "number": 62,
     "question": "v-for 中同时获取当前项及其索引的正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。同时获取当前项和索引用 `(item, index) in list`。",
     "options": [
       {
         "key": "A",
@@ -1966,7 +1967,7 @@ const QUESTIONS = [
     "number": 63,
     "question": "自定义 Hook（组合式函数）的命名约定是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。自定义 Hook（组合式函数）约定以 use 开头，如 useCount。",
     "options": [
       {
         "key": "A",
@@ -1993,7 +1994,7 @@ const QUESTIONS = [
     "number": 64,
     "question": "在TypeScript中声明let a: object，下列赋值会产生类型警告的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。object 类型可以接收对象、数组、函数，但不能接收数字等原始类型。",
     "options": [
       {
         "key": "A",
@@ -2020,7 +2021,7 @@ const QUESTIONS = [
     "number": 65,
     "question": "给定代码：class Person{constructor(public readonly name:string, public age:number){}}，const p = new Person('jack',30)，以下操作会编译报错的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。name 用 readonly 修饰，只读，不能再赋值；age 是 public，可读可写。",
     "options": [
       {
         "key": "A",
@@ -2047,7 +2048,7 @@ const QUESTIONS = [
     "number": 66,
     "question": "下列指令中不能与 v-else 搭配使用的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。v-else 必须紧跟在 v-if 或 v-else-if 后面，v-show 不能搭配 v-else。",
     "options": [
       {
         "key": "A",
@@ -2074,7 +2075,7 @@ const QUESTIONS = [
     "number": 67,
     "question": "若函数返回值类型声明为void，下列哪种return语句会产生警告？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。void 函数可以 return、return undefined 或不写 return，但返回 666 会产生警告。",
     "options": [
       {
         "key": "A",
@@ -2101,7 +2102,7 @@ const QUESTIONS = [
     "number": 68,
     "question": "在TypeScript中，若声明函数function sum(x:number, y:number):number，下列调用方式不会产生类型警告的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。调用必须传入两个 number：A 参数类型错误，C 参数不足，D 参数过多，只有 sum(10,20) 合法。",
     "options": [
       {
         "key": "A",
@@ -2128,7 +2129,7 @@ const QUESTIONS = [
     "number": 69,
     "question": "用于将ES6代码转译为ES5兼容代码，解决老旧浏览器兼容性问题的工程化工具是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。Babel 把 ES6 转译为 ES5，解决老旧浏览器的兼容性问题；Vite 是构建工具，npm 是包管理器。",
     "options": [
       {
         "key": "A",
@@ -2155,7 +2156,7 @@ const QUESTIONS = [
     "number": 70,
     "question": "使用 v-for=\"(value, prop) in person\" 遍历对象时，value 表示( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。遍历对象时 `(value, prop)` 中第一个是属性值，第二个是属性名（还可以加第三个索引）。",
     "options": [
       {
         "key": "A",
@@ -2182,7 +2183,7 @@ const QUESTIONS = [
     "number": 71,
     "question": "执行代码[...new Set([1,2,2,3,3,3])]得到的结果是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Set 去重后展开为数组，得到 [1,2,3]。",
     "options": [
       {
         "key": "A",
@@ -2209,7 +2210,7 @@ const QUESTIONS = [
     "number": 72,
     "question": "下列关于unknown类型和any类型的对比，说法正确的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。unknown 是类型安全的 any，使用前必须进行类型检查或断言；any 完全放弃检查，安全性更弱。",
     "options": [
       {
         "key": "A",
@@ -2236,7 +2237,7 @@ const QUESTIONS = [
     "number": 73,
     "question": "关于 defineProps( ) 的参数，正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。本课程中 defineProps 按数组写法，如 `defineProps(['list'])`，只有一个参数也要用数组。",
     "options": [
       {
         "key": "A",
@@ -2263,7 +2264,7 @@ const QUESTIONS = [
     "number": 74,
     "question": "类实现接口时，需要使用哪个关键字？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。类实现接口用 implements；extends 用于继承类。",
     "options": [
       {
         "key": "A",
@@ -2290,7 +2291,7 @@ const QUESTIONS = [
     "number": 75,
     "question": "下列选项中，不属于Promise三种基本状态的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。Promise 的三种状态是 pending（等待）、fulfilled（成功）、rejected（失败），不存在“暂停态”。",
     "options": [
       {
         "key": "A",
@@ -2317,7 +2318,7 @@ const QUESTIONS = [
     "number": 76,
     "question": "关于计算属性，下列说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。计算属性有缓存：首次访问时计算，之后从缓存返回，依赖变化时才重新计算。",
     "options": [
       {
         "key": "A",
@@ -2344,7 +2345,7 @@ const QUESTIONS = [
     "number": 77,
     "question": "ES6的Map数据结构与传统Object的核心区别是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Map 的键可以是任意类型的值，而 Object 的键只能是字符串或 Symbol。",
     "options": [
       {
         "key": "A",
@@ -2371,7 +2372,7 @@ const QUESTIONS = [
     "number": 78,
     "question": "关于 target 与 currentTarget，说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。target 是实际触发事件的元素，currentTarget 是当前绑定监听器的元素，两者在事件冒泡时可能不同。",
     "options": [
       {
         "key": "A",
@@ -2398,7 +2399,7 @@ const QUESTIONS = [
     "number": 79,
     "question": "下列选项中，不属于ES5语法存在的缺陷的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。ES5 同样支持函数的定义与调用；变量提升、没有模块化、回调地狱才是 ES5 的缺陷。",
     "options": [
       {
         "key": "A",
@@ -2425,7 +2426,7 @@ const QUESTIONS = [
     "number": 80,
     "question": "在 Pinia 中访问 store 里的 count（原本是 ref）时不需要写 .value，原因是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。store 是 reactive 代理对象，通过它访问里面的 ref 会自动解包，所以不用写 .value。",
     "options": [
       {
         "key": "A",
@@ -2452,7 +2453,7 @@ const QUESTIONS = [
     "number": 81,
     "question": "用 ref 包裹对象 person 后，在脚本中修改其 username 属性的正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ref 包裹对象后，脚本中要先通过 .value 取到对象，再改属性：`person.value.username`。",
     "options": [
       {
         "key": "A",
@@ -2479,7 +2480,7 @@ const QUESTIONS = [
     "number": 82,
     "question": "下列钩子中，属于挂载前执行的是( )",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。onBeforeMount 在挂载前执行，onMounted 在挂载后，onBeforeUpdate 在更新前，onBeforeUnmount 在卸载前。",
     "options": [
       {
         "key": "A",
@@ -2506,7 +2507,7 @@ const QUESTIONS = [
     "number": 83,
     "question": "Promise实例的then方法主要用于监听哪个状态转变后的回调？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。then 用来处理 pending 变为 fulfilled（成功）的回调，失败用 catch。",
     "options": [
       {
         "key": "A",
@@ -2533,7 +2534,7 @@ const QUESTIONS = [
     "number": 84,
     "question": "watch() 函数的返回值是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。watch() 返回一个用于停止监听的函数，调用它即可停止。",
     "options": [
       {
         "key": "A",
@@ -2560,7 +2561,7 @@ const QUESTIONS = [
     "number": 85,
     "question": "ES6中用于提供更友好的面向对象写法的关键字是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。class 关键字提供更友好的面向对象写法。",
     "options": [
       {
         "key": "A",
@@ -2587,7 +2588,7 @@ const QUESTIONS = [
     "number": 86,
     "question": "前后端分离时代，后端开发的核心特征是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。前后端分离后，后端聚焦业务逻辑，以 API 的方式提供数据服务；A、B 是传统后端模板渲染的特征，页面切图和交互由前端负责。",
     "options": [
       {
         "key": "A",
@@ -2614,7 +2615,7 @@ const QUESTIONS = [
     "number": 87,
     "question": "监听 ref 定义的对象数据时，若未开启 deep，监听到的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ref 定义的对象未开启 deep 时，监听的是整个对象（.value）地址的变化，修改内部属性不会触发。",
     "options": [
       {
         "key": "A",
@@ -2641,7 +2642,7 @@ const QUESTIONS = [
     "number": 88,
     "question": "要根据 isActive 的值在 active 和 selected 之间二选一，正确写法是( )",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。二选一用数组加三元表达式 `:class=\"[isActive?'active':'selected']\"`；D 没有加冒号，是普通字符串。",
     "options": [
       {
         "key": "A",
@@ -2668,7 +2669,7 @@ const QUESTIONS = [
     "number": 89,
     "question": "在TypeScript中，若要在编译阶段检查子类方法是否正确重写了父类方法，需要在方法前使用哪个关键字？",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。TypeScript 用 override 关键字在编译期检查子类是否正确重写了父类方法。",
     "options": [
       {
         "key": "A",
@@ -2695,7 +2696,7 @@ const QUESTIONS = [
     "number": 90,
     "question": "组件卸载前需要销毁定时器、WebSocket 等资源，应写在( )",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。卸载前要清理定时器、WebSocket 等资源，应写在 onBeforeUnmount 中。",
     "options": [
       {
         "key": "A",
@@ -2722,7 +2723,7 @@ const QUESTIONS = [
     "number": 91,
     "question": "使用 v-for 时给元素绑定 key 的主要作用是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。给 v-for 绑定 key 帮助 Vue 识别节点，提高性能并避免渲染错乱。",
     "options": [
       {
         "key": "A",
@@ -2749,7 +2750,7 @@ const QUESTIONS = [
     "number": 92,
     "question": "某元素需要非常频繁地显示、隐藏切换，应优先使用( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。v-show 只切换 CSS 的 display，开销小，适合频繁切换；v-if 每次都会创建或销毁 DOM。",
     "options": [
       {
         "key": "A",
@@ -2776,7 +2777,7 @@ const QUESTIONS = [
     "number": 93,
     "question": "Vue3 组件生命周期的四大阶段依次是（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Vue3 组件生命周期的四个阶段依次是创建、挂载、更新、销毁（卸载）。",
     "options": [
       {
         "key": "A",
@@ -2803,7 +2804,7 @@ const QUESTIONS = [
     "number": 94,
     "question": "下列关于ES6代码相比ES5的优势，描述错误的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。ES6 能让代码更简洁、可读性更高、减少语法缺陷，但不可能消除所有 bug。",
     "options": [
       {
         "key": "A",
@@ -2830,7 +2831,7 @@ const QUESTIONS = [
     "number": 95,
     "question": "ES6中作为前端工程化基石，用于实现模块导入导出的语法是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。ES6 用 import/export 实现模块导入导出；require/module.exports 是 CommonJS 写法。",
     "options": [
       {
         "key": "A",
@@ -2857,7 +2858,7 @@ const QUESTIONS = [
     "number": 96,
     "question": "Hooks 只能在( )中使用",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Hooks 只能在 `<script setup>` 或 setup() 函数中使用。",
     "options": [
       {
         "key": "A",
@@ -2884,7 +2885,7 @@ const QUESTIONS = [
     "number": 97,
     "question": "下列TypeScript代码中，哪一行会产生类型警告？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。demo 的参数声明为 number，传入字符串 '200' 会报类型警告；其他三行类型都匹配。",
     "options": [
       {
         "key": "A",
@@ -2911,7 +2912,7 @@ const QUESTIONS = [
     "number": 98,
     "question": "事件修饰符 .self 的作用是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。.self 只有当 event.target 是当前元素自身时才触发处理函数；.stop 阻止冒泡，.once 只触发一次，.prevent 阻止默认行为。",
     "options": [
       {
         "key": "A",
@@ -2938,7 +2939,7 @@ const QUESTIONS = [
     "number": 99,
     "question": "关于 Axios 的 params 与 data，说法正确的是（ ）",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。params 把参数拼接在 URL 后面（常用于 get），data 把参数放入请求体（常用于 post）。",
     "options": [
       {
         "key": "A",
@@ -2965,7 +2966,7 @@ const QUESTIONS = [
     "number": 100,
     "question": "v-if 与 v-show 的本质区别是( )",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。v-if 是真正的创建或销毁 DOM，v-show 只是切换 CSS 的 display 属性。",
     "options": [
       {
         "key": "A",
@@ -2992,7 +2993,7 @@ const QUESTIONS = [
     "number": 101,
     "question": "Vue官方团队推荐的用于替代Vuex的下一代状态管理库是？",
     "answer": "A",
-    "analysis": "",
+    "analysis": "A。Pinia 是 Vue 官方推荐的下一代状态管理库，用来替代 Vuex；Redux、MobX 是其他框架生态的状态库，RxJS 是响应式编程库。",
     "options": [
       {
         "key": "A",
@@ -3019,7 +3020,7 @@ const QUESTIONS = [
     "number": 102,
     "question": "对 reactive 定义的对象执行 person = { name:'李四' } 整体赋值，结果是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。对 reactive 定义的对象整体赋值，会换掉原来的代理对象，丢失响应式，视图不再更新；应修改属性或用 Object.assign。",
     "options": [
       {
         "key": "A",
@@ -3046,7 +3047,7 @@ const QUESTIONS = [
     "number": 103,
     "question": "Vue.js的定位是用于构建用户界面的（）JavaScript框架",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Vue 是渐进式 JavaScript 框架，可以按需逐步引入功能，不强制使用全套。",
     "options": [
       {
         "key": "A",
@@ -3073,7 +3074,7 @@ const QUESTIONS = [
     "number": 104,
     "question": "与传统Object对象相比，ES6新增的Map数据结构的核心优势是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Map 的键不限于字符串，任意类型的值都可以做键；Object 的键只能是字符串或 Symbol。",
     "options": [
       {
         "key": "A",
@@ -3100,7 +3101,7 @@ const QUESTIONS = [
     "number": 105,
     "question": "Promise对象的状态一旦改变后，下列说法正确的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Promise 状态一旦改变就凝固，不会再变，任何时候都能得到这个结果。",
     "options": [
       {
         "key": "A",
@@ -3127,7 +3128,7 @@ const QUESTIONS = [
     "number": 106,
     "question": "若要监听 reactive 对象中的基本类型属性 person.name，正确写法是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。监听 reactive 对象中的基本类型属性，要写成 getter 函数 `() => person.name`；直接写 person.name 只是一个普通值，不能被监听。",
     "options": [
       {
         "key": "A",
@@ -3154,7 +3155,7 @@ const QUESTIONS = [
     "number": 107,
     "question": "使用非语法糖写法时，setup 函数中定义的数据和方法必须怎样做才能被模板使用( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。非语法糖写法中，setup 里定义的数据和方法必须通过 return 返回，模板才能使用。",
     "options": [
       {
         "key": "A",
@@ -3181,7 +3182,7 @@ const QUESTIONS = [
     "number": 108,
     "question": "TypeScript类中，若属性没有显式写访问权限修饰符，默认的访问权限是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。TypeScript 类成员不写访问修饰符时，默认是 public。",
     "options": [
       {
         "key": "A",
@@ -3208,7 +3209,7 @@ const QUESTIONS = [
     "number": 109,
     "question": "关于 Vue3 中的 setup 函数，下列说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。setup 在组件初始化时最先执行，且只执行一次，用来集中管理状态、方法和生命周期。",
     "options": [
       {
         "key": "A",
@@ -3235,7 +3236,7 @@ const QUESTIONS = [
     "number": 110,
     "question": "在前端框架中，一个路由本质上是一组 key-value，其中( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。路由是 key-value 的映射：key 是请求路径，value 是对应的 Vue 组件。",
     "options": [
       {
         "key": "A",
@@ -3262,7 +3263,7 @@ const QUESTIONS = [
     "number": 111,
     "question": "下列选项中，不属于Map实例常用操作方法的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。Map 用 set() 设置、get() 获取、has() 判断；add() 是 Set 添加成员的方法。",
     "options": [
       {
         "key": "A",
@@ -3289,7 +3290,7 @@ const QUESTIONS = [
     "number": 112,
     "question": "下列主流前端技术栈中，不是基于ES6+语法开发的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。Vue3、React、微信小程序都基于 ES6+；基于 ES5 的老旧 jQuery 项目不是。",
     "options": [
       {
         "key": "A",
@@ -3316,7 +3317,7 @@ const QUESTIONS = [
     "number": 113,
     "question": "下列关于Promise对象状态的描述，错误的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。状态一旦从 pending 变为 fulfilled 就不能再变为 rejected，所以 C 错误。",
     "options": [
       {
         "key": "A",
@@ -3343,7 +3344,7 @@ const QUESTIONS = [
     "number": 114,
     "question": "storeToRefs 的作用是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。storeToRefs 把 store 中的数据转换成 ref，解构后仍保持响应式；直接用花括号解构 store 会丢失响应式。",
     "options": [
       {
         "key": "A",
@@ -3370,7 +3371,7 @@ const QUESTIONS = [
     "number": 115,
     "question": "给定代码：class Person{constructor(public name:string, public age:number){}}，执行new Person('张三',20)创建对象后，以下说法正确的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。构造参数前加 public 等修饰符，会自动把参数声明为类的属性并赋值，是 TypeScript 的合法简写。",
     "options": [
       {
         "key": "A",
@@ -3397,7 +3398,7 @@ const QUESTIONS = [
     "number": 116,
     "question": "关于 input 与 change 事件，说法正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。input 每次内容变化都会触发，change 在值改变且失去焦点时触发。",
     "options": [
       {
         "key": "A",
@@ -3424,7 +3425,7 @@ const QUESTIONS = [
     "number": 117,
     "question": "已知let a: string = 'test'，在if(typeof a === 'string'){...}else{...}的else分支中，TS推断a的类型为？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。a 已经是 string，if 已经把 string 排除，else 分支中没有剩余类型，推断为 never。",
     "options": [
       {
         "key": "A",
@@ -3451,7 +3452,7 @@ const QUESTIONS = [
     "number": 118,
     "question": "在TypeScript中进行常规类型声明时，下列写法推荐使用的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。常规类型声明推荐使用小写的原始类型 string、number、boolean；String、Number、Boolean 是包装对象类型，不推荐。",
     "options": [
       {
         "key": "A",
@@ -3478,7 +3479,7 @@ const QUESTIONS = [
     "number": 119,
     "question": "Vue官方推荐的创建Vue3工程的方式是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Vue 官方推荐用 Vite 创建 Vue3 工程，vue-cli 基于 webpack，已不再推荐。",
     "options": [
       {
         "key": "A",
@@ -3505,7 +3506,7 @@ const QUESTIONS = [
     "number": 120,
     "question": "下列关于Vite构建工具的描述，错误的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。Vite 不是先打包所有模块再启动服务，而是利用浏览器原生 ES Module 按需编译；先打包是 Webpack 的做法。",
     "options": [
       {
         "key": "A",
@@ -3532,7 +3533,7 @@ const QUESTIONS = [
     "number": 121,
     "question": "使用 :value=\"username\" 绑定input输入框后，在输入框中修改内容，h2 中显示的值( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。`:value` 只是单向绑定，数据到视图；输入框改动不会反向更新数据，所以 h2 不变，要双向绑定需用 v-model。",
     "options": [
       {
         "key": "A",
@@ -3559,7 +3560,7 @@ const QUESTIONS = [
     "number": 122,
     "question": "关于 onUpdated 的执行次数，正确的是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。onUpdated 每次更新都会执行一次。",
     "options": [
       {
         "key": "A",
@@ -3586,7 +3587,7 @@ const QUESTIONS = [
     "number": 123,
     "question": "在TypeScript中，若Teacher类继承自Person类，在Teacher的构造方法中调用父类构造方法的正确写法是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。子类构造方法中用 `super()` 调用父类构造方法，且必须在使用 this 之前调用。",
     "options": [
       {
         "key": "A",
@@ -3613,7 +3614,7 @@ const QUESTIONS = [
     "number": 124,
     "question": "已知let direction: 'north' | 'south' | 'east' | 'west'，下列赋值会报错的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。direction 是字面量联合类型，只能取 north、south、east、west，'up' 不在其中。",
     "options": [
       {
         "key": "A",
@@ -3640,7 +3641,7 @@ const QUESTIONS = [
     "number": 125,
     "question": "监听 reactive 定义的对象数据时，默认( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。监听 reactive 对象默认就是深度监听，不需要手动写 deep:true，内部属性变化也能触发；ref 定义的对象才需要手动开启 deep。",
     "options": [
       {
         "key": "A",
@@ -3667,7 +3668,7 @@ const QUESTIONS = [
     "number": 126,
     "question": "下列函数中，返回值类型适合声明为never的是？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。never 用于永远不会正常返回的函数，如 throw；A 返回 number，B 是 void，D 返回 string。",
     "options": [
       {
         "key": "A",
@@ -3694,7 +3695,7 @@ const QUESTIONS = [
     "number": 127,
     "question": "项目启动后访问根路径 /，但该路径没有对应组件，应配置( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。根路径没有对应组件时，用 redirect 重定向到某个路径，比如首页。",
     "options": [
       {
         "key": "A",
@@ -3721,7 +3722,7 @@ const QUESTIONS = [
     "number": 128,
     "question": "下列关于Webpack构建工具的描述，正确的是？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Webpack 先把所有模块打包成 bundle，再交给浏览器运行。A、C、D 描述的是 Vite。",
     "options": [
       {
         "key": "A",
@@ -3748,7 +3749,7 @@ const QUESTIONS = [
     "number": 129,
     "question": "已知abstract class Shape {abstract getArea():number}，class Circle extends Shape {radius:number; constructor(r:number){super(); this.radius=r}}，该Circle类会？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。Circle 是非抽象类，却没有实现父类的抽象方法 getArea，编译报错。",
     "options": [
       {
         "key": "A",
@@ -3775,7 +3776,7 @@ const QUESTIONS = [
     "number": 130,
     "question": "TypeScript中进行常规类型声明时，下列哪种类型写法是不推荐的？",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。Boolean 是包装对象类型，不推荐；应使用小写的 boolean。",
     "options": [
       {
         "key": "A",
@@ -3802,7 +3803,7 @@ const QUESTIONS = [
     "number": 131,
     "question": "执行let d = -99; d = false后，TypeScript会给出什么提示？",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。d 推断为 number，赋 false 时提示“不能将类型 boolean 分配给类型 number”，类型方向别搞反。",
     "options": [
       {
         "key": "A",
@@ -3829,7 +3830,7 @@ const QUESTIONS = [
     "number": 132,
     "question": "下列返回值类型声明为void的函数中，会触发TS警告的是？",
     "answer": "D",
-    "analysis": "",
+    "analysis": "D。void 函数可以 return、return undefined 或什么都不写，但 return 123 会报警告。",
     "options": [
       {
         "key": "A",
@@ -3856,7 +3857,7 @@ const QUESTIONS = [
     "number": 133,
     "question": "offsetX / offsetY 是相对于什么的位置( )",
     "answer": "C",
-    "analysis": "",
+    "analysis": "C。offsetX / offsetY 是相对于目标元素的 padding 边缘的位置；相对于视口的是 clientX。",
     "options": [
       {
         "key": "A",
@@ -3883,7 +3884,7 @@ const QUESTIONS = [
     "number": 134,
     "question": "需要整体替换一个对象且保持响应式，应优先使用( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。需要整体替换对象并保持响应式，用 ref，通过 .value 整体赋值；reactive 整体赋值会丢失响应式。",
     "options": [
       {
         "key": "A",
@@ -3910,7 +3911,7 @@ const QUESTIONS = [
     "number": 135,
     "question": "父组件要访问子组件内部的数据或方法，子组件必须( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。子组件默认对外封闭，必须用 defineExpose 把数据和方法暴露出去，父组件才能通过 ref 访问。",
     "options": [
       {
         "key": "A",
@@ -3937,7 +3938,7 @@ const QUESTIONS = [
     "number": 136,
     "question": "@click=\"greet\" 与 @click=\"greet( )\" 的区别是( )",
     "answer": "B",
-    "analysis": "",
+    "analysis": "B。`@click=\"greet\"` 是方法事件处理器，会自动接收原生事件对象；`@click=\"greet()\"` 是内联事件处理器，需要手动传 `$event`。",
     "options": [
       {
         "key": "A",
@@ -3964,7 +3965,7 @@ const QUESTIONS = [
     "number": 137,
     "question": "关于路由，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。路由是路径到组件的映射，解决 SPA 页面跳转，前进后退依然可用。D 错误：SPA 切换路由不会向服务器请求新的 HTML。",
     "options": [
       {
         "key": "A",
@@ -3991,7 +3992,7 @@ const QUESTIONS = [
     "number": 138,
     "question": "关于 reactive，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。reactive 只能用于对象，底层是 Proxy，默认深层响应。D 错误：整体赋值替换会丢失响应式。",
     "options": [
       {
         "key": "A",
@@ -4018,7 +4019,7 @@ const QUESTIONS = [
     "number": 139,
     "question": "关于 setup 函数，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。setup 是组合式 API 入口，最先执行，非语法糖写法需 return。D 错误：setup 只执行一次，不会随视图更新重新执行。",
     "options": [
       {
         "key": "A",
@@ -4045,7 +4046,7 @@ const QUESTIONS = [
     "number": 140,
     "question": "关于 Axios 的基本用法，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Axios 用 npm 安装，可 get 请求，可设置 baseURL。D 错误：then 是成功回调，失败用 catch。",
     "options": [
       {
         "key": "A",
@@ -4072,7 +4073,7 @@ const QUESTIONS = [
     "number": 141,
     "question": "关于计算属性，说法正确的有( )",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。计算属性要从 vue 引入 computed，参数是回调，返回值即计算属性的值，有缓存，依赖变化时重新计算。",
     "options": [
       {
         "key": "A",
@@ -4099,7 +4100,7 @@ const QUESTIONS = [
     "number": 142,
     "question": "关于 watch 的用法，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。deep:true 开启深度监听，immediate:true 立即执行一次，watch 返回停止监听的函数。D 错误：deep 是可选项，不是必须设置。",
     "options": [
       {
         "key": "A",
@@ -4126,7 +4127,7 @@ const QUESTIONS = [
     "number": 143,
     "question": "关于 ref 属性，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。ref 可以替代 id，普通标签上获取 DOM，组件标签上获取子组件实例。D 错误：不同组件中同名的 ref 互不影响，这正是它优于 id 的地方。",
     "options": [
       {
         "key": "A",
@@ -4153,7 +4154,7 @@ const QUESTIONS = [
     "number": 144,
     "question": "下列关于TypeScript接口的说法，正确的有？",
     "answer": "AB",
-    "analysis": "",
+    "analysis": "AB。接口可以定义类的结构契约，也可约束对象并支持可选、只读属性。C 错误：接口只有声明，不能写具体实现。D 错误：接口也可以定义函数类型。",
     "options": [
       {
         "key": "A",
@@ -4180,7 +4181,7 @@ const QUESTIONS = [
     "number": 145,
     "question": "关于 Axios 的配置项，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。params 拼在 URL 后（get），data 放请求体（post），timeout 为 0 表示不超时。D 错误：responseType 默认值是 json，不是 text。",
     "options": [
       {
         "key": "A",
@@ -4207,7 +4208,7 @@ const QUESTIONS = [
     "number": 146,
     "question": "关于 Pinia，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Pinia 是 Vue3 的状态管理库，用 defineStore 定义仓库，store 是 reactive 代理，访问 ref 不需要 .value。D 错误：直接解构 store 会丢失响应式，应使用 storeToRefs。",
     "options": [
       {
         "key": "A",
@@ -4234,7 +4235,7 @@ const QUESTIONS = [
     "number": 147,
     "question": "关于 props，说法正确的有( )",
     "answer": "ABD",
-    "analysis": "",
+    "analysis": "ABD。props 实现父传子，子组件用 defineProps 接收，数据可以静态也可以动态绑定。C 错误：props 是单向数据流，子组件不能直接修改。",
     "options": [
       {
         "key": "A",
@@ -4261,7 +4262,7 @@ const QUESTIONS = [
     "number": 148,
     "question": "关于 ref，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。ref 可以包装基本类型，返回 RefImpl 对象，脚本中要 .value，模板中自动解包。D 错误：ref 也能放对象。",
     "options": [
       {
         "key": "A",
@@ -4288,7 +4289,7 @@ const QUESTIONS = [
     "number": 149,
     "question": "下列属于TypeScript类型推断场景的有？",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。四种都属于类型推断：根据初始值、返回值、对象字面量以及数组元素的联合类型推导。",
     "options": [
       {
         "key": "A",
@@ -4315,7 +4316,7 @@ const QUESTIONS = [
     "number": 150,
     "question": "下列钩子与应用场景对应正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。onMounted 在渲染完成后，onUpdated 在数据更新后，onBeforeUnmount 用于清理资源。D 错误：onBeforeMount 在挂载前，但在 setup 之后执行，setup 最先。",
     "options": [
       {
         "key": "A",
@@ -4342,7 +4343,7 @@ const QUESTIONS = [
     "number": 151,
     "question": "下列关于TypeScript抽象类的说法，正确的有？",
     "answer": "AB",
-    "analysis": "",
+    "analysis": "AB。抽象类可以有具体方法和只有签名的抽象方法。C 错误：抽象类不能直接 new。D 错误：非抽象子类必须实现全部抽象方法。",
     "options": [
       {
         "key": "A",
@@ -4369,7 +4370,7 @@ const QUESTIONS = [
     "number": 152,
     "question": "关于 v-for 中的 key，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。key 帮助 Vue 识别节点、提高性能，通常绑定唯一的 id。D 错误：不写 key 可能带来性能和渲染问题。",
     "options": [
       {
         "key": "A",
@@ -4396,7 +4397,7 @@ const QUESTIONS = [
     "number": 153,
     "question": "关于 ref 与 reactive 的区别，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。ref 适合基本类型也能放对象，可用 .value 整体替换；reactive 不能直接整体替换。D 错误：reactive 访问属性不用 .value。",
     "options": [
       {
         "key": "A",
@@ -4423,7 +4424,7 @@ const QUESTIONS = [
     "number": 154,
     "question": "下列属于Vite构建工具核心优势的有（）",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Vite 启动快、热更新快，开箱即用支持 TS、JSX、CSS，真正按需编译。D 错误：启动时提前打包所有模块是 Webpack 的做法。",
     "options": [
       {
         "key": "A",
@@ -4450,7 +4451,7 @@ const QUESTIONS = [
     "number": 155,
     "question": "Vue3 中 watch 可以监听的源包括( )",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。watch 的源可以是 getter 函数、ref、reactive 对象，也可以是它们组成的数组。",
     "options": [
       {
         "key": "A",
@@ -4477,7 +4478,7 @@ const QUESTIONS = [
     "number": 156,
     "question": "关于路由传参与导航，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。动态参数写成 `:id`，params 参数名要与之一致，query 获取查询参数。D 错误：router.push() 是编程式导航，声明式导航是 `<router-link>`。",
     "options": [
       {
         "key": "A",
@@ -4504,7 +4505,7 @@ const QUESTIONS = [
     "number": 157,
     "question": "使用 <script setup> 语法糖后，可以实现的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。语法糖可省略 export default、省略 return，导入的子组件自动注册。D 错误：template 标签不能省略。",
     "options": [
       {
         "key": "A",
@@ -4531,7 +4532,7 @@ const QUESTIONS = [
     "number": 158,
     "question": "下列返回值声明为void的函数中，不会产生类型警告的有？",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。void 函数可以打印日志、return、return undefined。D 错误：return 123 会报类型警告。",
     "options": [
       {
         "key": "A",
@@ -4558,7 +4559,7 @@ const QUESTIONS = [
     "number": 159,
     "question": "已知let a: unknown = 'hello'; let x: string，下列能安全完成x=a赋值且无警告的写法有？",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。unknown 需先缩小类型才能赋值：typeof 判断、`as string` 断言、`<string>a` 断言都可以。D 错误：unknown 不能直接赋给 string。",
     "options": [
       {
         "key": "A",
@@ -4585,7 +4586,7 @@ const QUESTIONS = [
     "number": 160,
     "question": "下列关于Set数据结构的描述，正确的有？",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。Set 需用 new 创建，成员唯一，可接收数组初始化，size 获取成员数量。",
     "options": [
       {
         "key": "A",
@@ -4612,7 +4613,7 @@ const QUESTIONS = [
     "number": 161,
     "question": "关于 Hooks，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Hooks 以 use 开头，只能在 setup 中使用，内部可使用生命周期、计算属性和 watch。D 错误：返回的数据仍需 ref 或 reactive 包装才有响应式。",
     "options": [
       {
         "key": "A",
@@ -4639,7 +4640,7 @@ const QUESTIONS = [
     "number": 162,
     "question": "下列属于ES6为解决ES5开发痛点新增的特性有？",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。let/const、Promise 和 async/await、class 都是 ES6 新增的特性。D 错误：var 是 ES5 的老语法，且没有块级作用域。",
     "options": [
       {
         "key": "A",
@@ -4666,7 +4667,7 @@ const QUESTIONS = [
     "number": 163,
     "question": "关于Vue3组合式API开发组件的生命周期，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。生命周期分创建、挂载、更新、销毁四阶段，创建阶段就是 setup 执行，onUpdated 每次更新执行。D 错误：onUnmounted 在卸载后执行，卸载前是 onBeforeUnmount。",
     "options": [
       {
         "key": "A",
@@ -4693,7 +4694,7 @@ const QUESTIONS = [
     "number": 164,
     "question": "把功能封装成 Hooks 的优势有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Hooks 把相关数据和方法打包、可复用，提高可读性和可维护性。D 错误：Hooks 封装逻辑，不能完全替代组件。",
     "options": [
       {
         "key": "A",
@@ -4720,7 +4721,7 @@ const QUESTIONS = [
     "number": 165,
     "question": "关于路由配置，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。用 createRouter 创建路由器，routes 数组配置规则，根路径可用 redirect 重定向。D 错误：子路由的 path 不能以 / 开头，否则会被当作根路径。",
     "options": [
       {
         "key": "A",
@@ -4747,7 +4748,7 @@ const QUESTIONS = [
     "number": 166,
     "question": "关于 v-for，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。v-for 可写成 item in items、(item, index) in items，也能遍历对象 (value, prop) in person。D 错误：`n in 10` 的取值从 1 开始。",
     "options": [
       {
         "key": "A",
@@ -4774,7 +4775,7 @@ const QUESTIONS = [
     "number": 167,
     "question": "下列关于never类型的说法，正确的有？",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。never 表示不存在的值，抛异常或死循环的函数可声明为 never。D 错误：无 return 语句的普通函数返回值默认为 void。",
     "options": [
       {
         "key": "A",
@@ -4801,7 +4802,7 @@ const QUESTIONS = [
     "number": 168,
     "question": "下列属于 Vue3 组合式 API 生命周期钩子的有（ ）",
     "answer": "ABD",
-    "analysis": "",
+    "analysis": "ABD。Vue3 组合式 API 的钩子有 onMounted、onBeforeUpdate、onUnmounted 等。C 错误：onBeforeDestroy 是 Vue2 的选项式钩子，Vue3 中叫 onBeforeUnmount。",
     "options": [
       {
         "key": "A",
@@ -4828,7 +4829,7 @@ const QUESTIONS = [
     "number": 169,
     "question": "下列关于学习ES6必要性的描述，正确的有？",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。ES6 是现代前端的标准语法，解决了 ES5 的诸多痛点，ES6 Module 是工程化的基石。D 错误：可以用 Babel 转译，企业开发早已广泛使用 ES6+。",
     "options": [
       {
         "key": "A",
@@ -4855,7 +4856,7 @@ const QUESTIONS = [
     "number": 170,
     "question": "下列属于TypeScript在JavaScript基础上新增的数据类型的有？",
     "answer": "ACD",
-    "analysis": "",
+    "analysis": "ACD。any、enum（枚举）、tuple（元组）都是 TypeScript 新增的类型。B 错误：string 是 JavaScript 原有类型。",
     "options": [
       {
         "key": "A",
@@ -4882,7 +4883,7 @@ const QUESTIONS = [
     "number": 171,
     "question": "下列属于Map实例常用操作方法的有？",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。Map 的 set、get、has、delete 都是常用操作方法。",
     "options": [
       {
         "key": "A",
@@ -4909,7 +4910,7 @@ const QUESTIONS = [
     "number": 172,
     "question": "下列关于Pinia的描述，正确的有（）",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Pinia 是官方推荐的下一代状态管理库，设计目标是替代 Vuex，API 更简洁、类型推断更好。D 错误：Pinia 模块化设计自然、配置简单。",
     "options": [
       {
         "key": "A",
@@ -4936,7 +4937,7 @@ const QUESTIONS = [
     "number": 173,
     "question": "下列关于Promise的描述，正确的有？",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。Promise 是 ES6 的异步方案，解决回调地狱，提供统一 API。D 错误：新创建的 Promise 处于 pending 状态，之后才变为 fulfilled 或 rejected。",
     "options": [
       {
         "key": "A",
@@ -4963,7 +4964,7 @@ const QUESTIONS = [
     "number": 174,
     "question": "关于 v-if 与 v-show，说法正确的有( )",
     "answer": "ABD",
-    "analysis": "",
+    "analysis": "ABD。v-if 条件为假时不渲染 DOM，v-show 切换 display，频繁切换用 v-show。C 错误：v-show 不能和 v-else 搭配。",
     "options": [
       {
         "key": "A",
@@ -4990,7 +4991,7 @@ const QUESTIONS = [
     "number": 175,
     "question": "关于 Vue Router，说法正确的有（ ）",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。`<router-view>` 是渲染出口，to 可以是字符串或对象，子路由用 children 配置。D 错误：刷新会 404 是 history 模式的问题，hash 模式不需要服务器回退。",
     "options": [
       {
         "key": "A",
@@ -5017,7 +5018,7 @@ const QUESTIONS = [
     "number": 176,
     "question": "下列属于正确的 class 绑定写法的有( )",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。对象、数组、数组加三元表达式、数组中嵌套对象，都是合法的 class 绑定写法。",
     "options": [
       {
         "key": "A",
@@ -5044,7 +5045,7 @@ const QUESTIONS = [
     "number": 177,
     "question": "关于可读可写的计算属性，说法正确的有( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。可读可写的计算属性参数是含 get、set 的对象，类型为 WritableComputedRef，修改 value 会触发 set。D 错误：只读计算属性不能直接赋值。",
     "options": [
       {
         "key": "A",
@@ -5071,7 +5072,7 @@ const QUESTIONS = [
     "number": 178,
     "question": "关于其他指令，说法正确的有( )",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。v-text 设置文本并覆盖原内容，v-html 渲染 HTML 有 XSS 风险，v-once 只渲染一次，v-pre 跳过编译。",
     "options": [
       {
         "key": "A",
@@ -5098,7 +5099,7 @@ const QUESTIONS = [
     "number": 179,
     "question": "下列关于Promise的then方法的描述，正确的有？",
     "answer": "AB",
-    "analysis": "",
+    "analysis": "AB。then 用于注册 fulfilled 时的回调，回调可接收成功结果。C 错误：then 的回调是异步（微任务）执行的。D 错误：一个 Promise 可以多次调用 then。",
     "options": [
       {
         "key": "A",
@@ -5125,7 +5126,7 @@ const QUESTIONS = [
     "number": 180,
     "question": "下列事件修饰符与其作用对应正确的有( )",
     "answer": "ABCD",
-    "analysis": "",
+    "analysis": "ABCD。.stop 阻止传播，.prevent 取消默认行为，.self 仅自身触发，.once 只触发一次。",
     "options": [
       {
         "key": "A",
@@ -5152,7 +5153,7 @@ const QUESTIONS = [
     "number": 181,
     "question": "下列关于前后端分离时代Web开发特征的描述，正确的有（）",
     "answer": "ABD",
-    "analysis": "",
+    "analysis": "ABD。前后端分离后前端占比增大，后端 API 化，后端更关注性能、自动化测试、DevOps 等。C 错误：后端不再负责页面渲染，与 UI 解耦。",
     "options": [
       {
         "key": "A",
@@ -5179,7 +5180,7 @@ const QUESTIONS = [
     "number": 182,
     "question": "在普通标签上使用 ref 的要点包括( )",
     "answer": "ABC",
-    "analysis": "",
+    "analysis": "ABC。普通标签上用 ref 要：用 ref() 创建且不放数据，变量名与模板中 ref 属性的值一致，通过 .value 获取 DOM。D 错误：setup 顶层执行时页面还没渲染，拿到的是 undefined，要在 onMounted 之后才能拿到。",
     "options": [
       {
         "key": "A",
@@ -5206,7 +5207,7 @@ const QUESTIONS = [
     "number": 183,
     "question": "Promise.all()只有所有 promise 都成功才进入 then 回调；只要任意一个 promise 失败就立刻进入____回调。",
     "answer": "`catch`",
-    "analysis": ""
+    "analysis": "Promise.all 是“全成功才成功”，任意一个失败就立刻变为 rejected，进入 catch 回调；全部成功时进入 then，结果是由各结果组成的数组。"
   },
   {
     "id": "填空题-184",
@@ -5215,7 +5216,7 @@ const QUESTIONS = [
     "number": 184,
     "question": "在 setup 顶层直接访问 ref 变量，得到的结果是____，因为这些变量要在页面渲染完成后才有值。",
     "answer": "`undefined`",
-    "analysis": ""
+    "analysis": "setup 顶层执行时页面还没渲染，ref 绑定的元素还不存在，所以是 undefined；要在 onMounted 之后访问。"
   },
   {
     "id": "填空题-185",
@@ -5224,7 +5225,7 @@ const QUESTIONS = [
     "number": 185,
     "question": "在项目中安装 axios 的命令是 ____。",
     "answer": "`npm install axios`（或 `npm i axios`）",
-    "analysis": ""
+    "analysis": "axios 是第三方库，用 npm 安装：`npm install axios`，可简写为 `npm i axios`。"
   },
   {
     "id": "填空题-186",
@@ -5233,7 +5234,7 @@ const QUESTIONS = [
     "number": 186,
     "question": "TypeScript中，____类型被称为类型安全的any，要求开发者在使用该类型变量前必须进行类型检查",
     "answer": "`unknown`",
-    "analysis": ""
+    "analysis": "unknown 是类型安全的 any：可以接收任意值，但使用前必须先做类型检查或类型断言；any 则直接放弃检查。"
   },
   {
     "id": "填空题-187",
@@ -5242,7 +5243,7 @@ const QUESTIONS = [
     "number": 187,
     "question": "Vue3组合式API中，用于实现基本数据类型响应式的API是____。",
     "answer": "`ref`",
-    "analysis": ""
+    "analysis": "ref 用于基本类型（字符串、数字等）的响应式，返回 RefImpl 对象，在脚本中用 .value 读写；对象类型常用 reactive。"
   },
   {
     "id": "填空题-188",
@@ -5251,7 +5252,7 @@ const QUESTIONS = [
     "number": 188,
     "question": "数组解构let [x, , y] = [10,20,30]执行后，x=_____，y=______。",
     "answer": "`10`；`30`",
-    "analysis": ""
+    "analysis": "解构按位置对应：x 对应 10，中间的空位跳过 20，y 对应 30。"
   },
   {
     "id": "填空题-189",
@@ -5260,7 +5261,7 @@ const QUESTIONS = [
     "number": 189,
     "question": "若要实现视图输入反向修改数据的双向绑定效果，需要使用____指令。",
     "answer": "`v-model`",
-    "analysis": ""
+    "analysis": "v-model 同时绑定数据和输入事件，实现数据与视图的双向绑定；`:value` 只是单向绑定。"
   },
   {
     "id": "填空题-190",
@@ -5269,7 +5270,7 @@ const QUESTIONS = [
     "number": 190,
     "question": "传统异步编程中多层嵌套回调导致代码难以维护的问题，通常被称为____。",
     "answer": "回调地狱",
-    "analysis": ""
+    "analysis": "多层嵌套回调导致代码横向缩进、难以维护，称为回调地狱；Promise 和 async/await 就是为了解决它。"
   },
   {
     "id": "填空题-191",
@@ -5278,7 +5279,7 @@ const QUESTIONS = [
     "number": 191,
     "question": "数组方法____返回满足条件的所有元素组成新数组；____返回第一个满足条件的元素。",
     "answer": "`filter`；`find`",
-    "analysis": ""
+    "analysis": "filter 返回满足条件的所有元素组成的新数组；find 只返回第一个满足条件的元素，找不到则返回 undefined。"
   },
   {
     "id": "填空题-192",
@@ -5287,7 +5288,7 @@ const QUESTIONS = [
     "number": 192,
     "question": "______指令可以在当前目录下创建TypeScript编译控制文件tsconfig.json",
     "answer": "`tsc --init`",
-    "analysis": ""
+    "analysis": "`tsc --init` 在当前目录生成 tsconfig.json，用来配置 TypeScript 的编译选项。"
   },
   {
     "id": "填空题-193",
@@ -5296,7 +5297,7 @@ const QUESTIONS = [
     "number": 193,
     "question": "箭头函数获取可变参数不能使用 arguments 对象，需要使用____参数",
     "answer": "剩余（rest / `...args`）",
-    "analysis": ""
+    "analysis": "箭头函数没有 arguments 对象，要获取可变参数用剩余参数 `...args`，它得到的是真正的数组。"
   },
   {
     "id": "填空题-194",
@@ -5305,7 +5306,7 @@ const QUESTIONS = [
     "number": 194,
     "question": "在TypeScript中，若要声明一个参数x和y均为数字、返回值也为数字的求和函数，函数定义的写法为function demo(x:number,y:number):____{ return x + y }。",
     "answer": "`number`",
-    "analysis": ""
+    "analysis": "两个 number 相加结果还是 number，所以返回值类型写 number。"
   },
   {
     "id": "填空题-195",
@@ -5314,7 +5315,7 @@ const QUESTIONS = [
     "number": 195,
     "question": "Vue模板中绑定点击事件的指令v-on:click，可以简写为____。",
     "answer": "`@click`",
-    "analysis": ""
+    "analysis": "v-on: 可简写为 @，所以 `v-on:click` 简写为 `@click`。"
   },
   {
     "id": "填空题-196",
@@ -5323,7 +5324,7 @@ const QUESTIONS = [
     "number": 196,
     "question": "若要去除数组arr中的重复元素，可以使用表达式[...new ____(arr)]实现。",
     "answer": "`Set`",
-    "analysis": ""
+    "analysis": "Set 成员唯一，把数组放进 Set 就去重，再用展开运算符转回数组，即 `[...new Set(arr)]`。"
   },
   {
     "id": "填空题-197",
@@ -5332,7 +5333,7 @@ const QUESTIONS = [
     "number": 197,
     "question": "在Vue3中使用setup语法糖编写TS组件时，<script>标签需要同时声明lang='ts'和____属性，即可省略export default包裹与return暴露步骤。",
     "answer": "`setup`",
-    "analysis": ""
+    "analysis": "`<script setup lang=\"ts\">` 同时写 setup 和 lang=\"ts\"，就可以省略 export default 和 return，顶层变量自动暴露给模板。"
   },
   {
     "id": "填空题-198",
@@ -5341,7 +5342,7 @@ const QUESTIONS = [
     "number": 198,
     "question": "ES6提供的Map数据结构中，____的范围不限于字符串，各种类型的值都可以作为其类型。",
     "answer": "键（key）",
-    "analysis": ""
+    "analysis": "Map 与 Object 的核心区别：Map 的键可以是任意类型，Object 的键只能是字符串或 Symbol。"
   },
   {
     "id": "填空题-199",
@@ -5350,7 +5351,7 @@ const QUESTIONS = [
     "number": 199,
     "question": "Promise对象的状态一旦从pending变为fulfilled或rejected，就会凝固不再改变，这个状态也被称为____状态。",
     "answer": "settled（已定型 / 已敲定）",
-    "analysis": ""
+    "analysis": "Promise 状态一旦从 pending 变为 fulfilled 或 rejected 就不再改变，这种已确定的状态叫 settled（已定型）。"
   },
   {
     "id": "填空题-200",
@@ -5359,7 +5360,7 @@ const QUESTIONS = [
     "number": 200,
     "question": "ES6新增的Set数据结构类似于数组，但其成员的值都是____的。",
     "answer": "唯一（不重复）",
-    "analysis": ""
+    "analysis": "Set 类似数组，但成员唯一，没有重复值；添加重复值会被忽略。"
   },
   {
     "id": "填空题-201",
@@ -5368,7 +5369,7 @@ const QUESTIONS = [
     "number": 201,
     "question": "ES6 模块化中，____用于导出模块接口，____用于导入其他模块的接口",
     "answer": "`export`；`import`",
-    "analysis": ""
+    "analysis": "export 导出模块的接口，import 导入其他模块的接口，这是 ES6 模块化的基本语法。"
   },
   {
     "id": "填空题-202",
@@ -5377,7 +5378,7 @@ const QUESTIONS = [
     "number": 202,
     "question": "编译TypeScript的编译器为______",
     "answer": "`tsc`",
-    "analysis": ""
+    "analysis": "tsc（TypeScript Compiler）把 .ts 文件编译成 .js 文件，浏览器不能直接运行 TS。"
   },
   {
     "id": "填空题-203",
@@ -5386,7 +5387,7 @@ const QUESTIONS = [
     "number": 203,
     "question": "for…of 可以遍历数组、Set、Map 等拥有____接口的数据结构；普通对象____（能 / 不能）直接使用 for…of 遍历。",
     "answer": "`Iterator`（迭代器）；不能",
-    "analysis": ""
+    "analysis": "for…of 只能遍历部署了 Iterator（迭代器）接口的数据结构，如数组、Set、Map、字符串；普通对象没有该接口，不能直接用 for…of，遍历对象用 for…in。"
   },
   {
     "id": "填空题-204",
@@ -5395,7 +5396,7 @@ const QUESTIONS = [
     "number": 204,
     "question": "Promise对象的三种状态分别是pending、fulfilled和____。",
     "answer": "`rejected`",
-    "analysis": ""
+    "analysis": "Promise 的三种状态：pending（等待）、fulfilled（成功）、rejected（失败）。"
   },
   {
     "id": "填空题-205",
@@ -5404,7 +5405,7 @@ const QUESTIONS = [
     "number": 205,
     "question": "TypeScript中，若变量被声明为____类型，将放弃对该变量的所有类型检查，可被赋值为任意类型值",
     "answer": "`any`",
-    "analysis": ""
+    "analysis": "any 类型放弃对变量的所有类型检查，可以赋值为任意类型，应尽量少用。"
   },
   {
     "id": "填空题-206",
@@ -5413,7 +5414,7 @@ const QUESTIONS = [
     "number": 206,
     "question": "ECMAScript6.0（ES6）正式发布的年份是____年。",
     "answer": "`2015`",
-    "analysis": ""
+    "analysis": "ES6 又称 ES2015，于 2015 年正式发布；此后每年发布一个版本。"
   },
   {
     "id": "填空题-207",
@@ -5422,7 +5423,7 @@ const QUESTIONS = [
     "number": 207,
     "question": "在TypeScript中，若一个函数始终抛出异常或存在无限循环导致无法正常到达终点，该函数的返回值类型应声明为____。",
     "answer": "`never`",
-    "analysis": ""
+    "analysis": "never 表示永远不会正常返回，如始终抛出异常或无限循环的函数；无返回值的函数用 void。"
   },
   {
     "id": "填空题-208",
@@ -5431,7 +5432,7 @@ const QUESTIONS = [
     "number": 208,
     "question": "Vue3组合式API的核心入口函数是____，它在组件初始化时最先执行，用于集中管理当前组件的状态、方法、生命周期等逻辑。",
     "answer": "`setup`",
-    "analysis": ""
+    "analysis": "setup 是 Vue3 组合式 API 的入口函数，在组件初始化时最先执行，只执行一次。"
   },
   {
     "id": "填空题-209",
@@ -5440,7 +5441,7 @@ const QUESTIONS = [
     "number": 209,
     "question": "Vue模板中用于输出数据、表达式结果的插值语法的书写格式为______。",
     "answer": "`{{ }}`",
-    "analysis": ""
+    "analysis": "Vue 的插值语法是双大括号 `{{ }}`，里面可以写数据或表达式，称为“Mustache 语法”。"
   },
   {
     "id": "填空题-210",
@@ -5449,7 +5450,7 @@ const QUESTIONS = [
     "number": 210,
     "question": "TypeScript类中，若属性或方法没有显式指定访问权限修饰符，默认的访问权限是____。",
     "answer": "`public`",
-    "analysis": ""
+    "analysis": "TypeScript 类成员没有写访问修饰符时，默认是 public，可在任意位置访问。"
   },
   {
     "id": "填空题-211",
@@ -5458,7 +5459,7 @@ const QUESTIONS = [
     "number": 211,
     "question": "Vue3 组件的生命周期包括 ____、____、____、____四个阶段。",
     "answer": "创建、挂载、更新、销毁（卸载）",
-    "analysis": ""
+    "analysis": "Vue3 组件的生命周期分为创建、挂载、更新、销毁（卸载）四个阶段，创建阶段对应 setup。"
   },
   {
     "id": "填空题-212",
@@ -5467,7 +5468,7 @@ const QUESTIONS = [
     "number": 212,
     "question": "ES6中声明块级作用域变量使用____，声明只读常量使用____。",
     "answer": "`let`；`const`",
-    "analysis": ""
+    "analysis": "let 声明块级作用域变量，const 声明只读常量，二者都解决了 var 的变量提升和全局污染问题。"
   },
   {
     "id": "填空题-213",
@@ -5476,7 +5477,7 @@ const QUESTIONS = [
     "number": 213,
     "question": "使用vite创建完成Vue3项目后，终止运行中的开发服务的快捷键是______（使用+号连接组合键）。",
     "answer": "`Ctrl+C`",
-    "analysis": ""
+    "analysis": "终止运行中的开发服务，在终端按 Ctrl+C。"
   },
   {
     "id": "填空题-214",
@@ -5485,7 +5486,7 @@ const QUESTIONS = [
     "number": 214,
     "question": "typescript进行自动化编译的指令为_______",
     "answer": "`tsc --watch`（或 `tsc -w`）",
-    "analysis": ""
+    "analysis": "`tsc --watch`（简写 `tsc -w`）会监听文件变化，自动重新编译。"
   },
   {
     "id": "填空题-215",
@@ -5494,7 +5495,7 @@ const QUESTIONS = [
     "number": 215,
     "question": "ES6提供的____模块化语法是前端工程化的基石，支持项目中多个js文件的互相导入导出。",
     "answer": "`ES6 Module`（或 `ESM` / `import/export`）",
-    "analysis": ""
+    "analysis": "ES6 Module 通过 import/export 支持多个 js 文件互相导入导出，是前端工程化的基石。"
   },
   {
     "id": "填空题-216",
@@ -5503,7 +5504,7 @@ const QUESTIONS = [
     "number": 216,
     "question": "Vue单文件组件中，若要让编写的样式仅对当前组件生效、避免全局污染，需要给<style>标签添加____属性。",
     "answer": "`scoped`",
-    "analysis": ""
+    "analysis": "给 `<style>` 加 scoped，样式只作用于当前组件，避免全局污染；原理是给元素添加自定义属性并配合选择器。"
   },
   {
     "id": "填空题-217",
@@ -5512,7 +5513,7 @@ const QUESTIONS = [
     "number": 217,
     "question": "props 用于实现____组件向____组件传递数据，它是单向数据流。",
     "answer": "父；子",
-    "analysis": ""
+    "analysis": "props 实现父组件向子组件传递数据，是单向数据流，子组件不能直接修改。"
   },
   {
     "id": "填空题-218",
@@ -5521,7 +5522,7 @@ const QUESTIONS = [
     "number": 218,
     "question": "若一个函数没有显式返回任何业务值，仅执行打印等操作，其返回值类型通常声明为____",
     "answer": "`void`",
-    "analysis": ""
+    "analysis": "没有返回业务值、只执行打印等操作的函数，返回值类型声明为 void。"
   },
   {
     "id": "填空题-219",
@@ -5530,7 +5531,7 @@ const QUESTIONS = [
     "number": 219,
     "question": "对于const obj={a:1}，我们____(可以/不可以)修改obj内部的属性，____(可以/不可以)把obj重新赋值为新对象。",
     "answer": "可以；不可以",
-    "analysis": ""
+    "analysis": "const 限制的是变量本身不能重新赋值，但对象内部的属性可以修改，所以可以改内部属性，不可以把 obj 重新赋值为新对象。"
   },
   {
     "id": "填空题-220",
@@ -5539,7 +5540,7 @@ const QUESTIONS = [
     "number": 220,
     "question": "子组件要用 ____把数据或函数暴露出去，父组件才能通过子组件实例访问到它们。",
     "answer": "`defineExpose`",
-    "analysis": ""
+    "analysis": "子组件默认对外封闭，用 defineExpose 才能把数据和方法暴露给父组件通过 ref 访问。"
   },
   {
     "id": "填空题-221",
@@ -5548,7 +5549,7 @@ const QUESTIONS = [
     "number": 221,
     "question": "组件挂载完成后执行的生命周期钩子是 ____。",
     "answer": "`onMounted`",
-    "analysis": ""
+    "analysis": "onMounted 在组件挂载完成后执行，常用来请求数据、操作 DOM，且只执行一次。"
   },
   {
     "id": "填空题-222",
@@ -5557,7 +5558,7 @@ const QUESTIONS = [
     "number": 222,
     "question": "在TypeScript中，若函数没有显式返回值、仅用于执行操作，通常将其返回值类型声明为____，该类型允许函数隐式或显式返回undefined。",
     "answer": "`void`",
-    "analysis": ""
+    "analysis": "void 表示没有有意义的返回值，允许函数隐式或显式返回 undefined。"
   },
   {
     "id": "填空题-223",
@@ -5566,7 +5567,7 @@ const QUESTIONS = [
     "number": 223,
     "question": "补全npm全局模块的安装指令npm i express ____",
     "answer": "`-g`（或 `--global`）",
-    "analysis": ""
+    "analysis": "npm 全局安装在命令后加 `-g`（global），如 `npm i express -g`。"
   },
   {
     "id": "填空题-224",
@@ -5575,7 +5576,7 @@ const QUESTIONS = [
     "number": 224,
     "question": "在TypeScript中，若要声明一个只能存储布尔值的变量isDone，应写为let isDone: ____",
     "answer": "`boolean`",
-    "analysis": ""
+    "analysis": "布尔类型写 boolean，要用小写，不要写包装类型 Boolean。"
   },
   {
     "id": "填空题-225",
@@ -5584,7 +5585,7 @@ const QUESTIONS = [
     "number": 225,
     "question": "Vue中通过computed定义的只读计算属性具备____特性，当它依赖的响应式数据未发生变化时，多次访问不会重复执行计算逻辑，而是直接返回上次计算的结果，执行效率高于普通方法。",
     "answer": "缓存",
-    "analysis": ""
+    "analysis": "计算属性有缓存：依赖没变时多次访问直接返回上次的结果；普通方法每次调用都会重新执行。"
   },
   {
     "id": "填空题-226",
@@ -5593,7 +5594,7 @@ const QUESTIONS = [
     "number": 226,
     "question": "在TypeScript中，若子类要重写父类的方法，为了在编译阶段检查该方法是否正确重写了父类方法，需要在方法前使用____关键字。",
     "answer": "`override`",
-    "analysis": ""
+    "analysis": "override 关键字让编译器检查该方法确实重写了父类方法；父类没有该方法时会报错。"
   },
   {
     "id": "填空题-227",
@@ -5602,7 +5603,7 @@ const QUESTIONS = [
     "number": 227,
     "question": "ES6新增的____和const关键字，解决了ES5中var存在的变量提升、全局污染问题。",
     "answer": "`let`",
-    "analysis": ""
+    "analysis": "let 和 const 有块级作用域，没有变量提升，不会污染全局，用来解决 var 的问题。"
   },
   {
     "id": "判断题-228",
@@ -5611,7 +5612,7 @@ const QUESTIONS = [
     "number": 228,
     "question": "TypeScript是一种动态类型的语言",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。TypeScript 是静态类型语言，类型在编译阶段检查；JavaScript 才是动态类型语言。"
   },
   {
     "id": "判断题-229",
@@ -5620,7 +5621,7 @@ const QUESTIONS = [
     "number": 229,
     "question": "Vue3 的模板中允许存在多个根节点。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Vue3 支持多个根节点（Fragment），Vue2 只能有一个。"
   },
   {
     "id": "判断题-230",
@@ -5629,7 +5630,7 @@ const QUESTIONS = [
     "number": 230,
     "question": "ref 只能用于基本类型数据，不能用于对象。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。ref 既可以包装基本类型，也可以放对象，对象的 ref 要通过 .value 访问。"
   },
   {
     "id": "判断题-231",
@@ -5638,7 +5639,7 @@ const QUESTIONS = [
     "number": 231,
     "question": "在TypeScript中进行类型声明时，通常推荐使用大写的Number、String、Boolean作为基础类型注解，而不是小写的number、string、boolean。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。推荐使用小写的 number、string、boolean；大写的是包装对象类型，不推荐。"
   },
   {
     "id": "判断题-232",
@@ -5647,7 +5648,7 @@ const QUESTIONS = [
     "number": 232,
     "question": "执行代码[...new Set([1,2,2,3,3,3])]得到的结果是[1,2,3]。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Set 去重后展开为数组，得到 [1,2,3]。"
   },
   {
     "id": "判断题-233",
@@ -5656,7 +5657,7 @@ const QUESTIONS = [
     "number": 233,
     "question": "在TypeScript中，function add(a: number, b: number) { return a + b }的返回值会被自动推断为number类型，将其返回值赋值给string类型变量会报错。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。返回值推断为 number，把 number 赋给 string 变量会报错。"
   },
   {
     "id": "判断题-234",
@@ -5665,7 +5666,7 @@ const QUESTIONS = [
     "number": 234,
     "question": "在TypeScript中，unknown类型的变量可以直接调用toUpperCase()方法，不会触发类型警告。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。unknown 不能直接调用方法，必须先做类型检查或断言；any 才可以直接调用。"
   },
   {
     "id": "判断题-235",
@@ -5674,7 +5675,7 @@ const QUESTIONS = [
     "number": 235,
     "question": "对 reactive 定义的对象整体赋值替换后，页面仍能保持响应式更新。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。对 reactive 对象整体赋值会替换掉原来的代理对象，丢失响应式，页面不再更新。"
   },
   {
     "id": "判断题-236",
@@ -5683,7 +5684,7 @@ const QUESTIONS = [
     "number": 236,
     "question": "监听 ref 定义的对象数据时，默认就能监听到对象内部属性的变化。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。监听 ref 定义的对象时，默认只监听整个对象（.value）地址的变化，内部属性变化要开启 deep。"
   },
   {
     "id": "判断题-237",
@@ -5692,7 +5693,7 @@ const QUESTIONS = [
     "number": 237,
     "question": "ECMAScript是JavaScript的实现，JavaScript是ECMAScript的规格标准。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。说反了：ECMAScript 是规格标准，JavaScript 是它的一种实现。"
   },
   {
     "id": "判断题-238",
@@ -5701,7 +5702,7 @@ const QUESTIONS = [
     "number": 238,
     "question": "TypeScript中，一个类实现某个接口时，必须实现接口中声明的所有属性和方法，否则会编译报错。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。类实现接口时必须实现接口中声明的全部属性和方法，否则编译报错。"
   },
   {
     "id": "判断题-239",
@@ -5710,7 +5711,7 @@ const QUESTIONS = [
     "number": 239,
     "question": "Promise的then方法用于指定异步操作成功（状态从pending变为fulfilled）后的回调函数。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。then 用于指定 pending 变为 fulfilled 后的回调，失败用 catch。"
   },
   {
     "id": "判断题-240",
@@ -5719,7 +5720,7 @@ const QUESTIONS = [
     "number": 240,
     "question": "v-bind 只能绑定响应式数据，普通数据绑定后不会生效。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。v-bind 与数据是否响应式无关，普通数据也能绑定，只是之后不会自动更新。"
   },
   {
     "id": "判断题-241",
@@ -5728,7 +5729,7 @@ const QUESTIONS = [
     "number": 241,
     "question": "SPA 中多个组件最终渲染到同一个 html，因此组件内标记元素应尽量不用 id 而改用 ref。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。SPA 中多个组件渲染到同一个 HTML，id 可能重复，所以改用只在组件内生效的 ref。"
   },
   {
     "id": "判断题-242",
@@ -5737,7 +5738,7 @@ const QUESTIONS = [
     "number": 242,
     "question": "使用基于Vite创建Vue3项目时，开发服务器会在启动阶段就完成所有模块的打包工作，用户访问页面时直接返回打包完成的静态资源，因此启动速度极快。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。Vite 开发服务器不预先打包，而是利用浏览器原生 ES Module 按需编译，所以启动快；预先打包是 Webpack 的做法。"
   },
   {
     "id": "判断题-243",
@@ -5746,7 +5747,7 @@ const QUESTIONS = [
     "number": 243,
     "question": "v-show 不能与 v-else 搭配使用。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。v-else 只能跟在 v-if 或 v-else-if 后面，v-show 不能搭配 v-else。"
   },
   {
     "id": "判断题-244",
@@ -5755,7 +5756,7 @@ const QUESTIONS = [
     "number": 244,
     "question": "Pinia是Vue官方团队推荐的下一代状态管理库，可用于替代Vuex，相比Vuex具备API更简洁、类型推断更好、模块化更自然的优势。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Pinia 是官方推荐的下一代状态管理库，可替代 Vuex，API 更简洁、类型推断更好。"
   },
   {
     "id": "判断题-245",
@@ -5764,7 +5765,7 @@ const QUESTIONS = [
     "number": 245,
     "question": "在TypeScript中，声明变量时不指定类型且没有初始化值（如let b），TS会将其隐式推断为any类型，对该变量赋值任意类型都不会触发警告。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。未指定类型且无初始值时，隐式推断为 any，之后赋任意类型都不会警告。"
   },
   {
     "id": "判断题-246",
@@ -5773,7 +5774,7 @@ const QUESTIONS = [
     "number": 246,
     "question": "hash 模式的 URL 不带 #，因此比 history 模式更有利于 SEO。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。hash 模式的 URL 带 #，对 SEO 不友好；不带 # 的是 history 模式。"
   },
   {
     "id": "判断题-247",
@@ -5782,7 +5783,7 @@ const QUESTIONS = [
     "number": 247,
     "question": "Map结构的set方法用于设置键值对，get方法用于读取对应键的值，delete方法用于删除指定键。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Map 用 set 设置键值，get 读取，delete 删除指定键。"
   },
   {
     "id": "判断题-248",
@@ -5791,7 +5792,7 @@ const QUESTIONS = [
     "number": 248,
     "question": "onUpdated 只在组件第一次渲染后执行一次。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。onUpdated 在每次更新后都会执行，不是只执行一次；只执行一次的是 onMounted。"
   },
   {
     "id": "判断题-249",
@@ -5800,7 +5801,7 @@ const QUESTIONS = [
     "number": 249,
     "question": "v-if 是惰性的，初始条件为假时不会渲染对应的 DOM，直到条件第一次为真。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。v-if 是惰性的，初始条件为假时不会渲染 DOM，直到条件第一次为真。"
   },
   {
     "id": "判断题-250",
@@ -5809,7 +5810,7 @@ const QUESTIONS = [
     "number": 250,
     "question": "在TypeScript中，返回值类型声明为void的函数，既可以不写return语句，也可以显式return undefined，都不会触发类型警告。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。void 函数可以不写 return，也可以 return undefined，都不会警告。"
   },
   {
     "id": "判断题-251",
@@ -5818,7 +5819,7 @@ const QUESTIONS = [
     "number": 251,
     "question": "TypeScript中的抽象类可以直接通过new关键字创建实例对象。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。抽象类不能直接 new，只能被继承。"
   },
   {
     "id": "判断题-252",
@@ -5827,7 +5828,7 @@ const QUESTIONS = [
     "number": 252,
     "question": "onMounted 在组件挂载完成后执行，且正常情况下只执行一次。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。onMounted 在组件挂载完成后执行，正常情况下只执行一次。"
   },
   {
     "id": "判断题-253",
@@ -5836,7 +5837,7 @@ const QUESTIONS = [
     "number": 253,
     "question": "在子组件标签上使用 ref，父组件拿到的是该子组件的根 DOM 元素。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。在子组件标签上使用 ref，得到的是子组件实例（代理对象），不是根 DOM 元素。"
   },
   {
     "id": "判断题-254",
@@ -5845,7 +5846,7 @@ const QUESTIONS = [
     "number": 254,
     "question": "使用 <script setup> 后，导入的子组件仍必须在 components 选项中手动注册。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。`<script setup>` 中导入的子组件自动注册，不需要在 components 选项中手动注册。"
   },
   {
     "id": "判断题-255",
@@ -5854,7 +5855,7 @@ const QUESTIONS = [
     "number": 255,
     "question": "在TypeScript中，若a为unknown类型且值为'hello'，可以通过x = a as string的类型断言方式将a赋值给string类型的变量x，不会产生警告。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。`x = a as string` 是类型断言，把 unknown 断言为 string 后可以赋值，不会警告。"
   },
   {
     "id": "判断题-256",
@@ -5863,7 +5864,7 @@ const QUESTIONS = [
     "number": 256,
     "question": "在模板中使用 ref 定义的数据username时，必须写成 username.value。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。模板中 ref 数据会自动解包，直接写 username，不需要 .value；脚本中才需要。"
   },
   {
     "id": "判断题-257",
@@ -5872,7 +5873,7 @@ const QUESTIONS = [
     "number": 257,
     "question": "TypeScript可以直接在浏览器中执行",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。浏览器只能执行 JavaScript，TypeScript 必须先用 tsc 编译为 JS。"
   },
   {
     "id": "判断题-258",
@@ -5881,7 +5882,7 @@ const QUESTIONS = [
     "number": 258,
     "question": "自定义 Hook 可以在任意普通 js 文件中随意调用。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。自定义 Hook 只能在 `<script setup>` 或 setup() 函数中调用。"
   },
   {
     "id": "判断题-259",
@@ -5890,7 +5891,7 @@ const QUESTIONS = [
     "number": 259,
     "question": "Set结构中的成员值可以重复，通过size属性可以获取Set的成员总数。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。Set 的成员值唯一，不能重复；size 属性确实可以获取成员总数，但前半句是错的。"
   },
   {
     "id": "判断题-260",
@@ -5899,7 +5900,7 @@ const QUESTIONS = [
     "number": 260,
     "question": "TypeScript会在编译阶段纠错",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。TypeScript 在编译阶段做类型检查并报错，不用等到运行时。"
   },
   {
     "id": "判断题-261",
@@ -5908,7 +5909,7 @@ const QUESTIONS = [
     "number": 261,
     "question": "由于部分老旧浏览器不支持ES6语法，开发者需要手动编写ES5兼容代码才能保证项目在这些浏览器中运行。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。开发者用 ES6 编写代码，再用 Babel 等工具自动转译为 ES5，不需要手写 ES5 代码。"
   },
   {
     "id": "判断题-262",
@@ -5917,7 +5918,7 @@ const QUESTIONS = [
     "number": 262,
     "question": "在Web开发的服务器端MVC时代，就已经出现了明确的前后端分离开发模式，前后端工作完全独立互不依赖。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。服务器端 MVC 时代前后端耦合紧密，页面由后端渲染，没有实现真正的前后端分离。"
   },
   {
     "id": "判断题-263",
@@ -5926,7 +5927,7 @@ const QUESTIONS = [
     "number": 263,
     "question": "TypeScript中，被readonly修饰的属性，一旦在构造函数中完成初始化后，就不能再被重新赋值。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。readonly 属性只能在声明处或构造函数中初始化，之后不能再赋值。"
   },
   {
     "id": "判断题-264",
@@ -5935,7 +5936,7 @@ const QUESTIONS = [
     "number": 264,
     "question": "reactive 可以直接用于数字、字符串等原始类型。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。reactive 只能用于对象等引用类型，基本类型要用 ref。"
   },
   {
     "id": "判断题-265",
@@ -5944,7 +5945,7 @@ const QUESTIONS = [
     "number": 265,
     "question": "在TypeScript中声明let diceRoll:1 |2 |3 |4 |5 |6后，将7赋值给diceRoll是合法操作，不会报错。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。diceRoll 是字面量联合类型，只能取 1 到 6，赋 7 会报错。"
   },
   {
     "id": "判断题-266",
@@ -5953,7 +5954,7 @@ const QUESTIONS = [
     "number": 266,
     "question": "当需要使用对象作为键来存储键值对时，使用传统Object比Map结构更合适。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。Object 的键会被转为字符串，用对象作键时应使用 Map，Map 的键可以是任意类型。"
   },
   {
     "id": "判断题-267",
@@ -5962,7 +5963,7 @@ const QUESTIONS = [
     "number": 267,
     "question": "Promise的出现主要是为了解决传统异步编程中的回调地狱问题，让异步代码更清晰易维护。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Promise 主要用来解决回调地狱，让异步代码更清晰易维护。"
   },
   {
     "id": "判断题-268",
@@ -5971,7 +5972,7 @@ const QUESTIONS = [
     "number": 268,
     "question": "setup 是 Vue3 组合式 API 的核心入口函数，在组件初始化时最先执行。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。setup 是组合式 API 的入口，在组件初始化时最先执行。"
   },
   {
     "id": "判断题-269",
@@ -5980,7 +5981,7 @@ const QUESTIONS = [
     "number": 269,
     "question": "在TypeScript中，声明let a: never后，可以将undefined或null赋值给a，不会触发警告。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。never 表示不存在的值，任何值都不能赋给 never，包括 undefined 和 null。"
   },
   {
     "id": "判断题-270",
@@ -5989,7 +5990,7 @@ const QUESTIONS = [
     "number": 270,
     "question": "在TypeScript中执行let a: string后，将数字100赋值给变量a不会触发类型警告。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。a 是 string 类型，赋数字 100 会提示类型错误。"
   },
   {
     "id": "判断题-271",
@@ -5998,7 +5999,7 @@ const QUESTIONS = [
     "number": 271,
     "question": "使用 axios.create() 可以为不同服务商创建不同配置的 Axios 实例。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。axios.create() 可以创建多个实例，各自配置不同的 baseURL、超时等。"
   },
   {
     "id": "判断题-272",
@@ -6007,7 +6008,7 @@ const QUESTIONS = [
     "number": 272,
     "question": "TypeScript中，抽象类里的所有方法都必须是抽象方法，不能存在有具体实现的方法。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。抽象类可以同时包含抽象方法和有具体实现的普通方法，这是抽象类与接口的区别之一。"
   },
   {
     "id": "判断题-273",
@@ -6016,7 +6017,7 @@ const QUESTIONS = [
     "number": 273,
     "question": "Set构造函数只能接收数组作为初始化参数，不能接收字符串等其他数据结构。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。Set 可以接收任何可迭代对象作为初始化参数，如数组、字符串。"
   },
   {
     "id": "判断题-274",
@@ -6025,7 +6026,7 @@ const QUESTIONS = [
     "number": 274,
     "question": "计算属性在依赖的响应式数据没有变化时，会直接从缓存返回结果，不会重新计算。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。计算属性有缓存，依赖没变化时直接返回缓存结果，不会重新计算。"
   },
   {
     "id": "判断题-275",
@@ -6034,7 +6035,7 @@ const QUESTIONS = [
     "number": 275,
     "question": "JavaScript是一种静态类型的语言",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。JavaScript 是动态类型语言，TypeScript 才是静态类型。"
   },
   {
     "id": "判断题-276",
@@ -6043,7 +6044,7 @@ const QUESTIONS = [
     "number": 276,
     "question": "JavaScript是TypeScript的超集",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。说反了：TypeScript 是 JavaScript 的超集，JavaScript 代码可以直接当作 TS 使用。"
   },
   {
     "id": "判断题-277",
@@ -6052,7 +6053,7 @@ const QUESTIONS = [
     "number": 277,
     "question": "TypeScript的类型推断是万能的，面对任何复杂场景都能准确推导类型，因此开发中完全不需要手动写类型注解。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。类型推断并非万能，复杂场景（如无初始值的变量、函数参数）仍需手动写类型注解。"
   },
   {
     "id": "判断题-278",
@@ -6061,7 +6062,7 @@ const QUESTIONS = [
     "number": 278,
     "question": "ES6 Module的import/export语法是前端工程化的基石，Vite、Webpack等构建工具都支持处理ES6模块。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。ES6 Module 是前端工程化的基石，Vite、Webpack 等构建工具都支持处理 ES6 模块。"
   },
   {
     "id": "判断题-279",
@@ -6070,7 +6071,7 @@ const QUESTIONS = [
     "number": 279,
     "question": "node.js中安装模块的指令是pip install 模块名",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。Node.js 用 npm 安装模块（npm install 模块名）；pip 是 Python 的包管理工具。"
   },
   {
     "id": "判断题-280",
@@ -6079,7 +6080,7 @@ const QUESTIONS = [
     "number": 280,
     "question": "不同组件中使用同名的 ref，会发生覆盖和混乱。( )",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。ref 只在当前组件内生效，不同组件使用同名 ref 互不影响，所以比 id 更安全。"
   },
   {
     "id": "判断题-281",
@@ -6088,7 +6089,7 @@ const QUESTIONS = [
     "number": 281,
     "question": "ES5中使用var声明变量存在变量提升、全局变量污染的问题，且ES5没有原生的块级作用域与模块化支持。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。ES5 的 var 存在变量提升和全局污染问题，且没有块级作用域和原生的模块化支持。"
   },
   {
     "id": "判断题-282",
@@ -6097,7 +6098,7 @@ const QUESTIONS = [
     "number": 282,
     "question": "ES6中的async/await、箭头函数、class语法都是为了解决ES5的开发痛点、提升编码效率而新增的特性。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。async/await、箭头函数、class 都是 ES6 及之后为解决 ES5 痛点新增的特性。"
   },
   {
     "id": "判断题-283",
@@ -6106,7 +6107,7 @@ const QUESTIONS = [
     "number": 283,
     "question": "reactive 包裹的对象默认支持深层响应式。( )",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。reactive 默认是深层响应式，嵌套对象的属性变化也能被追踪。"
   },
   {
     "id": "判断题-284",
@@ -6115,7 +6116,7 @@ const QUESTIONS = [
     "number": 284,
     "question": "Vite和Webpack都属于前端构建工具，作用是将开发者编写的源代码和资源经过转换、打包、优化等处理，最终生成生产环境可部署的静态文件。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Vite 和 Webpack 都是前端构建工具，负责转换、打包、优化，最终生成可部署的静态文件。"
   },
   {
     "id": "判断题-285",
@@ -6124,7 +6125,7 @@ const QUESTIONS = [
     "number": 285,
     "question": "Promise对象的状态可以在fulfilled和rejected之间随意切换，只要调用对应的回调函数就可以改变状态。",
     "answer": "×",
-    "analysis": ""
+    "analysis": "错误。Promise 状态一旦改变就凝固，不能在 fulfilled 和 rejected 之间切换。"
   },
   {
     "id": "判断题-286",
@@ -6133,7 +6134,7 @@ const QUESTIONS = [
     "number": 286,
     "question": "如果将DOM节点作为传统Object的键，该DOM节点会被自动转换为字符串类型。",
     "answer": "√",
-    "analysis": ""
+    "analysis": "正确。Object 的键只能是字符串或 Symbol，DOM 节点会被自动转为字符串（如 [object HTMLDivElement]），所以所有 DOM 键都会变成同一个键，应使用 Map。"
   },
   {
     "id": "简答题-287",
@@ -6239,6 +6240,7 @@ const state = { answers: {}, submitted: false, wrongOnly: false, selfMarks: {} }
 const sections = ['全部', ...Array.from(new Set(QUESTIONS.map(q => q.section)))];
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmtAnalysis = value => escapeHtml(value).replace(/`([^`\n]+)`/g, '<code>$1</code>');
 
 function isMulti(q) { return q.type === 'multi' || q.type === 'multiple'; }
 function isJudge(q) { return q.type === 'judge'; }
@@ -6294,10 +6296,10 @@ function renderQuestion(q) {
   const multiHint = isMulti(q) ? '<div style="margin-top:6px;font-size:12px;color:var(--warn);">多选题：需选中全部正确选项才能得分</div>' : '';
   let objectiveResult = '';
   if (state.submitted && q.type !== 'text') {
-    const analysisHtml = q.analysis ? '<div class="analysis">解析：' + escapeHtml(q.analysis) + '</div>' : '';
+    const analysisHtml = q.analysis ? '<div class="analysis">解析：' + fmtAnalysis(q.analysis) + '</div>' : '';
     objectiveResult = '<div class="result ' + resultVisible + '"><div class="' + (isCorrect(q) ? 'ok' : 'bad') + '">' + (isCorrect(q) ? '回答正确' : answer ? '回答错误' : '未作答') + '</div><div>你的答案：' + escapeHtml(answer || '未作答') + '；正确答案：' + escapeHtml(q.answer) + '</div>' + analysisHtml + '</div>';
   }
-  const textResult = q.type === 'text' && state.submitted ? '<div class="result show"><div><b>参考答案：</b></div><div class="analysis markdown-body">' + (typeof marked !== 'undefined' ? marked.parse(q.answer) : escapeHtml(q.answer).replace(/\n/g, '<br>')) + '</div><div class="self-check"><button data-self="correct" data-id="' + q.id + '">我答对了</button><button data-self="wrong" data-id="' + q.id + '">我答错了</button><span class="badge">' + (state.selfMarks && state.selfMarks[q.id] === 'correct' ? '已标记正确' : state.selfMarks && state.selfMarks[q.id] === 'wrong' ? '已加入错题' : '待自评') + '</span></div></div>' : '';
+  const textResult = q.type === 'text' && state.submitted ? '<div class="result show"><div><b>参考答案：</b></div><div class="analysis markdown-body">' + (typeof marked !== 'undefined' ? marked.parse(q.answer) : escapeHtml(q.answer).replace(/\n/g, '<br>')) + '</div>' + (q.analysis ? '<div class="analysis">解析：' + fmtAnalysis(q.analysis) + '</div>' : '') + '<div class="self-check"><button data-self="correct" data-id="' + q.id + '">我答对了</button><button data-self="wrong" data-id="' + q.id + '">我答错了</button><span class="badge">' + (state.selfMarks && state.selfMarks[q.id] === 'correct' ? '已标记正确' : state.selfMarks && state.selfMarks[q.id] === 'wrong' ? '已加入错题' : '待自评') + '</span></div></div>' : '';
   let body = '';
   if (q.type === 'text') {
     body = '<textarea data-text="' + q.id + '" placeholder="在这里输入你的答案，提交后对照参考答案自评。">' + escapeHtml(answer) + '</textarea>';
@@ -6369,7 +6371,7 @@ function exportWrong() {
   const rows = wrong.map(q => {
     const yourAnswer = isMulti(q) ? getMultiDisplay(q) : (state.answers[q.id] || '未作答');
     const typeStr = q.type === 'text' ? '主观题' : isMulti(q) ? '多选' : isJudge(q) ? '判断' : '单选';
-    const analysisRow = (q.type !== 'text' && q.analysis) ? '<p><b>解析：</b>' + escapeHtml(q.analysis).split(nl).join(br) + '</p>' : '';
+    const analysisRow = q.analysis ? '<p><b>解析：</b>' + fmtAnalysis(q.analysis).split(nl).join(br) + '</p>' : '';
     return '<section><h2>' + escapeHtml(q.section) + ' 第 ' + q.number + ' 题（' + typeStr + '）</h2><p>' + escapeHtml(q.question).split(nl).join(br) + '</p><p><b>你的答案：</b>' + escapeHtml(yourAnswer || '未作答').split(nl).join(br) + '</p><p><b>正确答案：</b>' + escapeHtml(q.answer).split(nl).join(br) + '</p>' + analysisRow + '</section>';
   }).join(nl);
   const doc = '<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>移动应用开发错题导出</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7;max-width:920px;margin:30px auto;padding:0 18px}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}h1{color:#1d4ed8}</style></head><body><h1>移动应用开发错题导出</h1><p>共 ' + wrong.length + ' 道错题，导出时间：' + new Date().toLocaleString() + '</p>' + rows + '</body></html>';
