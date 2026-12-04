@@ -213,7 +213,8 @@
         "key": "D",
         "text": "diceRoll = '3'"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 8 题"
   },
   {
     "id": "单选题-9",
@@ -780,7 +781,8 @@
         "key": "D",
         "text": "x = a + ''"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 1 题"
   },
   {
     "id": "单选题-30",
@@ -834,7 +836,8 @@
         "key": "D",
         "text": "c = 'true'"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 11 题"
   },
   {
     "id": "单选题-32",
@@ -996,7 +999,8 @@
         "key": "D",
         "text": "unknown"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 16 题"
   },
   {
     "id": "单选题-38",
@@ -1050,7 +1054,8 @@
         "key": "D",
         "text": "开发中推荐大量使用any类型以简化类型编写"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 13 题"
   },
   {
     "id": "单选题-40",
@@ -1104,7 +1109,8 @@
         "key": "D",
         "text": "any[]"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 4 题"
   },
   {
     "id": "单选题-42",
@@ -1374,7 +1380,8 @@
         "key": "D",
         "text": "unknown类型不能接收number类型的值"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 7 题"
   },
   {
     "id": "单选题-52",
@@ -1536,7 +1543,8 @@
         "key": "D",
         "text": "使用any类型会放弃对该变量的类型检查"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 9 题"
   },
   {
     "id": "单选题-58",
@@ -1590,7 +1598,8 @@
         "key": "D",
         "text": "返回用户信息对象的函数"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 10 题"
   },
   {
     "id": "单选题-60",
@@ -1725,7 +1734,8 @@
         "key": "D",
         "text": "a =123"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 12 题"
   },
   {
     "id": "单选题-65",
@@ -1806,7 +1816,8 @@
         "key": "D",
         "text": "return 666"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 14 题"
   },
   {
     "id": "单选题-68",
@@ -1941,7 +1952,8 @@
         "key": "D",
         "text": "any类型比unknown类型的类型安全性更强"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 2 题"
   },
   {
     "id": "单选题-73",
@@ -3183,7 +3195,8 @@
         "key": "D",
         "text": "let str: string"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 6 题"
   },
   {
     "id": "单选题-119",
@@ -3345,7 +3358,8 @@
         "key": "D",
         "text": "direction = 'west'"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 5 题"
   },
   {
     "id": "单选题-125",
@@ -3534,7 +3548,8 @@
         "key": "D",
         "text": "变量d未声明类型"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 3 题"
   },
   {
     "id": "单选题-132",
@@ -3561,7 +3576,8 @@
         "key": "D",
         "text": "function f4():void{ return 123 }"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 15 题"
   },
   {
     "id": "单选题-133",
@@ -4020,7 +4036,8 @@
         "key": "D",
         "text": "为数组元素推导包含所有元素类型的最佳通用联合类型"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 26 题"
   },
   {
     "id": "多选题-150",
@@ -4263,7 +4280,8 @@
         "key": "D",
         "text": "function demo():void{ return 123 }"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 27 题"
   },
   {
     "id": "多选题-159",
@@ -4506,7 +4524,8 @@
         "key": "D",
         "text": "普通无return语句的函数返回值默认为never"
       }
-    ]
+    ],
+    "homework": "TS数据类型作业 第 28 题"
   },
   {
     "id": "多选题-168",
@@ -4929,7 +4948,8 @@
     "number": 184,
     "question": "在 setup 顶层直接访问 ref 变量，得到的结果是____，因为这些变量要在页面渲染完成后才有值。",
     "answer": "`undefined`",
-    "analysis": "setup 顶层执行时页面还没渲染，ref 绑定的元素还不存在，所以是 undefined；要在 onMounted 之后访问。"
+    "analysis": "setup 顶层执行时页面还没渲染，ref 绑定的元素还不存在，所以是 undefined；要在 onMounted 之后访问。",
+    "homework": "Vue.js进阶作业纸 填空第 1 题"
   },
   {
     "id": "填空题-185",
@@ -4938,7 +4958,8 @@
     "number": 185,
     "question": "在项目中安装 axios 的命令是 ____。",
     "answer": "`npm install axios`（或 `npm i axios`）",
-    "analysis": "axios 是第三方库，用 npm 安装：`npm install axios`，可简写为 `npm i axios`。"
+    "analysis": "axios 是第三方库，用 npm 安装：`npm install axios`，可简写为 `npm i axios`。",
+    "homework": "Vue.js进阶作业纸 填空第 6 题"
   },
   {
     "id": "填空题-186",
@@ -4956,7 +4977,8 @@
     "number": 187,
     "question": "Vue3组合式API中，用于实现基本数据类型响应式的API是____。",
     "answer": "`ref`",
-    "analysis": "ref 用于基本类型（字符串、数字等）的响应式，返回 RefImpl 对象，在脚本中用 .value 读写；对象类型常用 reactive。"
+    "analysis": "ref 用于基本类型（字符串、数字等）的响应式，返回 RefImpl 对象，在脚本中用 .value 读写；对象类型常用 reactive。",
+    "homework": "Vue.js基础作业纸 填空第 3 题"
   },
   {
     "id": "填空题-188",
@@ -4974,7 +4996,8 @@
     "number": 189,
     "question": "若要实现视图输入反向修改数据的双向绑定效果，需要使用____指令。",
     "answer": "`v-model`",
-    "analysis": "v-model 同时绑定数据和输入事件，实现数据与视图的双向绑定；`:value` 只是单向绑定。"
+    "analysis": "v-model 同时绑定数据和输入事件，实现数据与视图的双向绑定；`:value` 只是单向绑定。",
+    "homework": "Vue.js基础作业纸 填空第 8 题"
   },
   {
     "id": "填空题-190",
@@ -5019,7 +5042,8 @@
     "number": 194,
     "question": "在TypeScript中，若要声明一个参数x和y均为数字、返回值也为数字的求和函数，函数定义的写法为function demo(x:number,y:number):____{ return x + y }。",
     "answer": "`number`",
-    "analysis": "两个 number 相加结果还是 number，所以返回值类型写 number。"
+    "analysis": "两个 number 相加结果还是 number，所以返回值类型写 number。",
+    "homework": "TS数据类型作业 第 22 题"
   },
   {
     "id": "填空题-195",
@@ -5028,7 +5052,8 @@
     "number": 195,
     "question": "Vue模板中绑定点击事件的指令v-on:click，可以简写为____。",
     "answer": "`@click`",
-    "analysis": "v-on: 可简写为 @，所以 `v-on:click` 简写为 `@click`。"
+    "analysis": "v-on: 可简写为 @，所以 `v-on:click` 简写为 `@click`。",
+    "homework": "Vue.js基础作业纸 填空第 5 题"
   },
   {
     "id": "填空题-196",
@@ -5046,7 +5071,8 @@
     "number": 197,
     "question": "在Vue3中使用setup语法糖编写TS组件时，<script>标签需要同时声明lang='ts'和____属性，即可省略export default包裹与return暴露步骤。",
     "answer": "`setup`",
-    "analysis": "`<script setup lang=\"ts\">` 同时写 setup 和 lang=\"ts\"，就可以省略 export default 和 return，顶层变量自动暴露给模板。"
+    "analysis": "`<script setup lang=\"ts\">` 同时写 setup 和 lang=\"ts\"，就可以省略 export default 和 return，顶层变量自动暴露给模板。",
+    "homework": "Vue.js基础作业纸 填空第 2 题"
   },
   {
     "id": "填空题-198",
@@ -5136,7 +5162,8 @@
     "number": 207,
     "question": "在TypeScript中，若一个函数始终抛出异常或存在无限循环导致无法正常到达终点，该函数的返回值类型应声明为____。",
     "answer": "`never`",
-    "analysis": "never 表示永远不会正常返回，如始终抛出异常或无限循环的函数；无返回值的函数用 void。"
+    "analysis": "never 表示永远不会正常返回，如始终抛出异常或无限循环的函数；无返回值的函数用 void。",
+    "homework": "TS数据类型作业 第 23 题"
   },
   {
     "id": "填空题-208",
@@ -5145,7 +5172,8 @@
     "number": 208,
     "question": "Vue3组合式API的核心入口函数是____，它在组件初始化时最先执行，用于集中管理当前组件的状态、方法、生命周期等逻辑。",
     "answer": "`setup`",
-    "analysis": "setup 是 Vue3 组合式 API 的入口函数，在组件初始化时最先执行，只执行一次。"
+    "analysis": "setup 是 Vue3 组合式 API 的入口函数，在组件初始化时最先执行，只执行一次。",
+    "homework": "Vue.js基础作业纸 填空第 1 题"
   },
   {
     "id": "填空题-209",
@@ -5154,7 +5182,8 @@
     "number": 209,
     "question": "Vue模板中用于输出数据、表达式结果的插值语法的书写格式为______。",
     "answer": "`{{ }}`",
-    "analysis": "Vue 的插值语法是双大括号 `{{ }}`，里面可以写数据或表达式，称为“Mustache 语法”。"
+    "analysis": "Vue 的插值语法是双大括号 `{{ }}`，里面可以写数据或表达式，称为“Mustache 语法”。",
+    "homework": "Vue.js基础作业纸 填空第 6 题"
   },
   {
     "id": "填空题-210",
@@ -5172,7 +5201,8 @@
     "number": 211,
     "question": "Vue3 组件的生命周期包括 ____、____、____、____四个阶段。",
     "answer": "创建、挂载、更新、销毁（卸载）",
-    "analysis": "Vue3 组件的生命周期分为创建、挂载、更新、销毁（卸载）四个阶段，创建阶段对应 setup。"
+    "analysis": "Vue3 组件的生命周期分为创建、挂载、更新、销毁（卸载）四个阶段，创建阶段对应 setup。",
+    "homework": "Vue.js进阶作业纸 填空第 4 题"
   },
   {
     "id": "填空题-212",
@@ -5217,7 +5247,8 @@
     "number": 216,
     "question": "Vue单文件组件中，若要让编写的样式仅对当前组件生效、避免全局污染，需要给<style>标签添加____属性。",
     "answer": "`scoped`",
-    "analysis": "给 `<style>` 加 scoped，样式只作用于当前组件，避免全局污染；原理是给元素添加自定义属性并配合选择器。"
+    "analysis": "给 `<style>` 加 scoped，样式只作用于当前组件，避免全局污染；原理是给元素添加自定义属性并配合选择器。",
+    "homework": "Vue.js基础作业纸 填空第 4 题"
   },
   {
     "id": "填空题-217",
@@ -5226,7 +5257,8 @@
     "number": 217,
     "question": "props 用于实现____组件向____组件传递数据，它是单向数据流。",
     "answer": "父；子",
-    "analysis": "props 实现父组件向子组件传递数据，是单向数据流，子组件不能直接修改。"
+    "analysis": "props 实现父组件向子组件传递数据，是单向数据流，子组件不能直接修改。",
+    "homework": "Vue.js进阶作业纸 填空第 3 题"
   },
   {
     "id": "填空题-218",
@@ -5235,7 +5267,8 @@
     "number": 218,
     "question": "若一个函数没有显式返回任何业务值，仅执行打印等操作，其返回值类型通常声明为____",
     "answer": "`void`",
-    "analysis": "没有返回业务值、只执行打印等操作的函数，返回值类型声明为 void。"
+    "analysis": "没有返回业务值、只执行打印等操作的函数，返回值类型声明为 void。",
+    "homework": "TS数据类型作业 第 25 题"
   },
   {
     "id": "填空题-219",
@@ -5253,7 +5286,8 @@
     "number": 220,
     "question": "子组件要用 ____把数据或函数暴露出去，父组件才能通过子组件实例访问到它们。",
     "answer": "`defineExpose`",
-    "analysis": "子组件默认对外封闭，用 defineExpose 才能把数据和方法暴露给父组件通过 ref 访问。"
+    "analysis": "子组件默认对外封闭，用 defineExpose 才能把数据和方法暴露给父组件通过 ref 访问。",
+    "homework": "Vue.js进阶作业纸 填空第 2 题"
   },
   {
     "id": "填空题-221",
@@ -5262,7 +5296,8 @@
     "number": 221,
     "question": "组件挂载完成后执行的生命周期钩子是 ____。",
     "answer": "`onMounted`",
-    "analysis": "onMounted 在组件挂载完成后执行，常用来请求数据、操作 DOM，且只执行一次。"
+    "analysis": "onMounted 在组件挂载完成后执行，常用来请求数据、操作 DOM，且只执行一次。",
+    "homework": "Vue.js进阶作业纸 填空第 5 题"
   },
   {
     "id": "填空题-222",
@@ -5289,7 +5324,8 @@
     "number": 224,
     "question": "在TypeScript中，若要声明一个只能存储布尔值的变量isDone，应写为let isDone: ____",
     "answer": "`boolean`",
-    "analysis": "布尔类型写 boolean，要用小写，不要写包装类型 Boolean。"
+    "analysis": "布尔类型写 boolean，要用小写，不要写包装类型 Boolean。",
+    "homework": "TS数据类型作业 第 24 题"
   },
   {
     "id": "填空题-225",
@@ -5298,7 +5334,8 @@
     "number": 225,
     "question": "Vue中通过computed定义的只读计算属性具备____特性，当它依赖的响应式数据未发生变化时，多次访问不会重复执行计算逻辑，而是直接返回上次计算的结果，执行效率高于普通方法。",
     "answer": "缓存",
-    "analysis": "计算属性有缓存：依赖没变时多次访问直接返回上次的结果；普通方法每次调用都会重新执行。"
+    "analysis": "计算属性有缓存：依赖没变时多次访问直接返回上次的结果；普通方法每次调用都会重新执行。",
+    "homework": "Vue.js基础作业纸 填空第 7 题"
   },
   {
     "id": "填空题-226",
@@ -5478,7 +5515,8 @@
     "number": 245,
     "question": "在TypeScript中，声明变量时不指定类型且没有初始化值（如let b），TS会将其隐式推断为any类型，对该变量赋值任意类型都不会触发警告。",
     "answer": "√",
-    "analysis": "正确。未指定类型且无初始值时，隐式推断为 any，之后赋任意类型都不会警告。"
+    "analysis": "正确。未指定类型且无初始值时，隐式推断为 any，之后赋任意类型都不会警告。",
+    "homework": "TS数据类型作业 第 17 题"
   },
   {
     "id": "判断题-246",
@@ -5568,7 +5606,8 @@
     "number": 255,
     "question": "在TypeScript中，若a为unknown类型且值为'hello'，可以通过x = a as string的类型断言方式将a赋值给string类型的变量x，不会产生警告。",
     "answer": "√",
-    "analysis": "正确。`x = a as string` 是类型断言，把 unknown 断言为 string 后可以赋值，不会警告。"
+    "analysis": "正确。`x = a as string` 是类型断言，把 unknown 断言为 string 后可以赋值，不会警告。",
+    "homework": "TS数据类型作业 第 18 题"
   },
   {
     "id": "判断题-256",
@@ -5694,7 +5733,8 @@
     "number": 269,
     "question": "在TypeScript中，声明let a: never后，可以将undefined或null赋值给a，不会触发警告。",
     "answer": "×",
-    "analysis": "错误。never 表示不存在的值，任何值都不能赋给 never，包括 undefined 和 null。"
+    "analysis": "错误。never 表示不存在的值，任何值都不能赋给 never，包括 undefined 和 null。",
+    "homework": "TS数据类型作业 第 21 题"
   },
   {
     "id": "判断题-270",
@@ -5703,7 +5743,8 @@
     "number": 270,
     "question": "在TypeScript中执行let a: string后，将数字100赋值给变量a不会触发类型警告。",
     "answer": "×",
-    "analysis": "错误。a 是 string 类型，赋数字 100 会提示类型错误。"
+    "analysis": "错误。a 是 string 类型，赋数字 100 会提示类型错误。",
+    "homework": "TS数据类型作业 第 19 题"
   },
   {
     "id": "判断题-271",
@@ -5766,7 +5807,8 @@
     "number": 277,
     "question": "TypeScript的类型推断是万能的，面对任何复杂场景都能准确推导类型，因此开发中完全不需要手动写类型注解。",
     "answer": "×",
-    "analysis": "错误。类型推断并非万能，复杂场景（如无初始值的变量、函数参数）仍需手动写类型注解。"
+    "analysis": "错误。类型推断并非万能，复杂场景（如无初始值的变量、函数参数）仍需手动写类型注解。",
+    "homework": "TS数据类型作业 第 20 题"
   },
   {
     "id": "判断题-278",
@@ -5856,7 +5898,8 @@
     "number": 287,
     "question": "比较 Vue Router 的 history 模式与 hash 模式的优缺点及适用场景。",
     "answer": "1. **history 模式（`createWebHistory()`）**\n   - **优点**：URL 不带 `#`，路径美观规范，更利于 SEO 搜索引擎抓取；\n   - **缺点**：依赖 HTML5 History API，上线后服务端必须配置路由回退（将未知路径重定向到 `index.html`），否则直接刷新页面会出现 404；\n   - **适用场景**：面向公众的 C 端网站、门户官网、电商站点等注重 URL 美观与 SEO 的项目。\n2. **hash 模式（`createWebHashHistory()`）**\n   - **优点**：兼容性好，URL 中 `#` 后的内容不会发送给服务器，部署无需服务端额外回退配置，刷新不会 404；\n   - **缺点**：URL 带有 `#` 不够美观，且不利于 SEO；\n   - **适用场景**：后台管理系统、企业内部系统或无法修改服务器配置的项目。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js进阶作业纸 简答第 2 题"
   },
   {
     "id": "简答题-288",
@@ -5865,7 +5908,8 @@
     "number": 288,
     "question": "请简述Vue3中ref和reactive两个响应式API的核心区别",
     "answer": "1. **支持的数据类型**：`ref` 既可定义基本类型（number/string/boolean 等），也可定义对象/数组等引用类型；`reactive` 只能定义对象、数组等引用类型。\n2. **访问与修改方式**：`ref` 在 `<script>` 中必须通过 `.value` 读写（模板中自动解包）；`reactive` 直接访问和修改对象属性，无需 `.value`。\n3. **整体替换**：`ref` 可直接通过 `obj.value = newObj` 整体替换且保持响应式；`reactive` 直接整体重新赋值会丢失响应式（需用 `Object.assign` 或改用 `ref`）。\n4. **底层实现**：`ref` 返回 `RefImpl` 对象（基本类型靠 getter/setter，引用类型内部仍借助 `reactive`）；`reactive` 直接基于 ES6 `Proxy` 实现深层响应式。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js基础作业纸 简答第 2 题"
   },
   {
     "id": "简答题-289",
@@ -5874,7 +5918,8 @@
     "number": 289,
     "question": "请简单描述MVVM模式包含哪几个核心部分，他们的定义分别是什么",
     "answer": "MVVM（Model-View-ViewModel）包含三个核心部分：\n1. **Model（模型层）**：负责封装业务数据、状态以及与后端的数据交互逻辑（如接口请求、数据结构）。\n2. **View（视图层）**：即用户看到的页面 UI 结构（HTML/CSS 模板），负责数据展示与触发用户交互事件。\n3. **ViewModel（视图模型层）**：作为 View 与 Model 之间的核心桥梁，通过**数据绑定**将 Model 的数据自动同步渲染到 View，同时通过**事件监听**把 View 的用户操作反向写回 Model，实现视图与数据的双向同步解耦。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js基础作业纸 简答第 1 题"
   },
   {
     "id": "简答题-290",
@@ -5883,7 +5928,8 @@
     "number": 290,
     "question": "写出 Vue3 组件生命周期的四个阶段及 7 个钩子，并选出三个钩子举例说明其应用场景。",
     "answer": "- **四个阶段与 7 个核心钩子**：\n  1. **创建阶段**：`setup()`（组合式 API 入口，替代 Vue 2 的 `beforeCreate` / `created`）\n  2. **挂载阶段**：`onBeforeMount`（挂载前）、`onMounted`（挂载后）\n  3. **更新阶段**：`onBeforeUpdate`（更新前）、`onUpdated`（更新后）\n  4. **销毁（卸载）阶段**：`onBeforeUnmount`（卸载前）、`onUnmounted`（卸载后）\n- **三个钩子的典型应用场景**：\n  1. `onMounted`：组件首次渲染到 DOM 后执行，常用于**发起初始化接口请求**、**操作 DOM 或初始化第三方图表（如 ECharts）**；\n  2. `onUpdated`：响应式数据变化导致 DOM 重新渲染后执行，常用于**更新后重新计算 DOM 尺寸或调整图表大小**；\n  3. `onBeforeUnmount`：组件卸载前执行，常用于**清除定时器（`clearInterval`）、断开 WebSocket 连接、解绑全局事件监听**，防止内存泄漏。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js进阶作业纸 简答第 1 题"
   },
   {
     "id": "简答题-291",
@@ -5892,7 +5938,8 @@
     "number": 291,
     "question": "请对比Vue中计算属性和普通方法在实现数据加工逻辑时的核心差异，分别说明两者的执行特点与适用场景。",
     "answer": "1. **核心差异（缓存机制）**：\n   - **计算属性（`computed`）**：具有**缓存特性**，只有当其依赖的响应式数据发生变化时才会重新计算，否则多次访问直接返回缓存结果；\n   - **普通方法（`methods` / 函数）**：**没有缓存**，每次模板重新渲染或被调用时都会重新执行一次函数体。\n2. **调用与执行特点**：\n   - 计算属性在模板中像普通属性一样直接引用（`{{ total }}`），不带括号，适合声明式派生状态；\n   - 普通方法调用需带括号（`{{ calcTotal() }}`），支持动态传参。\n3. **适用场景**：\n   - **计算属性**：适合根据已有响应式数据派生新值（如购物车总价、列表过滤/排序、全名拼接），尤其是计算开销较大或被多次引用的场景；\n   - **普通方法**：适合事件处理回调、需要接收动态参数的格式化计算，或每次调用都必须重新执行（如获取当前时间戳）的场景。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js基础作业纸 简答第 3 题"
   },
   {
     "id": "简答题-292",
@@ -5901,7 +5948,8 @@
     "number": 292,
     "question": "请简单描述MVVM模式包含哪几个核心部分，他们的定义分别是什么",
     "answer": "MVVM（Model-View-ViewModel）包含三个核心部分：\n1. **Model（模型层）**：负责封装应用的数据状态与业务逻辑（如从后端接口获取的数据）。\n2. **View（视图层）**：用户直接交互的界面（HTML 模板与样式），负责将数据可视化展示给用户。\n3. **ViewModel（视图模型层）**：连接 View 与 Model 的桥梁，负责将 Model 数据暴露给 View 自动渲染，并监听 View 的交互事件将变更同步回 Model，从而彻底解耦视图与数据。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js基础作业纸 简答第 1 题"
   },
   {
     "id": "简答题-293",
@@ -5910,7 +5958,28 @@
     "number": 293,
     "question": "简述 ref 在 Vue 3 组合式 API 中的作用。",
     "answer": "`ref` 在 Vue 3 组合式 API 中主要有两大核心作用：\n1. **定义响应式数据**：可包裹基本类型（如数字、字符串、布尔值）或引用类型（对象、数组），返回 `RefImpl` 对象；在 `<script>` 中通过 `.value` 读写（支持整体替换对象），在 `<template>` 中自动解包无需 `.value`。\n2. **模板引用（获取 DOM 元素或子组件实例）**：通过创建空 `ref()` 且变量名与模板中的 `ref=\"xxx\"` 属性一致，组件挂载后可通过 `.value` 获取普通标签的真实 DOM 元素，或在子组件标签上获取子组件实例（配合 `defineExpose` 访问子组件内部数据与方法）。",
-    "analysis": ""
+    "analysis": "",
+    "homework": "Vue.js进阶作业纸 简答第 3 题"
+  },
+  {
+    "id": "简答题-298",
+    "section": "简答题",
+    "type": "text",
+    "number": 298,
+    "question": "请对比TypeScript中any类型与unknown类型的核心差异。",
+    "answer": "1. **any（不做类型检查）**：可以接收任意类型的值，也可以直接赋值给任意其他类型的变量，还能直接访问属性、调用方法，编译器都不报错。它相当于关闭了类型检查，使类型检查失效。\n2. **unknown（类型安全的 any）**：同样可以接收任意类型的值，但**不能直接赋给其他明确类型的变量，也不能直接访问属性或调用方法**。使用前必须先**收窄类型**：用 `typeof`、`instanceof` 判断，或类型断言（`a as string`、`<string>a`），或自定义类型谓词，之后才能使用。\n3. **结论**：能用 unknown 就不要用 any，unknown 保留了类型安全。",
+    "analysis": "",
+    "homework": "TS数据类型作业 第 29 题"
+  },
+  {
+    "id": "简答题-299",
+    "section": "简答题",
+    "type": "text",
+    "number": 299,
+    "question": "请对比TypeScript中never类型与void类型的含义、适用场景差异。",
+    "answer": "1. **含义差异**：\n   - `void`：函数不返回任何有意义的值，调用者不应依赖其返回值；void 可以接受 `undefined`（不写 return、`return`、`return undefined` 都可以），void 类型的变量只能取 `undefined`。\n   - `never`：表示“任何值都不是”，变量不能存储任何值（包括 `undefined`、`null`）；作为函数返回值类型时，代表函数永远无法到达正常终点。\n2. **适用场景差异**：\n   - `void`：开发中很常用，标注没有显式返回业务值的普通函数，例如日志打印、修改数据的函数。\n   - `never`：很少直接标注，多由 TS 自动推断；适用于始终抛出异常、包含无限循环的函数，以及类型收窄后不可能出现的分支（穷尽性检查）。",
+    "analysis": "",
+    "homework": "TS数据类型作业 第 30 题"
   },
   {
     "id": "程序题-294",
@@ -5947,5 +6016,15 @@
     "question": "给定用户列表，\nconst userList = [ {id:1,name:\"张三\",age:17}, {id:2,name:\"李四\",age:21}, {id:3,name:\"王五\",age:19}, {id:4,name:\"赵六\",age:24} ]\n①用 filter 筛选出年龄≥18 岁的成年用户；\n②用 map 提取这些用户的 name 组成新数组；\n③打印最终姓名数组。",
     "answer": "```js\nconst userList = [\n  { id: 1, name: \"张三\", age: 17 },\n  { id: 2, name: \"李四\", age: 21 },\n  { id: 3, name: \"王五\", age: 19 },\n  { id: 4, name: \"赵六\", age: 24 }\n];\n\n// ① 筛选年龄 >= 18 岁的成年用户\nconst adultUsers = userList.filter(user => user.age >= 18);\n\n// ② 提取这些用户的 name 组成新数组\nconst adultNames = adultUsers.map(user => user.name);\n\n// ③ 打印最终姓名数组\nconsole.log(adultNames); // ['李四', '王五', '赵六']\n```",
     "analysis": ""
+  },
+  {
+    "id": "程序题-300",
+    "section": "程序题",
+    "type": "text",
+    "number": 300,
+    "question": "【购物车总价】定义一个数组，其中包含产品的名称、单价和购买数量，使用 function、computed、watch 三者中最优的方式计算购物车中产品的总价格，并在页面中显示。请补全代码中的三处空白：\n① 模板中显示总金额；\n② 脚本中从 vue 模块导入方法；\n③ 选择合适的方法完成总金额计算。\n\n```vue\n<template>\n  <div class=\"cart\">\n    <h3 class=\"cart__title\">我的购物车</h3>\n    <ul class=\"cart__list\">\n      <li v-for=\"item in cart\" :key=\"item.id\" class=\"cart__item\">\n        <span class=\"cart__name\">{{ item.name }}</span>\n        <span class=\"cart__price\">¥{{ item.price }}</span>\n        <span class=\"cart__qty\">\n          <button :disabled=\"item.qty <= 1\" @click=\"item.qty--\">−</button>\n          <em>{{ item.qty }}</em>\n          <button @click=\"item.qty++\">＋</button>\n        </span>\n        <span class=\"cart__subtotal\">¥{{ item.price * item.qty }}</span>\n        <button class=\"cart__del\" @click=\"remove(item.id)\">删除</button>\n      </li>\n    </ul>\n    <p v-if=\"cart.length === 0\" class=\"cart__empty\">购物车是空的</p>\n    <div class=\"cart__total\">\n      <span>合计</span>\n      <!-- ① 此处显示总金额 -->\n      <strong>¥</strong>\n    </div>\n  </div>\n</template>\n\n<script setup lang=\"ts\">\n  // ② 从 vue 中导入方法\n\n  interface Product {\n    id: number\n    name: string\n    price: number\n    qty: number\n  }\n\n  // 购物车数据：名称 / 单价 / 数量\n  const cart = ref<Product[]>([\n    { id: 1, name: '无线蓝牙耳机 Pro', price: 299, qty: 1 },\n    { id: 2, name: '机械键盘 K87', price: 459, qty: 2 },\n    { id: 3, name: '无线鼠标 M5', price: 129, qty: 1 },\n  ])\n\n  // 删除商品\n  function remove(id: number) {\n    cart.value = cart.value.filter((item) => item.id !== id)\n  }\n\n  // ③ 完成总金额计算\n</script>\n\n<style scoped>\n  /* 省略样式代码 */\n</style>\n```",
+    "answer": "**① 模板中显示总金额：**\n\n```vue\n<strong>¥{{ totalPrice }}</strong>\n```\n\n**② 脚本中导入方法：**（代码里用到了 `ref` 和 `computed`，两个都要导入）\n\n```ts\nimport { ref, computed } from 'vue'\n```\n\n**③ 计算总金额：**\n\n```ts\nconst totalPrice = computed(() => {\n  let total = 0\n  for (const item of cart.value) {\n    total += item.price * item.qty\n  }\n  return total\n})\n// 也可写成：cart.value.reduce((sum, item) => sum + item.price * item.qty, 0)\n```",
+    "analysis": "选 computed 是最优方案：总价由 cart 中的单价和数量推导而来，computed 会缓存结果，依赖变化时自动重新计算，模板中直接写 `{{ totalPrice }}`，不加括号也不加 .value。function 每次渲染都要重新执行，没有缓存；watch 需要手动维护一个变量，写法啰嗦，不适合“由数据推导数据”。",
+    "homework": "Vue.js基础作业纸 编程题"
   }
 ]
